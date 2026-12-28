@@ -111,7 +111,7 @@ function appCard(a){const el=card(a);box.appendChild(el);
 function proCard(){const el=document.createElement('article');el.className='card pro';el.style.setProperty('--g',PRO.g);
   el.innerHTML=`<div class="top"><div class="ic">${PRO.icon}</div><div><h2>${PRO.name}</h2><div class="ver">uso profissional · acesso por chave</div></div></div>
   <span class="tag">Para empresas e órgãos</span><p>${esc(PRO.desc)}</p><ul>${PRO.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
-  <div class="act"><a class="btn main" href="https://wa.me/5516981119990?text=${encodeURIComponent('Olá, Daniel! Quero saber mais sobre o DVA Roads.')}" target="_blank" rel="noopener">💬 Falar no WhatsApp</a><a class="btn" href="mailto:dvabrao@gmail.com?subject=DVA%20Roads">✉ E-mail</a></div>`;box.appendChild(el)}
+  <div class="act"><a class="btn main" href="roads.html" target="_blank" rel="noopener">🛣️ Conhecer o DVA Roads</a><a class="btn" href="https://wa.me/5516981119990?text=${encodeURIComponent('Olá, Daniel! Quero saber mais sobre o DVA Roads.')}" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn" href="mailto:dvabrao@gmail.com?subject=DVA%20Roads">✉ E-mail</a></div>`;box.appendChild(el)}
 function enviar(via){const t=document.getElementById('mTxt').value.trim(),av=document.getElementById('mAviso');
   if(!t){av.textContent='Escreva a mensagem antes de enviar.';return}av.textContent='';
   const n=document.getElementById('mNome').value.trim(),tipo=document.getElementById('mTipo').value,app=document.getElementById('mApp').value;

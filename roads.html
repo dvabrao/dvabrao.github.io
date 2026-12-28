@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DVA Roads · Plataforma para rodovias</title>
+<meta name="description" content="DVA Roads: levantamentos de campo, inventário de sinalização, diagramação de placas pronta para plotter e RDO de obras e conserva, num só sistema.">
+<style>
+:root{--bg:#090b12;--bg2:#0f1320;--card:#141a2a;--line:#232b42;--tx:#eef1f8;--mut:#9aa3bd;--amb:#ffb300;--amb2:#ffd166;--grn:#2ecc71;--blu:#3d8bfd;--red:#ff5d5d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:rgba(9,11,18,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
+nav .brand{font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:10px;text-decoration:none}
+nav .brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#37474f,var(--amb));display:grid;place-items:center;font-style:normal;font-size:16px}
+nav .links{display:flex;gap:16px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{text-decoration:none;color:var(--mut);font-size:14px;white-space:nowrap}
+nav .links a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:14px;border:1px solid var(--line);background:#1a2134;color:var(--tx);cursor:pointer}
+.btn.main{background:var(--amb);color:#1d1400;border-color:var(--amb)}
+.btn.main:hover{filter:brightness(1.07)}
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:84px 0 70px;border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 80% 10%,rgba(255,179,0,.16),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(61,139,253,.14),transparent 60%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amb2);background:rgba(255,179,0,.1);border:1px solid rgba(255,179,0,.35);border-radius:30px;padding:5px 12px}
+h1{font-size:clamp(36px,5.4vw,62px);line-height:1.04;margin:16px 0 14px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--amb),#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:#c9cfe2;max-width:600px;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{font-size:13px;color:#cfd5e6;background:#141a2a;border:1px solid var(--line);border-radius:30px;padding:5px 12px}
+.road{width:100%;height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.5))}
+.dash{animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-56}}
+/* SECTIONS */
+section.s{padding:84px 0;border-bottom:1px solid var(--line)}
+section.s:nth-of-type(even){background:var(--bg2)}
+.sh{max-width:760px;margin-bottom:38px}
+.sh .n{font-size:13px;font-weight:800;color:var(--amb);letter-spacing:.12em;text-transform:uppercase}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;margin:8px 0 12px;letter-spacing:-.01em}
+.sh p{color:#c3c9dc;font-size:17px;margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.f .ic{font-size:26px;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:#1c2438;margin-bottom:12px}
+.f h3{margin:0 0 6px;font-size:18px}
+.f p{margin:0;color:#b8bfd4;font-size:15px}
+ul.ck{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.ck li{padding-left:30px;position:relative;color:#d2d7e6}
+ul.ck li:before{content:"✓";position:absolute;left:0;top:0;width:21px;height:21px;border-radius:7px;background:rgba(46,204,113,.15);color:var(--grn);font-weight:900;font-size:13px;display:grid;place-items:center}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;margin:2px}
+/* phone mock */
+.phone{width:290px;max-width:100%;margin:0 auto;border-radius:38px;background:#05070c;border:2px solid #2a3350;padding:14px;box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.scr{border-radius:26px;background:#0e1322;overflow:hidden;font-size:13px}
+.scr .bar{background:linear-gradient(135deg,#263238,#3b4a52);padding:14px 16px 12px}
+.scr .bar b{font-size:15px}.scr .bar small{display:block;color:#b8c3cc}
+.odo{display:flex;justify-content:space-around;padding:14px 10px;background:#111827;border-bottom:1px solid var(--line)}
+.odo div{text-align:center}.odo .v{font:800 24px ui-monospace,Consolas,monospace;color:var(--amb)}.odo .l{font-size:11px;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+.tiles div{background:#171f33;border:1px solid var(--line);border-radius:12px;padding:10px;font-weight:600}
+.tiles span{display:block;font-size:18px}
+.rec{margin:0 12px 12px;background:#171f33;border-radius:12px;padding:10px;border-left:4px solid var(--amb)}
+/* panel mock */
+.win{background:#0d1220;border:1px solid #2a3350;border-radius:16px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.win .top{display:flex;gap:6px;align-items:center;padding:10px 14px;background:#151c2e;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+.win .top i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.tabs{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs span{font-size:12px;padding:4px 10px;border-radius:9px;background:#18203a;color:#c7cde0}
+.tabs span.on{background:var(--amb);color:#1d1400;font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px}
+.kpi div{background:#151c2e;border-radius:10px;padding:8px 10px}.kpi b{display:block;font-size:20px}.kpi small{color:var(--mut);font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:8px 12px;border-top:1px solid var(--line)}th{color:var(--mut);font-weight:600}
+.st{font-size:11px;font-weight:700;border-radius:8px;padding:2px 8px}
+.st.v{background:rgba(46,204,113,.15);color:var(--grn)}.st.a{background:rgba(255,93,93,.15);color:var(--red)}.st.p{background:rgba(61,139,253,.15);color:#7fb0ff}
+/* chain */
+.chain{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chain .node{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px}
+.chain .node b{font-family:ui-monospace,Consolas,monospace;display:block}
+.chain .arr{color:var(--amb);font-size:22px}
+/* labels */
+.labels{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;border-radius:10px;padding:12px;max-width:430px}
+.lab{border:1.5px dashed #b8b8b8;border-radius:6px;padding:8px;display:flex;gap:8px;align-items:center;color:#111;font-size:11px}
+.lab .qr{width:42px;height:42px;flex:none;background:
+ conic-gradient(from 90deg at 30% 30%,#000 25%,#fff 0) 0 0/8px 8px;border:3px solid #000}
+.lab b{font:800 12px ui-monospace,Consolas,monospace;display:block}
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;width:30px;height:30px;border-radius:50%;background:var(--amb);color:#1d1400;font-weight:900;display:grid;place-items:center}
+.step h3{margin:8px 0 4px;font-size:16px}.step p{margin:0;color:#b8bfd4;font-size:14px}
+.formats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.formats span{font:800 14px ui-monospace,Consolas,monospace;padding:8px 14px;border-radius:10px;background:#1a2236;border:1px solid var(--line)}
+.formats span.hot{background:rgba(255,179,0,.14);border-color:rgba(255,179,0,.5);color:var(--amb2)}
+.tree{font:14px/1.9 ui-monospace,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;color:#d5dbea}
+.tree b{color:var(--amb2)}.tree small{color:var(--mut);font-family:system-ui}
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.who .f{text-align:center}.who .f .ic{margin:0 auto 12px}
+.final{padding:90px 0;text-align:center;background:radial-gradient(700px 300px at 50% 0%,rgba(255,179,0,.15),transparent 70%)}
+.final h2{margin-bottom:10px}.final p{color:#c3c9dc;max-width:640px;margin:0 auto 26px;font-size:18px}
+.final .cta{justify-content:center}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:26px 18px 40px;border-top:1px solid var(--line)}
+footer a{color:var(--amb);text-decoration:none}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.hero .wrap,.grid2{grid-template-columns:1fr}.grid3,.who{grid-template-columns:1fr 1fr}.grid4,.steps{grid-template-columns:1fr 1fr}.kpi{grid-template-columns:1fr 1fr}.hero{padding-top:50px}}
+@media(max-width:560px){.grid3,.grid4,.steps,.who{grid-template-columns:1fr}.steps{gap:26px}nav .links{display:none}.labels{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.dash{animation:none}}
+</style></head><body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#topo"><i>🛣️</i>DVA Roads</a>
+  <div class="links">
+    <a href="#campo">App de campo</a><a href="#inventario">Inventário</a><a href="#sh">Retigráfico</a><a href="#placas">DVA Placas</a><a href="#normas">Normas</a><a href="#rdo">RDO</a><a href="#acesso">Acesso</a>
+  </div>
+  <a class="btn main" style="padding:8px 14px;font-size:14px" href="#contato">Fale comigo</a>
+</div></nav>
+
+<header class="hero" id="topo"><div class="wrap">
+  <div>
+    <span class="kicker">Plataforma profissional · Rodovias</span>
+    <h1>Da pista ao escritório, <em>tudo num só sistema.</em></h1>
+    <p class="lead">O DVA Roads junta o levantamento de campo no celular, o inventário de sinalização, a diagramação de placas pronta para plotter e o RDO de obras e de conserva. A equipe de campo registra, e o escritório acompanha tudo pelo painel web.</p>
+    <div class="cta">
+      <a class="btn main" id="wa1" target="_blank" rel="noopener" href="#">💬 Pedir uma apresentação</a>
+      <a class="btn" href="#campo">Ver o que ele faz ↓</a>
+    </div>
+    <div class="chips"><span class="chip">📍 km e estacas</span><span class="chip">🪧 Placas com RD e QR Code</span><span class="chip">📏 Retigráfico da SH</span><span class="chip">✂️ Pronto para plotter</span><span class="chip">🚧 RDO e curva S</span><span class="chip">🔐 Acesso por chave</span></div>
+  </div>
+  <svg class="road" viewBox="0 0 460 420" aria-hidden="true">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3140"/><stop offset="1" stop-color="#141821"/></linearGradient></defs>
+    <path d="M190 0 L270 0 L430 420 L30 420 Z" fill="url(#g1)"/>
+    <path d="M196 0 L60 420" stroke="#f4f4f4" stroke-width="5"/><path d="M264 0 L400 420" stroke="#f4f4f4" stroke-width="5"/>
+    <path class="dash" d="M230 0 L230 420" stroke="#ffb300" stroke-width="7" stroke-dasharray="30 26"/>
+    <g transform="translate(330 70)"><rect x="-4" y="40" width="8" height="120" fill="#7b8794"/><rect x="-62" y="-20" width="124" height="70" rx="8" fill="#1b7b3a" stroke="#fff" stroke-width="4"/><text x="0" y="8" fill="#fff" font-size="17" font-weight="800" text-anchor="middle" font-family="system-ui">Ribeirão Preto</text><text x="0" y="32" fill="#fff" font-size="15" text-anchor="middle" font-family="system-ui">↑ 12 km</text></g>
+    <g transform="translate(92 150)"><rect x="-3" y="30" width="6" height="90" fill="#7b8794"/><circle r="36" fill="#fff"/><circle r="31" fill="none" stroke="#d62828" stroke-width="9"/><text y="11" fill="#111" font-size="28" font-weight="900" text-anchor="middle" font-family="system-ui">80</text></g>
+    <g transform="translate(250 300)"><rect x="-92" y="-32" width="184" height="64" rx="14" fill="#0e1322" stroke="#ffb300" stroke-width="2"/><text x="0" y="-6" fill="#9aa3bd" font-size="12" text-anchor="middle" font-family="system-ui">km 145 + 380 m · est. 7.269</text><text x="0" y="16" fill="#ffd166" font-size="15" font-weight="800" text-anchor="middle" font-family="ui-monospace,monospace">RD-08.000.001.274</text></g>
+  </svg>
+</div></header>
+
+<section class="s" id="pilares"><div class="wrap">
+  <div class="sh rv"><span class="n">O que tem dentro</span><h2>Quatro frentes de trabalho, uma base de dados</h2><p>Cada informação é registrada uma vez e aparece em todos os lugares: no inventário, nos relatórios, no mapa e no Excel.</p></div>
+  <div class="grid4">
+    <div class="f rv"><div class="ic">📱</div><h3>App de campo</h3><p>Levantamentos no celular com km, estaca, GPS e fotos, funcionando mesmo sem sinal.</p></div>
+    <div class="f rv"><div class="ic">🗂️</div><h3>Inventário</h3><p>Placas, defensas, lombadas e radares com registro próprio, histórico e mapa.</p></div>
+    <div class="f rv"><div class="ic">✂️</div><h3>DVA Placas</h3><p>Diagramação de placas pelo manual, com o arquivo já pronto para o plotter.</p></div>
+    <div class="f rv"><div class="ic">🚧</div><h3>RDO</h3><p>Diário de obras e de conserva com produção, medição, curva S e relatório fotográfico.</p></div>
+  </div>
+</div></section>
+
+<section class="s" id="campo"><div class="wrap grid2">
+  <div class="rv">
+    <div class="sh" style="margin-bottom:22px"><span class="n">01 · App de campo</span><h2>O levantamento sai pronto da pista</h2><p>O técnico escolhe o cliente, o trecho, o projeto e a rodovia, e começa. O app marca o km e a estaca (20 m) pelo GPS, como um odômetro de obra.</p></div>
+    <ul class="ck">
+      <li>Tipos de levantamento: pavimento, sinalização horizontal e vertical, dispositivos de segurança, lombadas e radares, cercas e faixa de domínio, drenagem, obras de arte e iluminação</li>
+      <li>Fichas completas: retrorrefletância, sujidade, danos, suporte e fotos de frente, verso e etiqueta</li>
+      <li>Leitura do QR Code da etiqueta da placa pela câmera</li>
+      <li>Trabalha em sessões salvas no celular e envia ao servidor quando tiver internet</li>
+      <li>Consulta às normas e à IA ali mesmo, no campo</li>
+    </ul>
+  </div>
+  <div class="phone rv"><div class="scr">
+    <div class="bar"><b>📍 Levantamento · SV</b><small>SP-330 · Trecho 8 · RC 8.1</small></div>
+    <div class="odo"><div><div class="v">145,380</div><div class="l">km</div></div><div><div class="v">7.269</div><div class="l">estaca</div></div></div>
+    <div class="tiles"><div><span>🪧</span>Placa</div><div><span>🛡️</span>Defensa</div><div><span>〰️</span>Lombada</div><div><span>📸</span>Radar</div></div>
+    <div class="rec"><b>R-19 · 80 km/h</b><br><span style="color:#9aa3bd">Lado direito · retro OK · 3 fotos</span></div>
+    <div class="rec" style="border-left-color:#ff5d5d"><b>A-2a · Curva acentuada</b><br><span style="color:#9aa3bd">Pichada · solicitar reposição</span></div>
+  </div></div>
+</div></section>
+
+<section class="s" id="inventario"><div class="wrap">
+  <div class="sh rv"><span class="n">02 · Inventário e painel web</span><h2>Cada placa com nome, endereço e história</h2><p>O painel web reúne o inventário único de cada cliente. Toda placa, defensa, lombada ou radar ganha um registro (RD) que acompanha o item por toda a vida útil.</p></div>
+  <div class="win rv">
+    <div class="top"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>&nbsp; Painel DVA Roads</div>
+    <div class="tabs"><span>Levantamentos</span><span class="on">Inventário</span><span>Reposição</span><span>Retigráfico</span><span>DVA Placas</span><span>RDO</span><span>Normas</span><span>Usuários e chaves</span></div>
+    <div class="kpi"><div><b>3.482</b><small>placas vigentes</small></div><div><b>61,4 km</b><small>de defensas</small></div><div><b>127</b><small>para repor</small></div><div><b>9</b><small>aferições a vencer</small></div></div>
+    <div style="overflow-x:auto"><table>
+      <tr><th>RD</th><th>Item</th><th>Rodovia · km</th><th>Situação</th><th>Instalada</th></tr>
+      <tr><td>08.000.001.274</td><td>R-19 · 80 km/h</td><td>SP-330 · 145,380</td><td><span class="st v">Vigente</span></td><td>03/2025</td></tr>
+      <tr><td>08.000.000.918</td><td>A-2a · Curva</td><td>SP-330 · 147,020</td><td><span class="st a">Arquivada · abalroada</span></td><td>06/2019</td></tr>
+      <tr><td>08.000.002.005</td><td>Defensa metálica</td><td>SP-322 · 12,400</td><td><span class="st v">Vigente</span></td><td>11/2024</td></tr>
+      <tr><td>08.000.002.311</td><td>Indicação · 3,00 × 1,50 m</td><td>SP-330 · 150,700</td><td><span class="st p">Projetada</span></td><td>—</td></tr>
+    </table></div>
+  </div>
+  <div class="grid2" style="margin-top:44px">
+    <div class="rv">
+      <h3 style="font-size:22px;margin:0 0 8px">Substituição em cadeia</h3>
+      <p style="color:#c3c9dc;margin:0">Quando uma placa é abalroada, pichada ou furtada, ela fica arquivada com o motivo e a data. A nova entra vigente no mesmo lugar, ligada à anterior. Assim dá para saber quantas vezes cada ponto precisou de reposição.</p>
+      <div class="chain"><div class="node"><b>RD …0.512</b><span class="st a">furtada · 2021</span></div><span class="arr">→</span><div class="node"><b>RD …0.918</b><span class="st a">abalroada · 2025</span></div><span class="arr">→</span><div class="node"><b>RD …1.274</b><span class="st v">vigente</span></div></div>
+    </div>
+    <div class="rv">
+      <h3 style="font-size:22px;margin:0 0 8px">Etiquetas com QR Code</h3>
+      <p style="color:#c3c9dc;margin:0 0 14px">A numeração é reservada no servidor e sai em folha A4 com 14 etiquetas de 100 × 40 mm. No campo, basta ler o QR para abrir a ficha. Também lê o código RA usado pelas concessionárias.</p>
+      <div class="labels"><div class="lab"><div class="qr"></div><div>DVA Roads<b>RD-08.000.001.274</b>Registro de sinalização</div></div><div class="lab"><div class="qr"></div><div>DVA Roads<b>RD-08.000.001.275</b>Registro de sinalização</div></div></div>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:40px">
+    <div class="f rv"><div class="ic">🔧</div><h3>Manutenções</h3><p>Lâminas trocadas, terminais, realinhamento, repintura, limpeza e aferição de radar, tudo ligado ao RD do item.</p></div>
+    <div class="f rv"><div class="ic">🗺️</div><h3>Ficha com mapa</h3><p>Fotos, posição no mapa, histórico de substituições e manutenções na mesma tela.</p></div>
+    <div class="f rv"><div class="ic">📊</div><h3>Relatórios e Excel</h3><p>Inativos por motivo, idade das placas, manutenções e aferições a vencer, com filtros e exportação.</p></div>
+  </div>
+</div></section>
+
+<section class="s" id="sh"><div class="wrap">
+  <div class="sh rv"><span class="n">03 · Sinalização horizontal</span><h2>Retigráfico: a pintura da rodovia desenhada ao longo do km</h2><p>Os trechos levantados viram um diagrama linear da pista, com eixo, bordos, tachas, zebrados e faixas. Dá para ajustar o km, dividir e juntar trechos e marcar o estado da pintura.</p></div>
+  <div class="win rv"><div class="top"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>&nbsp; Retigráfico · SP-330 · km 144 a 150</div>
+    <div style="overflow-x:auto"><svg viewBox="0 0 1000 230" style="display:block;width:100%;min-width:720px;height:auto;background:#1a1f2b">
+      <rect x="0" y="50" width="1000" height="130" fill="#2d3340"/>
+      <line x1="0" y1="56" x2="1000" y2="56" stroke="#fff" stroke-width="4"/><line x1="0" y1="174" x2="1000" y2="174" stroke="#fff" stroke-width="4"/>
+      <line x1="0" y1="115" x2="380" y2="115" stroke="#ffcc00" stroke-width="5" stroke-dasharray="40 120"/>
+      <line x1="380" y1="111" x2="640" y2="111" stroke="#ffcc00" stroke-width="4"/><line x1="380" y1="119" x2="640" y2="119" stroke="#ffcc00" stroke-width="4"/>
+      <line x1="640" y1="115" x2="1000" y2="115" stroke="#ffcc00" stroke-width="5" stroke-dasharray="40 120"/>
+      <rect x="380" y="58" width="260" height="114" fill="rgba(255,93,93,.12)" stroke="#ff5d5d" stroke-dasharray="6 5"/>
+      <text x="510" y="44" fill="#ff8a8a" font-size="15" text-anchor="middle" font-family="system-ui" font-weight="700">LFO dupla contínua · pintura ruim</text>
+      <g font-family="ui-monospace,monospace" font-size="13" fill="#9aa3bd">
+        <text x="0" y="205">144</text><text x="166" y="205">145</text><text x="333" y="205">146</text><text x="500" y="205">147</text><text x="666" y="205">148</text><text x="833" y="205">149</text><text x="975" y="205">150</text>
+      </g>
+      <g stroke="#9aa3bd"><line x1="2" y1="184" x2="2" y2="192"/><line x1="170" y1="184" x2="170" y2="192"/><line x1="337" y1="184" x2="337" y2="192"/><line x1="504" y1="184" x2="504" y2="192"/><line x1="670" y1="184" x2="670" y2="192"/><line x1="837" y1="184" x2="837" y2="192"/><line x1="998" y1="184" x2="998" y2="192"/></g>
+      <g fill="#fff"><circle cx="60" cy="86" r="3"/><circle cx="140" cy="86" r="3"/><circle cx="220" cy="86" r="3"/><circle cx="300" cy="86" r="3"/><circle cx="700" cy="86" r="3"/><circle cx="780" cy="86" r="3"/><circle cx="860" cy="86" r="3"/><circle cx="940" cy="86" r="3"/></g>
+      <text x="20" y="26" fill="#cfd5e6" font-size="14" font-family="system-ui">Eixo · bordos · tachas · zebrados · por intervalo de km</text>
+    </svg></div>
+  </div>
+  <div class="grid3" style="margin-top:26px">
+    <div class="f rv"><div class="ic">📏</div><h3>Cadências do DER-SP</h3><p>Linhas seccionadas e contínuas conforme a classe e a velocidade da via, com o tipo mostrado junto do código.</p></div>
+    <div class="f rv"><div class="ic">🎯</div><h3>Ajuste fino</h3><p>Mover o km de um trecho ajusta o vizinho, sem buracos nem sobreposição.</p></div>
+    <div class="f rv"><div class="ic">🖌️</div><h3>Controle da pintura</h3><p>Marque onde a pintura foi refeita e o estado de cada trecho, para planejar a próxima frente.</p></div>
+  </div>
+</div></section>
+
+<section class="s" id="placas"><div class="wrap grid2">
+  <div class="rv">
+    <div class="sh" style="margin-bottom:20px"><span class="n">04 · DVA Placas</span><h2>Diagramação de placas pronta para o plotter</h2><p>Monte a placa de indicação, regulamentação, advertência, educativa ou de obras seguindo o Manual de Sinalização do DER-SP: tamanhos, letras, setas, pictogramas e espaçamentos já calculados.</p></div>
+    <ul class="ck">
+      <li>Desenho grande na tela, com as propriedades ao lado e as cotas da diagramação</li>
+      <li>Guia da norma: classes e tamanhos, diagramação, cores e placas compostas</li>
+      <li>Crie do zero ou a partir da foto de uma placa existente, com ajuda da IA</li>
+      <li>Da lista de reposição do inventário direto para a diagramação, e de volta ao painel com as dimensões</li>
+      <li>Arquivo final para o plotter de recorte e para a fábrica de placas</li>
+    </ul>
+    <div class="formats"><span class="hot">DXF · plotter</span><span>PDF</span><span>JPG</span><span>WMF</span></div>
+  </div>
+  <div class="rv">
+    <svg viewBox="0 0 520 360" style="width:100%;height:auto;background:#0d1220;border:1px solid #2a3350;border-radius:16px">
+      <defs><pattern id="gr" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#1a2236" stroke-width="1"/></pattern></defs>
+      <rect width="520" height="360" fill="url(#gr)"/>
+      <rect x="70" y="60" width="380" height="200" rx="14" fill="#1b7b3a" stroke="#fff" stroke-width="6"/>
+      <text x="260" y="118" fill="#fff" font-size="34" font-weight="800" text-anchor="middle" font-family="system-ui">Ribeirão Preto</text>
+      <text x="260" y="168" fill="#fff" font-size="30" font-weight="700" text-anchor="middle" font-family="system-ui">Sertãozinho</text>
+      <path d="M260 186 l-22 26 h14 v26 h16 v-26 h14z" fill="#fff"/>
+      <g stroke="#ffb300" stroke-width="1.5" fill="#ffb300" font-family="ui-monospace,monospace" font-size="13">
+        <line x1="70" y1="290" x2="450" y2="290"/><line x1="70" y1="282" x2="70" y2="298"/><line x1="450" y1="282" x2="450" y2="298"/><text x="260" y="312" text-anchor="middle" stroke="none">3,80 m</text>
+        <line x1="480" y1="60" x2="480" y2="260"/><line x1="472" y1="60" x2="488" y2="60"/><line x1="472" y1="260" x2="488" y2="260"/><text x="500" y="165" stroke="none" transform="rotate(90 500 165)" text-anchor="middle">2,00 m</text>
+        <line x1="50" y1="92" x2="50" y2="122"/><text x="44" y="140" stroke="none" font-size="11" text-anchor="middle">h 250</text>
+      </g>
+      <text x="20" y="36" fill="#9aa3bd" font-size="13" font-family="system-ui">DVA Placas · Indicação · Manual DER-SP</text>
+      <rect x="360" y="20" width="140" height="26" rx="8" fill="rgba(255,179,0,.15)" stroke="#ffb300"/><text x="430" y="38" fill="#ffd166" font-size="13" text-anchor="middle" font-family="system-ui" font-weight="700">✂ Exportar DXF</text>
+    </svg>
+  </div>
+</div>
+<div class="wrap" style="margin-top:46px">
+  <div class="steps">
+    <div class="step rv"><h3>Inventário aponta</h3><p>A placa arquivada ou com problema entra na lista de reposição.</p></div>
+    <div class="step rv"><h3>Diagrama</h3><p>A lista abre no DVA Placas com o código e o texto já preenchidos.</p></div>
+    <div class="step rv"><h3>Fabrica</h3><p>O DXF vai para o plotter e o PDF segue com o pedido.</p></div>
+    <div class="step rv"><h3>Instala</h3><p>A nova placa recebe o RD, fica vigente e aposenta a antiga.</p></div>
+  </div>
+</div></section>
+
+<section class="s" id="normas"><div class="wrap">
+  <div class="sh rv"><span class="n">05 · Normas na mão</span><h2>Consulta rápida às normas, sem abrir o PDF</h2><p>Os valores mais usados do Manual de Sinalização Rodoviária do DER-SP (edição 2023) e do Manual Brasileiro de Sinalização de Trânsito do CONTRAN, organizados para consulta no escritório e no campo.</p></div>
+  <div class="grid3">
+    <div class="f rv"><div class="ic">〰️</div><h3>Sinalização horizontal</h3><p>Linhas, cadências e larguras por classe e velocidade, transversais, canalização, setas, símbolos e legendas.</p></div>
+    <div class="f rv"><div class="ic">🪧</div><h3>Sinalização vertical</h3><p>Catálogo das placas R e A, tamanhos, posicionamento e as regras de cada tipo.</p></div>
+    <div class="f rv"><div class="ic">🧮</div><h3>Calculadoras</h3><p>Linha de retenção e taper calculados na hora, mais tachas, balizadores e dispositivos.</p></div>
+    <div class="f rv"><div class="ic">🤖</div><h3>Pergunte à IA</h3><p>Tire dúvidas sobre a norma e identifique uma placa pela foto, com as fontes da resposta.</p></div>
+    <div class="f rv"><div class="ic">📚</div><h3>Manuais</h3><p>Acesso direto aos volumes oficiais do DER-SP e do CONTRAN.</p></div>
+    <div class="f rv"><div class="ic">✅</div><h3>Sempre DER-SP</h3><p>Quando a numeração do DER e do CONTRAN difere, o sistema segue o DER-SP e mostra o tipo da linha.</p></div>
+  </div>
+</div></section>
+
+<section class="s" id="rdo"><div class="wrap grid2">
+  <div class="rv">
+    <div class="sh" style="margin-bottom:20px"><span class="n">06 · RDO de obras e de conserva</span><h2>O dia da obra registrado, medido e comparado</h2><p>O Relatório Diário de Obra é preenchido pelo celular, com fotos legendadas, e alimenta a medição e o cronograma automaticamente.</p></div>
+    <ul class="ck">
+      <li>Clima do dia automático, equipe, equipamentos e ocorrências</li>
+      <li>Produção por item do orçamento, com rodovia e km</li>
+      <li>Orçamento importado do Excel, CSV ou colado</li>
+      <li>Documentos do contrato: aditivos, OS, cronograma, projeto e ART</li>
+      <li>Cronograma físico-financeiro e curva S previsto × executado</li>
+      <li>Relatórios de medição, produção por rodovia, resumo diário e relatório fotográfico</li>
+      <li>Situação de cada RDO: rascunho, concluído e aprovado pela fiscalização</li>
+    </ul>
+  </div>
+  <div class="win rv"><div class="top"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>&nbsp; Curva S · Contrato de conservação</div>
+    <svg viewBox="0 0 520 300" style="display:block;width:100%;height:auto">
+      <g stroke="#232b42"><line x1="50" y1="40" x2="500" y2="40"/><line x1="50" y1="100" x2="500" y2="100"/><line x1="50" y1="160" x2="500" y2="160"/><line x1="50" y1="220" x2="500" y2="220"/></g>
+      <line x1="50" y1="250" x2="500" y2="250" stroke="#3a4462"/>
+      <g fill="#9aa3bd" font-size="12" font-family="system-ui"><text x="40" y="44" text-anchor="end">100%</text><text x="40" y="164" text-anchor="end">50%</text><text x="40" y="254" text-anchor="end">0</text>
+      <text x="80" y="272">jan</text><text x="150" y="272">mar</text><text x="225" y="272">mai</text><text x="300" y="272">jul</text><text x="375" y="272">set</text><text x="450" y="272">nov</text></g>
+      <path d="M50 250 C150 245 200 200 270 150 S400 45 500 40" fill="none" stroke="#3d8bfd" stroke-width="3.5" stroke-dasharray="8 6"/>
+      <path d="M50 250 C150 248 200 215 270 172 S330 120 360 108" fill="none" stroke="#ffb300" stroke-width="4"/>
+      <circle cx="360" cy="108" r="6" fill="#ffb300"/>
+      <rect x="300" y="64" width="140" height="30" rx="8" fill="#151c2e" stroke="#ffb300"/><text x="370" y="84" fill="#ffd166" font-size="13" text-anchor="middle" font-family="system-ui" font-weight="700">Executado 62,8%</text>
+      <g font-size="12" font-family="system-ui"><rect x="60" y="14" width="14" height="4" fill="#3d8bfd"/><text x="80" y="20" fill="#c3c9dc">Previsto</text><rect x="150" y="14" width="14" height="4" fill="#ffb300"/><text x="170" y="20" fill="#c3c9dc">Executado</text></g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="s" id="acesso"><div class="wrap grid2">
+  <div class="rv">
+    <div class="sh" style="margin-bottom:20px"><span class="n">07 · Organização e acesso</span><h2>Cada um vê só o que é seu</h2><p>Os dados ficam organizados por cliente, trecho, projeto e rodovia. Cada usuário recebe a sua chave, com papel de gestor ou técnico e os projetos liberados para ele.</p></div>
+    <ul class="ck">
+      <li>Login com usuário e senha, ou código curto de ativação no app e na web</li>
+      <li>Bloqueio automático depois de várias tentativas erradas</li>
+      <li>Quem atende mais de um cliente troca de cliente no topo do painel</li>
+      <li>Dados no servidor do DVA Roads, com cópia no Google Drive</li>
+      <li>Exportação para Excel a qualquer momento: os dados são do cliente</li>
+    </ul>
+  </div>
+  <div class="tree rv">
+    <b>Cliente</b> <small>órgão rodoviário, concessionária ou empresa</small><br>
+    ├─ <b>Trecho</b> <small>regional, lote ou trecho de concessão</small><br>
+    │&nbsp;&nbsp;├─ <b>Conservação</b><br>
+    │&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└─ Contrato de conserva → rodovias<br>
+    │&nbsp;&nbsp;└─ <b>Obras</b><br>
+    │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ Contrato de obra (RDO) → rodovia<br>
+    └─ <b>Inventário único</b> <small>placas, defensas, lombadas, radares, SH</small><br><br>
+    <small>👤 Gestor: vê tudo do cliente · 👷 Técnico: só os projetos liberados</small>
+  </div>
+</div></section>
+
+<section class="s" id="para-quem"><div class="wrap">
+  <div class="sh rv"><span class="n">Para quem</span><h2>Feito por quem vive a rodovia</h2><p>O DVA Roads nasceu da rotina de engenharia em obras e conservação rodoviária e atende quem precisa de controle no campo e números confiáveis no escritório.</p></div>
+  <div class="who">
+    <div class="f rv"><div class="ic">🏛️</div><h3>Órgãos rodoviários</h3><p>Inventário da malha, fiscalização de contratos e controle de reposição.</p></div>
+    <div class="f rv"><div class="ic">🛣️</div><h3>Concessionárias</h3><p>Cadastro por trecho, leitura do RA e histórico de cada dispositivo.</p></div>
+    <div class="f rv"><div class="ic">🏗️</div><h3>Construtoras e conservadoras</h3><p>RDO, medição, curva S e relatório fotográfico para a fiscalização.</p></div>
+    <div class="f rv"><div class="ic">🪧</div><h3>Empresas de sinalização</h3><p>Levantamento, diagramação e arquivo pronto para produzir as placas.</p></div>
+  </div>
+</div></section>
+
+<section class="final" id="contato"><div class="wrap rv">
+  <span class="kicker">Uso profissional · acesso por chave</span>
+  <h2>Quer ver o DVA Roads funcionando?</h2>
+  <p>O sistema é liberado por chave de acesso para cada empresa ou órgão. Fale comigo para marcar uma apresentação e conversar sobre o seu contrato.</p>
+  <div class="cta">
+    <a class="btn main" id="wa2" target="_blank" rel="noopener" href="#">💬 WhatsApp (16) 98111-9990</a>
+    <a class="btn" href="mailto:dvabrao@gmail.com?subject=DVA%20Roads%20-%20apresenta%C3%A7%C3%A3o">✉ dvabrao@gmail.com</a>
+  </div>
+</div></section>
+
+<footer>
+  <a href="index.html">← Oficina de Aplicativos DVA</a><br>
+  DVA Roads · Daniel Vale Abrão, engenheiro civil · © <span id="yr"></span> DVABRAO SERVIÇOS LTDA · Ribeirão Preto, SP
+</footer>
+<script>
+const wa='https://wa.me/5516981119990?text='+encodeURIComponent('Olá, Daniel! Vi a página do DVA Roads e gostaria de uma apresentação.');
+document.getElementById('wa1').href=wa;document.getElementById('wa2').href=wa;
+document.getElementById('yr').textContent=new Date().getFullYear();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+</script>
+</body></html>
