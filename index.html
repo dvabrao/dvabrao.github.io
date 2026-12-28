@@ -44,6 +44,10 @@ footer a{color:var(--acc);text-decoration:none}
 .msg .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}@media(max-width:700px){.msg .row{grid-template-columns:1fr}}
 .msg input,.msg select,.msg textarea{width:100%;box-sizing:border-box;background:#0f1322;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:15px}
 .msg textarea{min-height:110px;margin-top:10px;resize:vertical}.msg .act{margin-top:12px}.msg .aviso{color:#ff8a80;font-size:14px;margin-top:8px;min-height:1em}
+.rate{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.rate .st{display:inline-flex;gap:2px}.rate .st button{background:none;border:0;padding:0 1px;font-size:24px;line-height:1;cursor:pointer;color:#3a4260;transition:transform .12s}
+.rate .st button.on{color:#ffc107}.rate .st button:hover{transform:scale(1.18)}.rate.voted .st button{cursor:default}.rate.voted .st button:hover{transform:none}
+.rate b{color:var(--tx)}
 </style></head><body>
 <header class="hero">
   <div class="logo">DVA</div>
@@ -100,8 +104,21 @@ async function latest(repo){const key='rel_'+repo;
   const r=await fetch(`https://api.github.com/repos/${USER}/${repo}/releases/latest`);if(!r.ok)throw new Error(r.status);const j=await r.json();
   const d={tag:j.tag_name,date:j.published_at,apk:(j.assets.find(x=>/\.apk$/i.test(x.name))||{}).browser_download_url,html:(j.assets.find(x=>/\.html?$/i.test(x.name))||{}).browser_download_url};
   try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d}))}catch(e){}return d}
+const RATE='https://abacus.jasoncameron.dev',RNS='dvabrao-site';
+function rateBox(key){const el=document.createElement('div');el.className='rate';
+  el.innerHTML='<span class="st">'+[1,2,3,4,5].map(n=>`<button type="button" aria-label="${n} estrela${n>1?'s':''}" data-n="${n}">★</button>`).join('')+'</span><span class="txt">carregando avaliações…</span>';
+  const bts=[...el.querySelectorAll('button')],txt=el.querySelector('.txt');let cnt=[0,0,0,0,0];
+  const mine=()=>{try{return +localStorage.getItem('voto_'+key)||0}catch(e){return 0}};
+  function paint(h){const tot=cnt.reduce((a,b)=>a+b,0),avg=tot?cnt.reduce((a,c,i)=>a+c*(i+1),0)/tot:0,m=mine(),show=h||m||Math.round(avg);
+    bts.forEach((b,i)=>b.classList.toggle('on',i<show));el.classList.toggle('voted',!!m);
+    txt.innerHTML=(tot?`<b>${avg.toFixed(1).replace('.',',')}</b> · ${tot} avaliaç${tot>1?'ões':'ão'}`:'Seja o primeiro a avaliar')+(m?` · sua nota: ${m}`:'')}
+  Promise.all([1,2,3,4,5].map(n=>fetch(`${RATE}/get/${RNS}/${key}-s${n}`).then(r=>r.ok?r.json():{value:0}).then(j=>j.value||0).catch(()=>0))).then(v=>{cnt=v;paint()});
+  bts.forEach(b=>{const n=+b.dataset.n;b.onmouseenter=()=>{if(!mine())paint(n)};b.onmouseleave=()=>paint();
+    b.onclick=()=>{if(mine())return;try{localStorage.setItem('voto_'+key,n)}catch(e){}cnt[n-1]++;paint();txt.innerHTML+=' · obrigado!';
+      fetch(`${RATE}/hit/${RNS}/${key}-s${n}`).catch(()=>{})}});
+  return el}
 const box=document.getElementById('apps');
-function appCard(a){const el=card(a);box.appendChild(el);
+function appCard(a){const el=card(a);el.querySelector('.act').before(rateBox(a.repo));box.appendChild(el);
   latest(a.repo).then(d=>{const v=(d.tag||'').replace(/^v/i,'');
     const novo=Date.now()-new Date(d.date).getTime()<15*864e5;el.querySelector('.ver').innerHTML=`Versão <b>${esc(v)}</b> · ${fmt(d.date)}${novo?'<span class="badge show">Atualizado</span>':''}`;
     const b=el.querySelector('.btn.main');if(d.apk){b.href=d.apk;b.textContent='⬇ Baixar APK '+v}b.classList.remove('off');
@@ -111,7 +128,7 @@ function appCard(a){const el=card(a);box.appendChild(el);
 function proCard(){const el=document.createElement('article');el.className='card pro';el.style.setProperty('--g',PRO.g);
   el.innerHTML=`<div class="top"><div class="ic">${PRO.icon}</div><div><h2>${PRO.name}</h2><div class="ver">uso profissional · acesso por chave</div></div></div>
   <span class="tag">Para empresas e órgãos</span><p>${esc(PRO.desc)}</p><ul>${PRO.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
-  <div class="act"><a class="btn main" href="roads.html" target="_blank" rel="noopener">🛣️ Conhecer o DVA Roads</a><a class="btn" href="https://wa.me/5516981119990?text=${encodeURIComponent('Olá, Daniel! Quero saber mais sobre o DVA Roads.')}" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn" href="mailto:dvabrao@gmail.com?subject=DVA%20Roads">✉ E-mail</a></div>`;box.appendChild(el)}
+  <div class="act"><a class="btn main" href="roads.html" target="_blank" rel="noopener">🛣️ Conhecer o DVA Roads</a><a class="btn" href="https://wa.me/5516981119990?text=${encodeURIComponent('Olá, Daniel! Quero saber mais sobre o DVA Roads.')}" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn" href="mailto:dvabrao@gmail.com?subject=DVA%20Roads">✉ E-mail</a></div>`;el.querySelector('.act').before(rateBox('dva-roads'));box.appendChild(el)}
 function enviar(via){const t=document.getElementById('mTxt').value.trim(),av=document.getElementById('mAviso');
   if(!t){av.textContent='Escreva a mensagem antes de enviar.';return}av.textContent='';
   const n=document.getElementById('mNome').value.trim(),tipo=document.getElementById('mTipo').value,app=document.getElementById('mApp').value;
