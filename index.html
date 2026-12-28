@@ -105,7 +105,8 @@ function appCard(a){const el=card(a);box.appendChild(el);
   latest(a.repo).then(d=>{const v=(d.tag||'').replace(/^v/i,'');
     const novo=Date.now()-new Date(d.date).getTime()<15*864e5;el.querySelector('.ver').innerHTML=`Versão <b>${esc(v)}</b> · ${fmt(d.date)}${novo?'<span class="badge show">Atualizado</span>':''}`;
     const b=el.querySelector('.btn.main');if(d.apk){b.href=d.apk;b.textContent='⬇ Baixar APK '+v}b.classList.remove('off');
-    if(d.html)fetch('web/'+a.repo+'.html',{method:'HEAD'}).then(r=>{if(!r.ok)return;const h=document.createElement('a');h.className='btn';h.href='web/'+a.repo+'.html';h.target='_blank';h.rel='noopener';h.textContent='💻 Abrir no navegador';el.querySelector('.act').appendChild(h)}).catch(()=>{});
+    const web1='web/'+a.repo+'.html',web2='web/'+a.repo+'/index.html';
+    fetch(web1,{method:'HEAD'}).then(r=>r.ok?web1:fetch(web2,{method:'HEAD'}).then(q=>q.ok?web2:null)).then(u=>{if(!u)return;const h=document.createElement('a');h.className='btn';h.href=u;h.target='_blank';h.rel='noopener';h.textContent='💻 Abrir no navegador';el.querySelector('.act').appendChild(h)}).catch(()=>{});
   }).catch(()=>{el.querySelector('.ver').textContent='veja a última versão no GitHub';el.querySelector('.btn.main').classList.remove('off')})}
 function proCard(){const el=document.createElement('article');el.className='card pro';el.style.setProperty('--g',PRO.g);
   el.innerHTML=`<div class="top"><div class="ic">${PRO.icon}</div><div><h2>${PRO.name}</h2><div class="ver">uso profissional · acesso por chave</div></div></div>

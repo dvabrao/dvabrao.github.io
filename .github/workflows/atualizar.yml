@@ -14,8 +14,12 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           for repo in $(jq -r '.[].repo' apps.json); do
-            url=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/dvabrao/$repo/releases/latest" | jq -r '[.assets[]? | select(.name|test("\\.html?$";"i"))][0].browser_download_url // empty')
-            if [ -n "$url" ]; then curl -sL "$url" -o "web/$repo.html.new" && mv "web/$repo.html.new" "web/$repo.html" && echo "ok $repo"; else echo "sem HTML: $repo"; fi
+            rel=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/dvabrao/$repo/releases/latest")
+            url=$(echo "$rel" | jq -r '[.assets[]? | select(.name|test("\\.html?$";"i"))][0].browser_download_url // empty')
+            zip=$(echo "$rel" | jq -r '[.assets[]? | select(.name|test("-web\\.zip$";"i"))][0].browser_download_url // empty')
+            if [ -n "$url" ]; then curl -sL "$url" -o "web/$repo.html.new" && mv "web/$repo.html.new" "web/$repo.html" && echo "ok $repo"
+            elif [ -n "$zip" ]; then curl -sL "$zip" -o /tmp/w.zip && rm -rf "web/$repo" && mkdir -p "web/$repo" && unzip -q /tmp/w.zip -d "web/$repo" && echo "ok pasta $repo"
+            else echo "sem HTML: $repo"; fi
           done
       - name: Publicar se mudou
         run: |
