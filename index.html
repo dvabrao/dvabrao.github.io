@@ -65,7 +65,7 @@ footer a{color:var(--acc);text-decoration:none}
   </section>
   <section class="msg" id="mensagem">
     <h3>💌 Fale comigo</h3>
-    <p>Mande elogios, sugestões ou avise se algum app deu problema. Escreva aqui e escolha por onde enviar.</p>
+    <p>Mande elogios, sugestões ou avise se algum app deu problema. A mensagem chega direto para mim.</p>
     <div class="row">
       <input id="mNome" placeholder="Seu nome (opcional)" maxlength="60">
       <select id="mTipo"><option>Elogio</option><option>Sugestão</option><option>Problema</option><option>Outro assunto</option></select>
@@ -73,7 +73,8 @@ footer a{color:var(--acc);text-decoration:none}
     </div>
     <textarea id="mTxt" placeholder="Sua mensagem…" maxlength="1500"></textarea>
     <div class="aviso" id="mAviso"></div>
-    <div class="act"><button class="btn main" onclick="enviar('wa')">💬 Enviar pelo WhatsApp</button><button class="btn" onclick="enviar('mail')">✉ Enviar por e-mail</button></div>
+    <input id="mMail" type="email" placeholder="Seu e-mail para resposta (opcional)" maxlength="80" style="margin-top:10px">
+    <div class="act"><button class="btn main" id="mBtn" onclick="enviar('site')">📨 Enviar mensagem</button><button class="btn" onclick="enviar('wa')">💬 Prefiro WhatsApp</button></div>
   </section>
 </main>
 <footer>
@@ -82,6 +83,7 @@ footer a{color:var(--acc);text-decoration:none}
 </footer>
 <script>
 const USER='dvabrao';
+const FORM='https://formsubmit.co/ajax/dvabrao@gmail.com';
 // A lista de apps fica no arquivo apps.json
 let APPS=[];
 const PRO={name:'DVA Roads',icon:'🛣️',g:'linear-gradient(135deg,#37474f,#ffb300)',
@@ -113,6 +115,12 @@ function enviar(via){const t=document.getElementById('mTxt').value.trim(),av=doc
   if(!t){av.textContent='Escreva a mensagem antes de enviar.';return}av.textContent='';
   const n=document.getElementById('mNome').value.trim(),tipo=document.getElementById('mTipo').value,app=document.getElementById('mApp').value;
   const txt=`${tipo} sobre ${app==='Geral'?'a Oficina de Aplicativos DVA':app}\n\n${t}${n?'\n\n— '+n:''}`;
+  if(via==='site'){const bt=document.getElementById('mBtn'),em=document.getElementById('mMail').value.trim();bt.disabled=true;bt.textContent='Enviando…';
+    fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({_subject:'Site DVA · '+tipo+' · '+app,_template:'table',_captcha:'false',Assunto:tipo,App:app,Nome:n||'(não informado)',...(em?{email:em,_replyto:em}:{}),Mensagem:t})})
+    .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;av.style.color='#8be28b';av.textContent='Mensagem enviada. Obrigado!';document.getElementById('mTxt').value=''})
+    .catch(()=>{av.style.color='';av.textContent='Não deu para enviar agora. Tente de novo ou use o WhatsApp.'})
+    .finally(()=>{bt.disabled=false;bt.textContent='📨 Enviar mensagem'});return}
   if(via==='wa')window.open('https://wa.me/5516981119990?text='+encodeURIComponent('Olá, Daniel! '+txt),'_blank','noopener');
   else location.href='mailto:dvabrao@gmail.com?subject='+encodeURIComponent(tipo+' · '+app)+'&body='+encodeURIComponent(txt)}
 function opcoesApps(){const s=document.getElementById('mApp');[...APPS.map(a=>a.name),PRO.name].forEach(n=>{const o=document.createElement('option');o.textContent=n;s.appendChild(o)})}
