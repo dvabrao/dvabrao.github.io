@@ -9,7 +9,41 @@
    "Mais de 60 rádios do Brasil e dos EUA, com visualizador de áudio",
    "Alarme com rádio ou bipe, soneca e volume crescente",
    "Brilho automático o dia todo e modo noturno para dormir"
-  ]
+  ],
+  "i18n": {
+   "en": {
+    "desc": "Desk clock with online radio, alarms and a panel with weather, timer and photo frame.",
+    "feats": [
+     "Over 60 radio stations from Brazil and the US, with audio visualizer",
+     "Alarm with radio or beep, snooze and rising volume",
+     "Automatic brightness all day and a night mode for sleeping"
+    ]
+   },
+   "es": {
+    "desc": "Reloj de mesa con radios en línea, alarmas y un panel con clima, temporizador y portarretratos.",
+    "feats": [
+     "Más de 60 radios de Brasil y EE. UU., con visualizador de audio",
+     "Alarma con radio o pitido, repetición y volumen creciente",
+     "Brillo automático todo el día y modo nocturno para dormir"
+    ]
+   },
+   "fr": {
+    "desc": "Horloge de bureau avec radios en ligne, alarmes et un tableau avec météo, minuteur et cadre photo.",
+    "feats": [
+     "Plus de 60 radios du Brésil et des États-Unis, avec visualiseur audio",
+     "Réveil avec radio ou bip, répétition et volume progressif",
+     "Luminosité automatique toute la journée et mode nuit pour dormir"
+    ]
+   },
+   "zh": {
+    "desc": "桌面时钟，带网络电台、闹钟，以及天气、计时器和相框面板。",
+    "feats": [
+     "60 多个巴西和美国电台，带音频可视化",
+     "电台或蜂鸣闹钟，贪睡和音量渐强",
+     "全天自动亮度，以及睡眠夜间模式"
+    ]
+   }
+  }
  },
  {
   "repo": "dva-logic",
@@ -21,7 +55,41 @@
    "Sudoku, Palavras Cruzadas e Caça-Palavras estilo revista",
    "Jogos de cartas, sinuca e arco e flecha",
    "Seção Atari com os jogos clássicos do Kata Robô"
-  ]
+  ],
+  "i18n": {
+   "en": {
+    "desc": "Brain games for all ages, in easy, medium and hard levels.",
+    "feats": [
+     "Sudoku, crosswords and word search, magazine style",
+     "Card games, pool and archery",
+     "Atari section with Kata Robô's classic games"
+    ]
+   },
+   "es": {
+    "desc": "Juegos de lógica para todas las edades, en niveles fácil, medio y difícil.",
+    "feats": [
+     "Sudoku, crucigramas y sopa de letras estilo revista",
+     "Juegos de cartas, billar y tiro con arco",
+     "Sección Atari con los juegos clásicos de Kata Robô"
+    ]
+   },
+   "fr": {
+    "desc": "Jeux de réflexion pour tous les âges, en niveaux facile, moyen et difficile.",
+    "feats": [
+     "Sudoku, mots croisés et mots mêlés façon magazine",
+     "Jeux de cartes, billard et tir à l'arc",
+     "Section Atari avec les jeux classiques de Kata Robô"
+    ]
+   },
+   "zh": {
+    "desc": "适合所有年龄的益智游戏，分简单、中等和困难三个难度。",
+    "feats": [
+     "杂志风格的数独、填字游戏和找字游戏",
+     "纸牌、台球和射箭游戏",
+     "Atari 专区，收录 Kata Robô 的经典游戏"
+    ]
+   }
+  }
  },
  {
   "repo": "supercalc-dva",
@@ -33,7 +101,41 @@
    "Modos RPN e convencional, com pilha visível",
    "Financeira: n, i, PV, PMT, FV, %T e Δ%",
    "Estatística em tabela e memórias M1 a M10"
-  ]
+  ],
+  "i18n": {
+   "en": {
+    "desc": "Scientific, financial and statistical calculator, inspired by the HP 12C and 48G.",
+    "feats": [
+     "RPN and conventional modes, with visible stack",
+     "Financial: n, i, PV, PMT, FV, %T and Δ%",
+     "Statistics in a table and memories M1 to M10"
+    ]
+   },
+   "es": {
+    "desc": "Calculadora científica, financiera y estadística, inspirada en las HP 12C y 48G.",
+    "feats": [
+     "Modos RPN y convencional, con pila visible",
+     "Financiera: n, i, PV, PMT, FV, %T y Δ%",
+     "Estadística en tabla y memorias M1 a M10"
+    ]
+   },
+   "fr": {
+    "desc": "Calculatrice scientifique, financière et statistique, inspirée des HP 12C et 48G.",
+    "feats": [
+     "Modes RPN et classique, avec pile visible",
+     "Financière : n, i, PV, PMT, FV, %T et Δ%",
+     "Statistiques en tableau et mémoires M1 à M10"
+    ]
+   },
+   "zh": {
+    "desc": "科学、财务和统计计算器，灵感来自 HP 12C 和 48G。",
+    "feats": [
+     "RPN 和常规模式，堆栈可见",
+     "财务：n、i、PV、PMT、FV、%T 和 Δ%",
+     "表格统计和 M1 至 M10 存储"
+    ]
+   }
+  }
  },
  {
   "repo": "dva-pass",
@@ -45,7 +147,41 @@
    "Abre e salva arquivos .kdbx (KeePass)",
    "Funciona no celular e no computador",
    "Suas senhas ficam só com você"
-  ]
+  ],
+  "i18n": {
+   "en": {
+    "desc": "KeePass-style password manager with a clean, readable look.",
+    "feats": [
+     "Opens and saves .kdbx files (KeePass)",
+     "Works on phone and computer",
+     "Your passwords stay with you only"
+    ]
+   },
+   "es": {
+    "desc": "Gestor de contraseñas estilo KeePass, con diseño limpio y legible.",
+    "feats": [
+     "Abre y guarda archivos .kdbx (KeePass)",
+     "Funciona en el celular y en la computadora",
+     "Tus contraseñas quedan solo contigo"
+    ]
+   },
+   "fr": {
+    "desc": "Gestionnaire de mots de passe façon KeePass, au design clair et lisible.",
+    "feats": [
+     "Ouvre et enregistre les fichiers .kdbx (KeePass)",
+     "Fonctionne sur mobile et sur ordinateur",
+     "Vos mots de passe restent chez vous"
+    ]
+   },
+   "zh": {
+    "desc": "KeePass 风格的密码管理器，界面简洁易读。",
+    "feats": [
+     "打开和保存 .kdbx 文件（KeePass）",
+     "手机和电脑都能用",
+     "你的密码只保存在你自己手里"
+    ]
+   }
+  }
  },
  {
   "repo": "acordando-com-sabedoria",
@@ -57,7 +193,41 @@
    "Coletânea de frases motivacionais e religiosas",
    "Lembrete da frase do dia e das orações",
    "Música de fundo com modo silencioso"
-  ]
+  ],
+  "i18n": {
+   "en": {
+    "desc": "Quote of the day, good-morning messages and moments of prayer.",
+    "feats": [
+     "Collection of motivational and religious quotes",
+     "Reminder for the quote of the day and prayers",
+     "Background music with silent mode"
+    ]
+   },
+   "es": {
+    "desc": "Frases del día, mensajes de buenos días y momentos de oración.",
+    "feats": [
+     "Colección de frases motivacionales y religiosas",
+     "Recordatorio de la frase del día y de las oraciones",
+     "Música de fondo con modo silencioso"
+    ]
+   },
+   "fr": {
+    "desc": "Citations du jour, messages de bonjour et moments de prière.",
+    "feats": [
+     "Recueil de citations motivantes et religieuses",
+     "Rappel de la citation du jour et des prières",
+     "Musique de fond avec mode silencieux"
+    ]
+   },
+   "zh": {
+    "desc": "每日一句、早安问候和祈祷时刻。",
+    "feats": [
+     "励志与宗教语录合集",
+     "每日一句和祈祷提醒",
+     "背景音乐，可切换静音模式"
+    ]
+   }
+  }
  },
  {
   "repo": "hb-manu",
@@ -69,6 +239,40 @@
    "Galeria das peças com foto, tipo e nota",
    "Contagem de contas por cor",
    "Foto de um objeto vira molde pontilhado"
-  ]
+  ],
+  "i18n": {
+   "en": {
+    "desc": "An app for Hama Beads makers: keep your pieces and create patterns. Made for my daughter and for all kids who love this hobby.",
+    "feats": [
+     "Gallery of pieces with photo, type and notes",
+     "Bead count by color",
+     "A photo of an object becomes a dotted pattern"
+    ]
+   },
+   "es": {
+    "desc": "App para quien arma Hama Beads: guarda tus piezas y crea patrones. Hecha para mi hija y para todos los niños que aman este pasatiempo.",
+    "feats": [
+     "Galería de piezas con foto, tipo y nota",
+     "Conteo de cuentas por color",
+     "La foto de un objeto se convierte en patrón punteado"
+    ]
+   },
+   "fr": {
+    "desc": "Une appli pour les fans de Hama Beads : gardez vos créations et créez des modèles. Faite pour ma fille et pour tous les enfants qui aiment ce loisir.",
+    "feats": [
+     "Galerie des créations avec photo, type et note",
+     "Comptage des perles par couleur",
+     "La photo d'un objet devient un modèle en pointillés"
+    ]
+   },
+   "zh": {
+    "desc": "为 Hama 拼豆爱好者设计的应用：保存作品、制作图样。为我的女儿和所有喜欢这项爱好的孩子而做。",
+    "feats": [
+     "作品图库，带照片、类型和备注",
+     "按颜色统计豆子数量",
+     "物体照片自动变成点阵图样"
+    ]
+   }
+  }
  }
 ]
