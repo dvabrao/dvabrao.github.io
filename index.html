@@ -39,6 +39,11 @@ a{color:inherit}
 .howto ol{margin:0;padding-left:20px;color:#c6cbe0}
 footer{text-align:center;color:var(--mut);font-size:14px;padding:26px 18px 40px;border-top:1px solid var(--line)}
 footer a{color:var(--acc);text-decoration:none}
+.msg{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.msg h3{margin:0 0 4px;font-size:18px}.msg p{margin:0 0 14px;color:#c6cbe0}
+.msg .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}@media(max-width:700px){.msg .row{grid-template-columns:1fr}}
+.msg input,.msg select,.msg textarea{width:100%;box-sizing:border-box;background:#0f1322;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:15px}
+.msg textarea{min-height:110px;margin-top:10px;resize:vertical}.msg .act{margin-top:12px}.msg .aviso{color:#ff8a80;font-size:14px;margin-top:8px;min-height:1em}
 </style></head><body>
 <header class="hero">
   <div class="logo">DVA</div>
@@ -57,6 +62,18 @@ footer a{color:var(--acc);text-decoration:none}
     </ol>
     <h3 style="margin-top:16px">No computador, iPhone ou iPad</h3>
     <p style="margin:0;color:#c6cbe0">Toque em <b>Abrir no navegador</b>: o app roda direto nesta página, sem instalar nada. No iPhone e no iPad algumas funções ficam limitadas (a rádio pode parar com a tela apagada e o alarme não toca com o app fechado).</p>
+  </section>
+  <section class="msg" id="mensagem">
+    <h3>💌 Fale comigo</h3>
+    <p>Mande elogios, sugestões ou avise se algum app deu problema. Escreva aqui e escolha por onde enviar.</p>
+    <div class="row">
+      <input id="mNome" placeholder="Seu nome (opcional)" maxlength="60">
+      <select id="mTipo"><option>Elogio</option><option>Sugestão</option><option>Problema</option><option>Outro assunto</option></select>
+      <select id="mApp"><option>Geral</option></select>
+    </div>
+    <textarea id="mTxt" placeholder="Sua mensagem…" maxlength="1500"></textarea>
+    <div class="aviso" id="mAviso"></div>
+    <div class="act"><button class="btn main" onclick="enviar('wa')">💬 Enviar pelo WhatsApp</button><button class="btn" onclick="enviar('mail')">✉ Enviar por e-mail</button></div>
   </section>
 </main>
 <footer>
@@ -92,6 +109,13 @@ function proCard(){const el=document.createElement('article');el.className='card
   el.innerHTML=`<div class="top"><div class="ic">${PRO.icon}</div><div><h2>${PRO.name}</h2><div class="ver">uso profissional · acesso por chave</div></div></div>
   <span class="tag">Para empresas e órgãos</span><p>${esc(PRO.desc)}</p><ul>${PRO.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
   <div class="act"><a class="btn main" href="https://wa.me/5516981119990?text=${encodeURIComponent('Olá, Daniel! Quero saber mais sobre o DVA Roads.')}" target="_blank" rel="noopener">💬 Falar no WhatsApp</a><a class="btn" href="mailto:dvabrao@gmail.com?subject=DVA%20Roads">✉ E-mail</a></div>`;box.appendChild(el)}
-fetch('apps.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{APPS=list;APPS.forEach(appCard);proCard()}).catch(()=>proCard());
+function enviar(via){const t=document.getElementById('mTxt').value.trim(),av=document.getElementById('mAviso');
+  if(!t){av.textContent='Escreva a mensagem antes de enviar.';return}av.textContent='';
+  const n=document.getElementById('mNome').value.trim(),tipo=document.getElementById('mTipo').value,app=document.getElementById('mApp').value;
+  const txt=`${tipo} sobre ${app==='Geral'?'a Oficina de Aplicativos DVA':app}\n\n${t}${n?'\n\n— '+n:''}`;
+  if(via==='wa')window.open('https://wa.me/5516981119990?text='+encodeURIComponent('Olá, Daniel! '+txt),'_blank','noopener');
+  else location.href='mailto:dvabrao@gmail.com?subject='+encodeURIComponent(tipo+' · '+app)+'&body='+encodeURIComponent(txt)}
+function opcoesApps(){const s=document.getElementById('mApp');[...APPS.map(a=>a.name),PRO.name].forEach(n=>{const o=document.createElement('option');o.textContent=n;s.appendChild(o)})}
+fetch('apps.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{APPS=list;APPS.forEach(appCard);proCard();opcoesApps()}).catch(()=>proCard());
 document.getElementById('yr').textContent=new Date().getFullYear();
 </script></body></html>
