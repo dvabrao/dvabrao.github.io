@@ -1,0 +1,25 @@
+name: Atualizar apps no site
+# Copia a versão para navegador (HTML) mais nova de cada app, dos Releases, para a pasta web/
+on:
+  push: { branches: [main] }
+  schedule: [ { cron: '17 */6 * * *' } ]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar o HTML mais novo de cada app
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          for repo in $(jq -r '.[].repo' apps.json); do
+            url=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/dvabrao/$repo/releases/latest" | jq -r '[.assets[]? | select(.name|test("\\.html?$";"i"))][0].browser_download_url // empty')
+            if [ -n "$url" ]; then curl -sL "$url" -o "web/$repo.html.new" && mv "web/$repo.html.new" "web/$repo.html" && echo "ok $repo"; else echo "sem HTML: $repo"; fi
+          done
+      - name: Publicar se mudou
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A web
+          git diff --cached --quiet || (git commit -m "Atualiza versões dos apps" && git push)

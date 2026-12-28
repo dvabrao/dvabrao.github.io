@@ -1,0 +1,74 @@
+[
+ {
+  "repo": "radio-relogio",
+  "name": "Rádio Relógio do Daniel",
+  "icon": "📻",
+  "g": "linear-gradient(135deg,#7b1fa2,#ec407a)",
+  "desc": "Relógio de mesa com rádios online, alarmes e um painel com clima, timer e porta-retratos.",
+  "feats": [
+   "Mais de 60 rádios do Brasil e dos EUA, com visualizador de áudio",
+   "Alarme com rádio ou bipe, soneca e volume crescente",
+   "Brilho automático o dia todo e modo noturno para dormir"
+  ]
+ },
+ {
+  "repo": "dva-logic",
+  "name": "DVA Logic Games",
+  "icon": "🧩",
+  "g": "linear-gradient(135deg,#1565c0,#26c6da)",
+  "desc": "Jogos de raciocínio para todas as idades, em níveis fácil, médio e difícil.",
+  "feats": [
+   "Sudoku, Palavras Cruzadas e Caça-Palavras estilo revista",
+   "Jogos de cartas, sinuca e arco e flecha",
+   "Seção Atari com os jogos clássicos do Kagorama"
+  ]
+ },
+ {
+  "repo": "supercalc-dva",
+  "name": "Supercalculadora DVA",
+  "icon": "🧮",
+  "g": "linear-gradient(135deg,#00897b,#9ccc65)",
+  "desc": "Calculadora científica, financeira e estatística, inspirada nas HP 12C e 48G.",
+  "feats": [
+   "Modos RPN e convencional, com pilha visível",
+   "Financeira: n, i, PV, PMT, FV, %T e Δ%",
+   "Estatística em tabela e memórias M1 a M10"
+  ]
+ },
+ {
+  "repo": "dva-pass",
+  "name": "DVA Pass",
+  "icon": "🔐",
+  "g": "linear-gradient(135deg,#283593,#7e57c2)",
+  "desc": "Gerenciador de senhas no estilo KeePass, com visual limpo e legível.",
+  "feats": [
+   "Abre e salva arquivos .kdbx (KeePass)",
+   "Funciona no celular e no computador",
+   "Suas senhas ficam só com você"
+  ]
+ },
+ {
+  "repo": "acordando-com-sabedoria",
+  "name": "Bom Dia, Graças a Deus",
+  "icon": "🙏",
+  "g": "linear-gradient(135deg,#ff9800,#ffd54f)",
+  "desc": "Frases do dia, mensagens de bom dia e momentos de oração.",
+  "feats": [
+   "Coletânea de frases motivacionais e religiosas",
+   "Lembrete da frase do dia e das orações",
+   "Música de fundo com modo silencioso"
+  ]
+ },
+ {
+  "repo": "hb-manu",
+  "name": "Hamabeds da Manu",
+  "icon": "💗",
+  "g": "linear-gradient(135deg,#f06292,#ffb3d1)",
+  "desc": "App para quem monta Hama Beads: guarde suas peças e crie moldes. Feito por Manu Borges Abrão.",
+  "feats": [
+   "Galeria das peças com foto, tipo e nota",
+   "Contagem de contas por cor",
+   "Foto de um objeto vira molde pontilhado"
+  ]
+ }
+]

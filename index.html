@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oficina de Aplicativos DVA</title>
+<meta name="description" content="Aplicativos Android criados por Daniel Vale Abrão — DVABRAO SERVIÇOS LTDA">
+<meta name="theme-color" content="#0b0d17">
+<style>
+:root{--bg:#0b0d17;--card:#141828;--line:#242a40;--tx:#e9ecf5;--mut:#9aa3bd;--acc:#ffb347}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+a{color:inherit}
+.hero{position:relative;overflow:hidden;padding:64px 20px 56px;text-align:center;background:radial-gradient(120% 90% at 15% 0%,#3b1d6e 0%,transparent 55%),radial-gradient(90% 80% at 90% 10%,#0e4f6e 0%,transparent 60%),var(--bg)}
+.hero .logo{width:76px;height:76px;border-radius:22px;margin:0 auto 18px;display:grid;place-items:center;font-weight:900;font-size:26px;letter-spacing:-1px;background:linear-gradient(135deg,#ff9800,#e91e63 55%,#7b1fa2);box-shadow:0 12px 40px rgba(233,30,99,.35)}
+.hero h1{margin:0;font-size:clamp(28px,5vw,46px);letter-spacing:-.02em}
+.hero p{margin:10px auto 0;max-width:620px;color:var(--mut);font-size:17px}
+.hero .by{margin-top:16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#c7cde0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin-top:-24px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#3a4366}
+.top{display:flex;gap:14px;align-items:center}
+.ic{width:58px;height:58px;border-radius:17px;flex:0 0 auto;display:grid;place-items:center;font-size:28px;background:var(--g);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.card h2{margin:0;font-size:20px;line-height:1.2}
+.ver{font-size:13px;color:var(--mut);margin-top:2px}
+.ver b{color:var(--tx);font-weight:600}
+.badge{margin-left:8px;font-size:11px;font-weight:700;padding:2px 8px;vertical-align:1px;border-radius:20px;background:#1f3b2a;color:#7ee2a0;border:1px solid #2f6b45;display:none}
+.badge.show{display:inline-block}
+.card p{margin:0;color:#c6cbe0;font-size:15px}
+.card ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px}
+.card ul li{margin:2px 0}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:11px 18px;border-radius:14px;border:1px solid var(--line);background:#1b2034;color:var(--tx);cursor:pointer}
+.btn.main{background:var(--acc);color:#1a1200;border-color:var(--acc)}
+.btn.main:hover{filter:brightness(1.08)}
+.btn.off{opacity:.5;pointer-events:none}
+.pro{border-color:#3d3166;background:linear-gradient(160deg,#1c1733,#141828 60%)}
+.pro .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c9b6ff;background:#2a2150;border:1px solid #4a3c86;border-radius:20px;padding:3px 10px;width:max-content}
+.howto{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.howto h3{margin:0 0 8px;font-size:18px}
+.howto ol{margin:0;padding-left:20px;color:#c6cbe0}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:26px 18px 40px;border-top:1px solid var(--line)}
+footer a{color:var(--acc);text-decoration:none}
+</style></head><body>
+<header class="hero">
+  <div class="logo">DVA</div>
+  <h1>Oficina de Aplicativos DVA</h1>
+  <p>Aplicativos Android feitos sob medida para o dia a dia: rádio-relógio, jogos, calculadora, senhas e muito mais. Baixe direto no celular ou use no computador pelo navegador, de graça.</p>
+  <div class="by">Daniel Vale Abrão · DVABRAO SERVIÇOS LTDA</div>
+</header>
+<main class="wrap">
+  <section class="grid" id="apps"></section>
+  <section class="howto" id="instalar">
+    <h3>Como instalar no Android</h3>
+    <ol>
+      <li>Toque em <b>Baixar APK</b> no app que você quer.</li>
+      <li>Abra o arquivo baixado. Na primeira vez, o Android pede para <b>permitir instalar apps desta fonte</b> (o navegador): é só permitir.</li>
+      <li>Toque em <b>Instalar</b>. Para atualizar, baixe a versão nova e instale por cima: seus dados continuam no aparelho.</li>
+    </ol>
+    <h3 style="margin-top:16px">No computador, iPhone ou iPad</h3>
+    <p style="margin:0;color:#c6cbe0">Toque em <b>Abrir no navegador</b>: o app roda direto nesta página, sem instalar nada. No iPhone e no iPad algumas funções ficam limitadas (a rádio pode parar com a tela apagada e o alarme não toca com o app fechado).</p>
+  </section>
+</main>
+<footer>
+  Contato: <a href="mailto:dvabrao@gmail.com">dvabrao@gmail.com</a> · <a href="https://wa.me/5516981119990" target="_blank" rel="noopener">WhatsApp (16) 98111-9990</a><br>
+  © <span id="yr"></span> DVABRAO SERVIÇOS LTDA · Ribeirão Preto, SP
+</footer>
+<script>
+const USER='dvabrao';
+// A lista de apps fica no arquivo apps.json
+let APPS=[];
+const PRO={name:'DVA Roads',icon:'🛣️',g:'linear-gradient(135deg,#37474f,#ffb300)',
+  desc:'Plataforma profissional para obras, conservação e levantamentos de rodovias.',
+  feats:['Levantamentos de pavimento e sinalização horizontal e vertical em km e estacas','Inventário de placas com registro, QR Code e histórico, defensas, lombadas e radares','Painel web por cliente, com usuários e chaves de acesso','RDO de obras e de conserva']};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=d=>new Date(d).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'});
+function card(a){const el=document.createElement('article');el.className='card';el.style.setProperty('--g',a.g);
+  el.innerHTML=`<div class="top"><div class="ic">${a.icon}</div><div><h2>${esc(a.name)}</h2><div class="ver">buscando versão…</div></div></div>
+  <p>${esc(a.desc)}</p><ul>${a.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+  <div class="act"><a class="btn main off" href="https://github.com/${USER}/${a.repo}/releases/latest">⬇ Baixar APK</a></div>`;return el}
+async function latest(repo){const key='rel_'+repo;
+  try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<30*60000)return c.d}catch(e){}
+  const r=await fetch(`https://api.github.com/repos/${USER}/${repo}/releases/latest`);if(!r.ok)throw new Error(r.status);const j=await r.json();
+  const d={tag:j.tag_name,date:j.published_at,apk:(j.assets.find(x=>/\.apk$/i.test(x.name))||{}).browser_download_url,html:(j.assets.find(x=>/\.html?$/i.test(x.name))||{}).browser_download_url};
+  try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d}))}catch(e){}return d}
+const box=document.getElementById('apps');
+function appCard(a){const el=card(a);box.appendChild(el);
+  latest(a.repo).then(d=>{const v=(d.tag||'').replace(/^v/i,'');
+    const novo=Date.now()-new Date(d.date).getTime()<15*864e5;el.querySelector('.ver').innerHTML=`Versão <b>${esc(v)}</b> · ${fmt(d.date)}${novo?'<span class="badge show">Atualizado</span>':''}`;
+    const b=el.querySelector('.btn.main');if(d.apk){b.href=d.apk;b.textContent='⬇ Baixar APK '+v}b.classList.remove('off');
+    if(d.html)fetch('web/'+a.repo+'.html',{method:'HEAD'}).then(r=>{if(!r.ok)return;const h=document.createElement('a');h.className='btn';h.href='web/'+a.repo+'.html';h.target='_blank';h.rel='noopener';h.textContent='💻 Abrir no navegador';el.querySelector('.act').appendChild(h)}).catch(()=>{});
+  }).catch(()=>{el.querySelector('.ver').textContent='veja a última versão no GitHub';el.querySelector('.btn.main').classList.remove('off')})}
+function proCard(){const el=document.createElement('article');el.className='card pro';el.style.setProperty('--g',PRO.g);
+  el.innerHTML=`<div class="top"><div class="ic">${PRO.icon}</div><div><h2>${PRO.name}</h2><div class="ver">uso profissional · acesso por chave</div></div></div>
+  <span class="tag">Para empresas e órgãos</span><p>${esc(PRO.desc)}</p><ul>${PRO.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+  <div class="act"><a class="btn main" href="https://wa.me/5516981119990?text=${encodeURIComponent('Olá, Daniel! Quero saber mais sobre o DVA Roads.')}" target="_blank" rel="noopener">💬 Falar no WhatsApp</a><a class="btn" href="mailto:dvabrao@gmail.com?subject=DVA%20Roads">✉ E-mail</a></div>`;box.appendChild(el)}
+fetch('apps.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{APPS=list;APPS.forEach(appCard);proCard()}).catch(()=>proCard());
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script></body></html>
