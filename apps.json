@@ -54,7 +54,7 @@
   "feats": [
    "Sudoku, Palavras Cruzadas e Caça-Palavras estilo revista",
    "Jogos de cartas, sinuca e arco e flecha",
-   "Seção Atari com os jogos clássicos do Kata Robô"
+   "Seção Atari com jogos clássicos de fliperama"
   ],
   "i18n": {
    "en": {
@@ -62,7 +62,7 @@
     "feats": [
      "Sudoku, crosswords and word search, magazine style",
      "Card games, pool and archery",
-     "Atari section with Kata Robô's classic games"
+     "Atari section with classic arcade games"
     ]
    },
    "es": {
@@ -70,7 +70,7 @@
     "feats": [
      "Sudoku, crucigramas y sopa de letras estilo revista",
      "Juegos de cartas, billar y tiro con arco",
-     "Sección Atari con los juegos clásicos de Kata Robô"
+     "Sección Atari con juegos clásicos de arcade"
     ]
    },
    "fr": {
@@ -78,7 +78,7 @@
     "feats": [
      "Sudoku, mots croisés et mots mêlés façon magazine",
      "Jeux de cartes, billard et tir à l'arc",
-     "Section Atari avec les jeux classiques de Kata Robô"
+     "Section Atari avec des jeux d'arcade classiques"
     ]
    },
    "zh": {
@@ -86,7 +86,7 @@
     "feats": [
      "杂志风格的数独、填字游戏和找字游戏",
      "纸牌、台球和射箭游戏",
-     "Atari 专区，收录 Kata Robô 的经典游戏"
+     "Atari 专区，收录经典街机游戏"
     ]
    }
   }
