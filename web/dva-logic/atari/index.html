@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
-<title>Kagorama</title>
+<title>Atari · DVA Logic Games</title>
 
 <style>
 @font-face{font-family:'Press Start 2P';src:url('fonts/press-start-2p.woff2') format('woff2');font-display:swap}
@@ -167,7 +167,7 @@ body.embed #ovMenu{display:none!important}
   </div>
 
   <div class="ov on" id="ovMenu"><div class="wrap">
-    <div class="top"><h1>KAGORAMA</h1>
+    <div class="top"><h1>ATARI</h1>
       <div class="tools"><button class="ib" id="sndBtn" aria-label="Som"></button><button class="ib" id="cfgBtn" aria-label="Ajustes">⚙</button></div></div>
     <div class="cfg" id="cfg" hidden>
       <div class="row"><label class="lbl" for="pname">Jogador</label><input class="name" id="pname" maxlength="16" autocomplete="off"></div>
@@ -197,7 +197,7 @@ body.embed #ovMenu{display:none!important}
 <script>
 (()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const APP_VERSION='__APP_VERSION__';const KVER=APP_VERSION.indexOf('__')===0?'1.0 (prévia)':APP_VERSION;// versão real entra quando o APK é gerado
+const APP_VERSION='1.0.9';const KVER=APP_VERSION.indexOf('__')===0?'1.0 (prévia)':APP_VERSION;// versão real entra quando o APK é gerado
 const stage=$('#stage'), cv=$('#cv'), ctx=cv.getContext('2d');
 let SW=0,SH=0,W=800,H=450,K=1,rot=false,isLand=true;
 const dpr=Math.min(2,window.devicePixelRatio||1);
@@ -1500,7 +1500,7 @@ enduro:`<svg viewBox="0 0 64 64"><rect width="64" height="26" rx="8" fill="#5a8f
 };
 function renderFoot(){
   const el=$('#foot');if(!el)return;
-  el.innerHTML=(cloudOk?'☁️ Progresso salvo na sua conta':'📱 Progresso salvo neste aparelho')+'<div class="credit">KAGORAMA versão '+KVER+' · by nob</div>';
+  el.innerHTML=(cloudOk?'☁️ Progresso salvo na sua conta':'📱 Progresso salvo neste aparelho')+'<div class="credit">DVA Logic Games · Atari · versão '+KVER+' · by nob</div>';
 }
 function renderMenu(){
   $('#pname').value=S.name||'';
