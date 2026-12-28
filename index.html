@@ -83,7 +83,7 @@ footer a{color:var(--acc);text-decoration:none}
 </footer>
 <script>
 const USER='dvabrao';
-const FORM='https://formsubmit.co/ajax/dvabrao@gmail.com';
+const FORM='https://formsubmit.co/dvabrao@gmail.com';
 // A lista de apps fica no arquivo apps.json
 let APPS=[];
 const PRO={name:'DVA Roads',icon:'🛣️',g:'linear-gradient(135deg,#37474f,#ffb300)',
@@ -116,15 +116,17 @@ function enviar(via){const t=document.getElementById('mTxt').value.trim(),av=doc
   if(!t){av.textContent='Escreva a mensagem antes de enviar.';return}av.textContent='';
   const n=document.getElementById('mNome').value.trim(),tipo=document.getElementById('mTipo').value,app=document.getElementById('mApp').value;
   const txt=`${tipo} sobre ${app==='Geral'?'a Oficina de Aplicativos DVA':app}\n\n${t}${n?'\n\n— '+n:''}`;
-  if(via==='site'){const bt=document.getElementById('mBtn'),em=document.getElementById('mMail').value.trim();bt.disabled=true;bt.textContent='Enviando…';
-    fetch(FORM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({_subject:'Site DVA · '+tipo+' · '+app,_template:'table',_captcha:'false',Assunto:tipo,App:app,Nome:n||'(não informado)',...(em?{email:em,_replyto:em}:{}),Mensagem:t})})
-    .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0;av.style.color='#8be28b';av.textContent='Mensagem enviada. Obrigado!';document.getElementById('mTxt').value=''})
-    .catch(()=>{av.style.color='';av.textContent='Não deu para enviar agora. Tente de novo ou use o WhatsApp.'})
-    .finally(()=>{bt.disabled=false;bt.textContent='📨 Enviar mensagem'});return}
+  if(via==='site'){const em=document.getElementById('mMail').value.trim();
+    const f=document.createElement('form');f.method='POST';f.action=FORM;f.target='_blank';f.style.display='none';
+    const d={_subject:'Site DVA · '+tipo+' · '+app,_template:'table',_captcha:'false',_next:location.origin+location.pathname+'?enviado=1#mensagem',Assunto:tipo,App:app,Nome:n||'(não informado)',Mensagem:t};
+    if(em){d.email=em;d._replyto=em}
+    for(const k in d){const x=document.createElement('input');x.type='hidden';x.name=k;x.value=d[k];f.appendChild(x)}
+    document.body.appendChild(f);f.submit();f.remove();
+    av.style.color='#8be28b';av.textContent='Mensagem enviada. Obrigado!';document.getElementById('mTxt').value='';return}
   if(via==='wa')window.open('https://wa.me/5516981119990?text='+encodeURIComponent('Olá, Daniel! '+txt),'_blank','noopener');
   else location.href='mailto:dvabrao@gmail.com?subject='+encodeURIComponent(tipo+' · '+app)+'&body='+encodeURIComponent(txt)}
 function opcoesApps(){const s=document.getElementById('mApp');[...APPS.map(a=>a.name),PRO.name].forEach(n=>{const o=document.createElement('option');o.textContent=n;s.appendChild(o)})}
 fetch('apps.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{APPS=list;APPS.forEach(appCard);proCard();opcoesApps()}).catch(()=>proCard());
 document.getElementById('yr').textContent=new Date().getFullYear();
+if(/enviado=1/.test(location.search)){const a=document.getElementById('mAviso');a.style.color='#8be28b';a.textContent='Mensagem enviada. Obrigado!'}
 </script></body></html>
