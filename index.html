@@ -48,6 +48,11 @@ footer a{color:var(--acc);text-decoration:none}
 .rate .st{display:inline-flex;gap:2px}.rate .st button{background:none;border:0;padding:0 1px;font-size:24px;line-height:1;cursor:pointer;color:#3a4260;transition:transform .12s}
 .rate .st button.on{color:#ffc107}.rate .st button:hover{transform:scale(1.18)}.rate.voted .st button{cursor:default}.rate.voted .st button:hover{transform:none}
 .rate b{color:var(--tx)}
+.dev{margin-top:34px;border-radius:22px;padding:26px 26px 24px;border:1px solid #4a3c86;background:linear-gradient(135deg,#1d1840,#14182a 60%)}
+.dev h3{margin:0 0 6px;font-size:22px}.dev>p{margin:0 0 16px;color:#c6cbe0}
+.dev .sv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}@media(max-width:800px){.dev .sv{grid-template-columns:1fr 1fr}}@media(max-width:480px){.dev .sv{grid-template-columns:1fr}}
+.dev .sv div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:#cfd4e6}.dev .sv b{display:block;color:var(--tx);font-size:15px;margin-bottom:2px}
+.dev .act{display:flex;flex-wrap:wrap;gap:10px}
 </style></head><body>
 <header class="hero">
   <div class="logo">DVA</div>
@@ -67,12 +72,25 @@ footer a{color:var(--acc);text-decoration:none}
     <h3 style="margin-top:16px">No computador, iPhone ou iPad</h3>
     <p style="margin:0;color:#c6cbe0">Toque em <b>Abrir no navegador</b>: o app roda direto nesta página, sem instalar nada. No iPhone e no iPad algumas funções ficam limitadas (a rádio pode parar com a tela apagada e o alarme não toca com o app fechado).</p>
   </section>
+  <section class="dev" id="desenvolvimento">
+    <h3>🛠️ Precisa de um aplicativo ou sistema sob medida?</h3>
+    <p>Também desenvolvo softwares para empresas, órgãos públicos e uso pessoal: do levantamento da necessidade até o app instalado e funcionando.</p>
+    <div class="sv">
+      <div><b>📱 Aplicativos Android</b>Apps para celular e tablet, com APK próprio e versão para navegador.</div>
+      <div><b>🌐 Sistemas web</b>Painéis online com usuários, chaves de acesso e banco de dados.</div>
+      <div><b>📊 Painéis e relatórios</b>Indicadores, gráficos, relatórios em PDF e exportação para Excel.</div>
+      <div><b>⚙️ Automações</b>Rotinas que organizam arquivos, e-mails, planilhas e documentos sozinhas.</div>
+      <div><b>🏗️ Engenharia e obras</b>Ferramentas de campo, RDO, medições e controle de contratos.</div>
+      <div><b>🤖 Inteligência artificial</b>Assistentes e consultas com IA integrados ao seu sistema.</div>
+    </div>
+    <div class="act"><a class="btn main" id="devWa" target="_blank" rel="noopener" href="#">💬 Pedir orçamento no WhatsApp</a><a class="btn" href="mailto:dvabrao@gmail.com?subject=Desenvolvimento%20de%20software">✉ dvabrao@gmail.com</a><a class="btn" href="#mensagem" onclick="document.getElementById('mTipo').value='Orçamento de software'">📝 Escrever pelo site</a></div>
+  </section>
   <section class="msg" id="mensagem">
     <h3>💌 Fale comigo</h3>
     <p>Mande elogios, sugestões ou avise se algum app deu problema. A mensagem chega direto para mim.</p>
     <div class="row">
       <input id="mNome" placeholder="Seu nome (opcional)" maxlength="60">
-      <select id="mTipo"><option>Elogio</option><option>Sugestão</option><option>Problema</option><option>Outro assunto</option></select>
+      <select id="mTipo"><option>Elogio</option><option>Sugestão</option><option>Problema</option><option>Orçamento de software</option><option>Outro assunto</option></select>
       <select id="mApp"><option>Geral</option></select>
     </div>
     <textarea id="mTxt" placeholder="Sua mensagem…" maxlength="1500"></textarea>
@@ -82,6 +100,7 @@ footer a{color:var(--acc);text-decoration:none}
   </section>
 </main>
 <footer>
+  Desenvolvimento de aplicativos, sistemas e automações sob medida · <a href="#desenvolvimento">peça um orçamento</a><br>
   Contato: <a href="mailto:dvabrao@gmail.com">dvabrao@gmail.com</a> · <a href="https://wa.me/5516981119990" target="_blank" rel="noopener">WhatsApp (16) 98111-9990</a><br>
   © <span id="yr"></span> DVABRAO SERVIÇOS LTDA · Ribeirão Preto, SP
 </footer>
@@ -145,5 +164,6 @@ function enviar(via){const t=document.getElementById('mTxt').value.trim(),av=doc
 function opcoesApps(){const s=document.getElementById('mApp');[...APPS.map(a=>a.name),PRO.name].forEach(n=>{const o=document.createElement('option');o.textContent=n;s.appendChild(o)})}
 fetch('apps.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{APPS=list;APPS.forEach(appCard);proCard();opcoesApps()}).catch(()=>proCard());
 document.getElementById('yr').textContent=new Date().getFullYear();
+document.getElementById('devWa').href='https://wa.me/5516981119990?text='+encodeURIComponent('Olá, Daniel! Vi o site da Oficina DVA e gostaria de um orçamento para desenvolver um aplicativo ou sistema.');
 if(/enviado=1/.test(location.search)){const a=document.getElementById('mAviso');a.style.color='#8be28b';a.textContent='Mensagem enviada. Obrigado!'}
 </script></body></html>
