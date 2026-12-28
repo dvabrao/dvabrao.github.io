@@ -190,41 +190,41 @@
   "g": "linear-gradient(135deg,#ff9800,#ffd54f)",
   "desc": "Frases do dia, mensagens de bom dia e momentos de oração.",
   "feats": [
-   "Coletânea de frases motivacionais e religiosas",
+   "3.200 frases do dia, bíblicas e motivacionais",
    "Lembrete da frase do dia e das orações",
-   "Música de fundo com modo silencioso"
+   "Cantando Junto: cantos gregorianos com a letra acompanhando a música"
   ],
   "i18n": {
    "en": {
     "desc": "Quote of the day, good-morning messages and moments of prayer.",
     "feats": [
-     "Collection of motivational and religious quotes",
+     "3,200 quotes of the day, biblical and motivational",
      "Reminder for the quote of the day and prayers",
-     "Background music with silent mode"
+     "Sing Along: Gregorian chants with lyrics that follow the music"
     ]
    },
    "es": {
     "desc": "Frases del día, mensajes de buenos días y momentos de oración.",
     "feats": [
-     "Colección de frases motivacionales y religiosas",
+     "3.200 frases del día, bíblicas y motivacionales",
      "Recordatorio de la frase del día y de las oraciones",
-     "Música de fondo con modo silencioso"
+     "Cantemos Juntos: cantos gregorianos con la letra que sigue la música"
     ]
    },
    "fr": {
     "desc": "Citations du jour, messages de bonjour et moments de prière.",
     "feats": [
-     "Recueil de citations motivantes et religieuses",
+     "3 200 citations du jour, bibliques et motivantes",
      "Rappel de la citation du jour et des prières",
-     "Musique de fond avec mode silencieux"
+     "Chantons ensemble : chants grégoriens avec les paroles qui suivent la musique"
     ]
    },
    "zh": {
     "desc": "每日一句、早安问候和祈祷时刻。",
     "feats": [
-     "励志与宗教语录合集",
+     "3200 条每日语录，圣经与励志",
      "每日一句和祈祷提醒",
-     "背景音乐，可切换静音模式"
+     "一起唱：格里高利圣咏，歌词随音乐同步"
     ]
    }
   }
