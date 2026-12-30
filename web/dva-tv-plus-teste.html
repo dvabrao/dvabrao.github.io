@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>DVA TV Plus</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
+<style>
+/* DVA TV Plus — criado por Daniel Vale Abrão (dvabrao@gmail.com)
+   Mesmo visual e mesmos gestos do Rádio Relógio do Daniel */
+:root{--c:#ffb347;--ui:#1a1a1a;--uitx:#cfcfcf;--dim:0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--uitx);overflow:hidden;
+  font-family:Roboto,"Segoe UI",Helvetica,Arial,sans-serif;user-select:none;-webkit-user-select:none}
+button,input{font-family:inherit}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+
+#stage{position:fixed;inset:0;background:#000}
+#stage video,#stage iframe,.tile video,.tile iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
+#catch{position:fixed;inset:0;z-index:5;touch-action:none}
+#dim{position:fixed;inset:0;background:#000;opacity:var(--dim);pointer-events:none;z-index:55}
+.msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#999;font-size:16px;padding:20px;pointer-events:none;z-index:2;background:#000}
+.msg.clear{background:transparent}
+.msg b{color:var(--c);font-size:20px;font-weight:600}
+.spin{width:34px;height:34px;border:3px solid #333;border-top-color:var(--c);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+
+#osd{position:fixed;left:3vmin;top:3vmin;z-index:12;display:none;align-items:center;gap:2vmin;background:rgba(10,10,10,.82);
+  border-left:4px solid var(--c);border-radius:1.2vmin;padding:1.4vmin 2.6vmin;pointer-events:none}
+#osd.show{display:flex}
+#osdN{font-size:max(28px,6vmin);font-weight:300;color:var(--c);font-variant-numeric:tabular-nums;line-height:1}
+#osdT{font-size:max(16px,3.4vmin);color:#eee;font-weight:600}
+#osdC{font-size:max(12px,2.4vmin);color:#999}
+
+#hud{position:fixed;left:50%;top:12%;transform:translateX(-50%);background:rgba(20,20,20,.85);color:#ddd;
+  padding:1.6vmin 3vmin;border-radius:3vmin;font-size:max(15px,3.4vmin);display:none;pointer-events:none;z-index:60;min-width:30vmin;text-align:center}
+#hud .bar{height:1vmin;min-height:4px;background:#333;border-radius:1vmin;margin-top:1vmin;overflow:hidden}
+#hud .bar i{display:block;height:100%;background:var(--c)}
+
+.btn{background:var(--ui);color:var(--uitx);border:1px solid #333;border-radius:24px;padding:9px 14px;min-height:44px;
+  font-size:15px;font-weight:600;white-space:nowrap;flex:0 0 auto;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.on{border-color:var(--c);color:var(--c)}
+.btn.acc{background:var(--c);color:#000;border-color:var(--c)}
+
+/* guia de canais: abre ao tocar na tela */
+.panel{position:fixed;inset:0;background:#0b0b0bf0;z-index:40;display:none;flex-direction:column}
+.panel.show{display:flex}
+.phead{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #222;flex-wrap:wrap}
+.phead h2{margin:0;font-size:18px;font-weight:600;color:#ddd;margin-right:auto}
+.phead h2 span{color:var(--c)}
+#now{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #1c1c1c;flex-wrap:wrap}
+#nowT{flex:1;min-width:180px;font-size:15px;color:#eee}
+#nowT b{color:var(--c);font-weight:400;font-size:22px;margin-right:8px;font-variant-numeric:tabular-nums}
+#nowT i{font-style:normal;color:#888;font-size:13px;margin-left:6px}
+#nowBtns{display:flex;gap:8px;flex-wrap:wrap}
+#cats,#tabs{display:flex;gap:6px;padding:8px 12px;overflow-x:auto;border-bottom:1px solid #1c1c1c;flex:0 0 auto;scrollbar-width:none}
+.tab{background:#161616;border:1px solid #2a2a2a;color:#aaa;padding:9px 14px;border-radius:20px;font-size:14px;white-space:nowrap;min-height:40px;cursor:pointer;flex:none}
+.tab.on{color:var(--c);border-color:var(--c)}
+#q{background:#151515;color:#ddd;border:1px solid #333;border-radius:20px;padding:9px 14px;font-size:16px;width:200px}
+#list{flex:1;overflow-y:auto;padding:8px 12px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;align-content:start}
+.ch{display:flex;align-items:center;gap:12px;background:#121212;border:1px solid #222;border-radius:12px;padding:10px 12px;color:#ddd;text-align:left;min-height:60px;cursor:pointer}
+.ch.cur{border-color:var(--c)}
+.ch .n{font-size:20px;font-weight:300;color:var(--c);width:46px;text-align:right;font-variant-numeric:tabular-nums;flex:none}
+.ch .lg{width:46px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#000;flex:none;overflow:hidden;background:#333}
+.ch .lg img{width:100%;height:100%;object-fit:contain;background:#fff}
+.ch .t{flex:1;min-width:0}
+.ch .t b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch .t i{font-style:normal;font-size:12px;color:#888}
+.ch .st{font-size:20px;color:#555;padding:6px}
+.ch .st.on{color:var(--c)}
+.ch.off{opacity:.4}
+.empty2{padding:20px;color:#777;font-size:14px}
+
+#pipBox{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px}
+#pip{width:clamp(160px,18vw,300px);aspect-ratio:16/9;border-radius:10px;background:#000;border:2px solid #333}
+#pipHint{font-size:11px;color:#888;white-space:nowrap}
+#nowBtns{flex:1;justify-content:flex-end}
+body.pipon #stage{z-index:45;border-radius:8px;overflow:hidden}
+#pipHit{position:fixed;z-index:46;display:none;cursor:zoom-in;touch-action:manipulation}
+body.pipon #pipHit{display:block}
+.credit{font-size:12px;color:#888;white-space:nowrap;margin-right:auto}
+.phead h2{margin-right:0}
+[data-lang]{display:none}
+html[lang=pt-BR] [data-lang=pt],html[lang=en] [data-lang=en]{display:block}
+#cfgBody{flex:1;overflow-y:auto;padding:12px 16px 40px;-webkit-overflow-scrolling:touch}
+.pg{display:none;max-width:760px;margin:0 auto}
+.pg.on{display:block}
+.it{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #1a1a1a;font-size:15px;color:#ccc;flex-wrap:wrap}
+.it label{flex:1;min-width:140px}
+.it input[type=range]{flex:2;min-width:160px;accent-color:var(--c)}
+.it select{background:#151515;color:#ddd;border:1px solid #333;border-radius:8px;padding:9px;font-size:16px}
+.val{min-width:44px;text-align:right;color:var(--c);font-variant-numeric:tabular-nums}
+.sw{position:relative;width:48px;height:28px;flex:0 0 48px;min-width:0}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#333;border-radius:28px;transition:.2s}
+.sw span:before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#999;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:color-mix(in srgb,var(--c) 45%,#222)}
+.sw input:checked+span:before{transform:translateX(20px);background:var(--c)}
+.card{background:#111;border:1px solid #222;border-radius:12px;padding:10px 12px;margin:12px 0}
+.card h3{margin:2px 0 8px;font-size:15px;color:#ddd}
+.add{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.add input,.add select{width:100%;background:#151515;color:#ddd;border:1px solid #333;border-radius:8px;padding:9px;font-size:16px}
+.add .full{grid-column:1/-1}
+.cl{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #1a1a1a;font-size:14px;flex-wrap:wrap}
+.cl span{flex:1;min-width:150px}
+.cl i{font-style:normal;color:#777;font-size:12px}
+.x{background:#2a1515;color:#f88;border:1px solid #533;border-radius:8px;min-height:38px;padding:0 12px;cursor:pointer}
+.small{font-size:12px;color:#777;line-height:1.5}
+.help table{width:100%;border-collapse:collapse;font-size:15px}
+.help td{padding:9px 6px;border-bottom:1px solid #1d1d1d;vertical-align:top;color:#ccc}
+.help td:first-child{width:42%;color:var(--c);font-weight:600}
+.help h3{margin:16px 0 6px;color:#ddd;font-size:16px}
+.scr{display:grid;grid-template-columns:1fr 1fr;border:2px solid #333;border-radius:14px;height:150px;margin:6px 0 10px;overflow:hidden}
+.scr div{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;color:#bbb;text-align:center;gap:4px}
+.scr div:first-child{border-right:1px dashed #333}
+.scr b{color:var(--c);font-size:22px;line-height:1}
+.about{text-align:center;padding:30px 10px;color:#bbb;line-height:1.8}
+.about b{color:var(--c);font-size:22px}
+a{color:var(--c)}
+@media(max-width:600px){#pipBox{order:-1;flex-basis:100%}#pip{width:min(72vw,360px)}.credit{display:none}#list{grid-template-columns:1fr}.add{grid-template-columns:1fr}#q{width:100%}.btn{font-size:14px;padding:8px 12px}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="catch"></div>
+<div id="pipHit" title="2 cliques: tela cheia"></div>
+<div id="dim"></div>
+<div id="osd"><div id="osdN"></div><div><div id="osdT"></div><div id="osdC"></div></div></div>
+
+<div class="panel" id="guide">
+  <div class="phead">
+    <h2><span>DVA</span> TV Plus</h2><span class="credit" id="credit"></span>
+    <input id="q" type="search" placeholder="Buscar canal" data-en-ph="Search channel" autocomplete="off">
+    <button class="btn" id="bFull" title="Tela cheia" data-en-title="Full screen">⛶</button>
+    <button class="btn" id="bCfg" title="Configurações" data-en-title="Settings">⚙</button>
+    <button class="btn" id="gClose">✕</button>
+  </div>
+  <div id="now">
+    <div id="nowT"></div>
+    <div id="pipBox"><div id="pip"></div><div id="pipHint" data-en="Double-click: full screen">2 cliques: tela cheia</div></div>
+    <div id="nowBtns">
+      <button class="btn" id="bPrev" data-en="◀ Previous channel">◀ Canal anterior</button>
+      <button class="btn" id="bNext" data-en="Next channel ▶">Próximo canal ▶</button>
+      <button class="btn" id="bFav">☆</button>
+      <button class="btn" id="bYt" style="display:none">Vídeos recentes</button>
+      <a class="btn" id="bOpenYt" style="display:none" target="_blank" rel="noopener" data-en="Open on YouTube">Abrir no YouTube</a>
+    </div>
+  </div>
+  <div id="cats"></div>
+  <div id="list"></div>
+</div>
+
+<div class="panel" id="cfg">
+  <div class="phead"><h2 data-en="Settings">Configurações</h2><button class="btn" id="cfgClose">✕</button></div>
+  <div id="tabs">
+    <button class="tab on" data-p="pGeral" data-en="Display and sound">Brilho e som</button>
+    <button class="tab" data-p="pIptv" data-en="IPTV lists">Listas IPTV</button>
+    <button class="tab" data-p="pCanais" data-en="My channels">Meus canais</button>
+    <button class="tab" data-p="pAjuda" data-en="How to use">Como usar</button>
+    <button class="tab" data-p="pSobre" data-en="About">Sobre</button>
+  </div>
+  <div id="cfgBody">
+    <div class="pg on" id="pGeral">
+      <div class="it"><label for="sBri" data-en="Brightness">Brilho</label><input type="range" id="sBri" min="1" max="100"><span class="val" id="vBri"></span></div>
+      <div class="it"><label for="sVol" data-en="Volume">Volume</label><input type="range" id="sVol" min="0" max="100"><span class="val" id="vVol"></span></div>
+      <p class="small" id="briNote"></p>
+      <div class="it"><label for="cAuto" data-en="Open on the last channel watched">Abrir no último canal assistido</label><label class="sw"><input type="checkbox" id="cAuto"><span></span></label></div>
+      <div class="it"><label for="cSkip" data-en="Skip channels with no signal (CH+ / CH−)">Pular sozinho canal sem sinal (CH+ / CH−)</label><label class="sw"><input type="checkbox" id="cSkip"><span></span></label></div>
+      <div class="it"><label for="selLang">Idioma / Language</label><select id="selLang"><option value="pt">Português</option><option value="en">English</option></select></div>
+    </div>
+    <div class="pg" id="pIptv">
+      <div class="card"><h3 data-en="Ready-made lists (free and public)">Listas prontas (gratuitas e públicas)</h3><div id="presets"></div>
+        <p class="small" data-en="Lists from the iptv-org project, which gathers open channels from around the world. Many channels go on and off the air; use &quot;Test&quot; to remove the ones that don't respond.">Listas do projeto iptv-org, que reúne canais abertos de todo o mundo. Muitos canais entram e saem do ar; use "Testar" para apagar os que não respondem.</p></div>
+      <div class="card"><h3 data-en="Add another list">Adicionar outra lista</h3>
+        <div class="add">
+          <input id="lName" type="text" placeholder="Nome da lista" data-en-ph="List name">
+          <input id="lUrl" type="text" placeholder="Link da lista (.m3u ou .m3u8)" data-en-ph="List link (.m3u or .m3u8)">
+          <button class="btn full" id="lSave" data-en="Load list from link">Carregar lista pelo link</button>
+          <label class="btn full" style="justify-content:center"><span data-en="Open .m3u file from the device">Abrir arquivo .m3u do aparelho</span><input id="lFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl,text/plain" style="display:none"></label>
+        </div>
+      </div>
+      <div class="card"><h3 data-en="Loaded lists">Listas carregadas</h3><div id="lists"></div></div>
+      <p class="small" id="lMsg"></p>
+    </div>
+    <div class="pg" id="pCanais">
+      <div class="card"><h3 data-en="Add channel">Adicionar canal</h3>
+        <div class="add">
+          <input id="aName" type="text" placeholder="Nome do canal" data-en-ph="Channel name">
+          <select id="aCat"></select>
+          <input id="aUrl" class="full" type="text" placeholder="Link .m3u8 ou ID do canal do YouTube (começa com UC)" data-en-ph=".m3u8 link or YouTube channel ID (starts with UC)">
+          <button class="btn full" id="aSave" data-en="Add">Adicionar</button>
+        </div>
+      </div>
+      <div class="card"><h3 data-en="Channels you added">Canais adicionados por você</h3><div id="custList"></div></div>
+      <div class="card"><h3 data-en="Show / hide channels">Mostrar / esconder canais</h3><div id="hideList"></div></div>
+      <button class="btn" id="bTest" data-en="Test the built-in channels now">Testar os canais fixos agora</button>
+      <p class="small" id="testRes"></p>
+    </div>
+    <div class="pg help" id="pAjuda">
+      <div data-lang="pt">
+      <h3>No celular e no tablet</h3>
+      <div class="scr">
+        <div><b>↕</b>Arraste para cima ou para baixo<br><strong style="color:#eee">BRILHO</strong></div>
+        <div><b>↕</b>Arraste para cima ou para baixo<br><strong style="color:#eee">VOLUME</strong></div>
+      </div>
+      <table>
+        <tr><td>Tocar duas vezes na tela</td><td>Volta para a lista de canais, com o canal numa janela pequena no alto</td></tr>
+        <tr><td>Tocar duas vezes na janela pequena</td><td>Abre o canal em tela cheia</td></tr>
+        <tr><td>Tocar uma vez na tela</td><td>Mostra o número e o nome do canal</td></tr>
+        <tr><td>Arrastar no lado esquerdo</td><td>Para cima clareia, para baixo escurece</td></tr>
+        <tr><td>Arrastar no lado direito</td><td>Para cima aumenta o volume, para baixo diminui</td></tr>
+        <tr><td>Deslizar para o lado</td><td>Troca de canal (esquerda volta, direita avança)</td></tr>
+      </table>
+      <h3>Na TV (controle remoto) e no computador</h3>
+      <table>
+        <tr><td>OK / Enter</td><td>Abre a lista de canais</td></tr>
+        <tr><td>Voltar / Esc</td><td>Fecha a lista e deixa o canal em tela cheia</td></tr>
+        <tr><td>Setas ↑ e ↓</td><td>Volume</td></tr>
+        <tr><td>Setas ← e →</td><td>Brilho</td></tr>
+        <tr><td>CH+ / CH− (ou Page Up / Page Down)</td><td>Troca de canal, também com a lista aberta</td></tr>
+        <tr><td>Números</td><td>Vai direto para o canal (ex.: 1 e 2 = canal 12)</td></tr>
+        <tr><td>Clique duplo com o mouse</td><td>Igual ao toque duplo: alterna entre tela cheia e lista</td></tr>
+      </table>
+      <h3>Listas IPTV</h3>
+      <table>
+        <tr><td>Configurações → Listas IPTV</td><td>Ligue uma lista pronta ou cole o link de outra. Os canais aparecem numa aba própria da lista de canais, a partir do número 101</td></tr>
+      </table>
+      <p class="small">Canais do YouTube tocam a transmissão ao vivo mais recente do canal oficial; "Vídeos recentes" toca os vídeos. Se o arquivo HTML for aberto direto da pasta do aparelho, o YouTube recusa (erro 153). Pelo site ou pelo app Android ele funciona.</p>
+      <p class="small">Ao abrir, o app confere sozinho os sinais diretos. Os que não respondem no seu aparelho ficam apagados na lista.</p>
+      </div>
+      <div data-lang="en">
+      <h3>On phone and tablet</h3>
+      <div class="scr">
+        <div><b>↕</b>Drag up or down<br><strong style="color:#eee">BRIGHTNESS</strong></div>
+        <div><b>↕</b>Drag up or down<br><strong style="color:#eee">VOLUME</strong></div>
+      </div>
+      <table>
+        <tr><td>Double-tap the screen</td><td>Goes back to the channel list, with the channel in a small window at the top</td></tr>
+        <tr><td>Double-tap the small window</td><td>Opens the channel in full screen</td></tr>
+        <tr><td>Tap the screen once</td><td>Shows the channel number and name</td></tr>
+        <tr><td>Drag on the left side</td><td>Up is brighter, down is darker</td></tr>
+        <tr><td>Drag on the right side</td><td>Up raises the volume, down lowers it</td></tr>
+        <tr><td>Swipe sideways</td><td>Changes channel (left goes back, right goes forward)</td></tr>
+      </table>
+      <h3>On TV (remote control) and computer</h3>
+      <table>
+        <tr><td>OK / Enter</td><td>Opens the channel list</td></tr>
+        <tr><td>Back / Esc</td><td>Closes the list and leaves the channel in full screen</td></tr>
+        <tr><td>Arrows ↑ and ↓</td><td>Volume</td></tr>
+        <tr><td>Arrows ← and →</td><td>Brightness</td></tr>
+        <tr><td>CH+ / CH− (or Page Up / Page Down)</td><td>Changes channel, also with the list open</td></tr>
+        <tr><td>Numbers</td><td>Goes straight to a channel (e.g. 1 and 2 = channel 12)</td></tr>
+        <tr><td>Mouse double-click</td><td>Same as double-tap: switches between full screen and the list</td></tr>
+      </table>
+      <h3>IPTV lists</h3>
+      <table>
+        <tr><td>Settings → IPTV lists</td><td>Turn on a ready-made list or paste the link of another one. Its channels show in their own tab of the channel list, from number 101</td></tr>
+      </table>
+      <p class="small">YouTube channels play the official channel's latest live stream; "Recent videos" plays its videos. If the HTML file is opened straight from the device's folder, YouTube refuses it (error 153). From the website or the Android app it works.</p>
+      <p class="small">When it opens, the app checks the direct signals by itself. The ones that don't respond on your device are dimmed in the list.</p>
+      </div>
+    </div>
+    <div class="pg" id="pSobre">
+      <div class="about"><b>DVA TV Plus</b><br><span data-en="Version">Versão</span> <span id="appVer"></span><br>
+        <span data-en="Free TV with official, open channels.">TV grátis com canais oficiais e abertos.</span><br>
+        <span data-en="Made by Daniel Vale Abrão">Feito por Daniel Vale Abrão</span><br>dvabrao@gmail.com</div>
+    </div>
+  </div>
+</div>
+
+<div id="hud"><div id="hudT"></div><div class="bar"><i id="hudB"></i></div></div>
+
+<script>
+{
+const APP_VERSION='1.3';
+const BRIDGE=window.AndroidApp||null;
+const $=id=>document.getElementById(id);
+const LANG0=(navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en';
+let LANG=LANG0;
+const T=(pt,en)=>LANG==='pt'?pt:en;
+const CATN={'Favoritos':'Favorites','Todos':'All','Notícias':'News','Esportes':'Sports','Filmes':'Movies','Séries e novelas':'Series and soaps','Variedades':'Variety','Cultura':'Culture','Fé':'Faith','Humor':'Comedy','Infantil':'Kids','Música':'Music'};
+const LNGN={'em inglês':'in English','em espanhol':'in Spanish','internacional':'international'};
+const catName=k=>LANG==='pt'?k:(CATN[k]||k.replace(/^IPTV: /,'IPTV: '));
+const lngName=l=>LANG==='pt'?l:(LNGN[l]||l);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- canais fixos (sinais diretos testados em 30/12/2026) ---------- */
+const CATS=['Favoritos','Todos','Notícias','Esportes','Filmes','Séries e novelas','Variedades','Cultura','Fé','Humor','Infantil','Música'];
+const BASE=[
+ {id:'jpnews',n:'Jovem Pan News',c:'Notícias',col:'#e2231a',yt:'UCP391YRAjSOdM_bwievgaZA'},
+ {id:'oeste',n:'Revista Oeste',c:'Notícias',col:'#f0a400',yt:'UCBQAI1ZhurW3nbtJR-gBBZg'},
+ {id:'recnews',n:'Record News',c:'Notícias',col:'#1565c0',src:['https://rnw-rn.otteravision.com/rnw/rn/rnw_rn.m3u8'],yt:'UCuiLR4p6wQ3xLEm15pEn1Xw'},
+ {id:'cnnbr',n:'CNN Brasil',c:'Notícias',col:'#cc0000',yt:'UCvdwhh_fDyWccR42-rReZLw'},
+ {id:'metropoles',n:'Metrópoles',c:'Notícias',col:'#0d47a1',yt:'UC9mdw2mmn49ZuqGOpSri7Fw'},
+ {id:'canalrural',n:'Canal Rural',c:'Notícias',col:'#388e3c',yt:'UCcmbSgSpK0dQhw3IBaBGo-g'},
+ {id:'sbtnews',n:'SBT News',c:'Notícias',col:'#2e7d32',src:['https://dai.google.com/linear/hls/event/1XSOdtQ0SH2G8OEmEfGgjQ/master.m3u8']},
+ {id:'veja',n:'VEJA+ TV',c:'Notícias',col:'#d32f2f',src:['https://gpa-vja.otteravision.com/gpa/vja/vja.m3u8']},
+ {id:'camara',n:'TV Câmara',c:'Notícias',col:'#00695c',src:['https://stream3.camara.gov.br/tv1/manifest.m3u8']},
+ {id:'gov',n:'Canal Gov',c:'Notícias',col:'#1b5e20',src:['https://canalgov-stream.ebc.com.br/index.m3u8']},
+ {id:'cazetv',n:'CazéTV',c:'Esportes',col:'#111111',yt:'UCZiYbVptd3PVPf4f6eR6UaQ'},
+ {id:'xsports',n:'Xsports',c:'Esportes',col:'#e65100',yt:'UCH-BU-Os3JSo2L8lBQxE8KA'},
+ {id:'gefast',n:'ge tv',c:'Esportes',col:'#00a859',src:['https://amg00716-globo-amg00716c1-tcl-br-9495.playouts.now.amagi.tv/playlist.m3u8']},
+ {id:'fifa',n:'FIFA+ Português',c:'Esportes',col:'#326295',src:['https://e3be9ac5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYnJfRklGQVBsdXNQb3J0dWd1ZXNlX0hMUw/playlist.m3u8']},
+ {id:'paa',n:'People Are Awesome',c:'Esportes',col:'#ff6d00',yt:'UCIJ0lLcABPdYGp7pRMGccAQ',ytMode:'videos'},
+ {id:'mytime',n:'MyTime Filmes',c:'Filmes',col:'#c62828',src:['https://appletree-mytime-samsungbrazil.amagi.tv/playlist.m3u8']},
+ {id:'cindie',n:'CINDIE TV',c:'Filmes',col:'#5d4037',src:['https://cc-hqw8u5r1nshjc.akamaized.net/scheduler/scheduleMaster/352.m3u8']},
+ {id:'kcine',n:'Kuriakos Cine',c:'Filmes',col:'#6a1b9a',src:['https://w2.manasat.com/kcine/smil:kcine.smil/playlist.m3u8']},
+ {id:'moviesphere',n:'MovieSphere',c:'Filmes',col:'#283593',lang:'em inglês',src:['https://amg00353-lionsgatestudio-moviesphere-xumo-zh5u0.amagi.tv/playlist.m3u8']},
+ {id:'hallmark',n:'Hallmark Movies & More',c:'Filmes',col:'#8e24aa',lang:'em inglês',src:['https://dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991709']},
+ {id:'free24',n:'24 Hour Free Movies',c:'Filmes',col:'#455a64',lang:'em inglês',src:['https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145.m3u8']},
+ {id:'runtime',n:'Runtime Español',c:'Filmes',col:'#f4511e',lang:'em espanhol',src:['https://run-rt-uh-roku.otteravision.com/run/rt_uh/rt_uh.m3u8']},
+ {id:'todonovelas',n:'Todo Novelas',c:'Séries e novelas',col:'#ad1457',lang:'em espanhol',src:['https://dtsszjrztq9ti.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-yshah5p4v45g1/ToDoNovelas_ES.m3u8']},
+ {id:'bbcdrama',n:'BBC Drama',c:'Séries e novelas',col:'#212121',lang:'em espanhol',src:['https://amg00793-amg00793c40-rakuten-es-5444.playouts.now.amagi.tv/playlist.m3u8']},
+ {id:'midsomer',n:'Midsomer Murders',c:'Séries e novelas',col:'#2e7d32',lang:'em inglês',src:['https://all3media-midsomer-1-us.roku.wurl.tv/playlist.m3u8']},
+ {id:'drwho',n:'Doctor Who Classic',c:'Séries e novelas',col:'#0d47a1',lang:'em inglês',src:['https://bbc-classicdrwho-1-us.roku.wurl.tv/playlist.m3u8']},
+ {id:'twd',n:'The Walking Dead Universe',c:'Séries e novelas',col:'#4e342e',lang:'em inglês',src:['https://amc-twdfanexperience-1-us.vizio.wurl.tv/playlist.m3u8']},
+ {id:'unsolved',n:'Unsolved Mysteries',c:'Séries e novelas',col:'#263238',lang:'em inglês',src:['https://d31z96rdrmwfsp.cloudfront.net/master.m3u8']},
+ {id:'playtv',n:'PlayTV',c:'Variedades',col:'#7c4dff',src:['https://isaocorp.cloudecast.com/playtv/index.m3u8']},
+ {id:'redebrasil',n:'Rede Brasil',c:'Variedades',col:'#1976d2',src:['https://redebrasil.nuvemplay.live/hls/stream.m3u8']},
+ {id:'like',n:'L!KE',c:'Variedades',col:'#ec407a',yt:'UCgOM-Uhw7kWlYVfMTsUd_yQ',ytMode:'videos'},
+ {id:'manualmundo',n:'Manual do Mundo',c:'Variedades',col:'#fdd835',yt:'UCKHhA5hN2UohhFDfNXB_cvQ',ytMode:'videos'},
+ {id:'markrober',n:'Mark Rober',c:'Variedades',col:'#1e88e5',lang:'em inglês',yt:'UCY1kMZp36IQSyNx_9h4mpCg',ytMode:'videos'},
+ {id:'amazonsat',n:'Amazon Sat',c:'Variedades',col:'#00796b',src:['https://amazonsat.brasilstream.com.br/hls/amazonsat/index.m3u8']},
+ {id:'rtp',n:'RTP Mundo',c:'Variedades',col:'#b71c1c',lang:'Portugal',src:['https://n-5-2.eu.cdn-redge.media/livehls/oeu/mt/live/rtp_internacional/live.livx/playlist.m3u8']},
+ {id:'cultura',n:'TV Cultura',c:'Cultura',col:'#0277bd',src:['https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8']},
+ {id:'tvbrasil',n:'TV Brasil',c:'Cultura',col:'#2e7d32',src:['https://tvbrasil-stream.ebc.com.br/index.m3u8']},
+ {id:'educ',n:'Canal Educação',c:'Cultura',col:'#43a047',src:['https://canaleducacao-stream.ebc.com.br/index.m3u8']},
+ {id:'redeminas',n:'Rede Minas',c:'Cultura',col:'#c62828',src:['https://8hzcavccys.zoeweb.tv/redeminas/ngrp:redeminas_all/playlist.m3u8']},
+ {id:'tvers',n:'TVE RS',c:'Cultura',col:'#1976d2',src:['https://streaming.procergs.com.br:8443/tve/stve/playlist.m3u8']},
+ {id:'redevida',n:'Rede Vida',c:'Fé',col:'#1e88e5',yt:'UC7MUmXqD_kEChxYFME0bdtg'},
+ {id:'aparecida',n:'TV Aparecida',c:'Fé',col:'#1565c0',yt:'UCfYrK5JU5EznsnK3wQE7iIg'},
+ {id:'mrbean',n:'Mr Bean',c:'Humor',col:'#795548',yt:'UCkAGrHCLFmlK3H2kd6isipg'},
+ {id:'mrbeanworld',n:'Mr Bean World (desenho)',c:'Humor',col:'#8d6e63',yt:'UCzoFjzSkbrDD1GHsz2YNLig'},
+ {id:'kkids',n:'Kuriakos Kids',c:'Infantil',col:'#fbc02d',src:['https://w2.manasat.com/kkids/smil:kkids.smil/playlist.m3u8']},
+ {id:'babyfirst',n:'BabyFirst',c:'Infantil',col:'#29b6f6',lang:'em inglês',src:['https://cdn.fast.jwp.services/v1/channel/1_jB6940Ei_TvhvIHDL/manifest.m3u8']},
+ {id:'trace',n:'Trace Brazuca',c:'Música',col:'#ffca28',src:['https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01131-tracetv-tracebrazuca-samsungbr/playlist.m3u8']},
+ {id:'spinnin',n:'Spinnin’ Records (dance)',c:'Música',col:'#ff1744',lang:'internacional',yt:'UCpDJl2EmP7Oh90Vylx0dZtA'}
+];
+const PRESETS=[
+ {id:'br',name:'Brasil',url:'https://iptv-org.github.io/iptv/countries/br.m3u',d:'cerca de 400 canais brasileiros'},
+ {id:'por',name:'Em português',url:'https://iptv-org.github.io/iptv/languages/por.m3u',d:'Brasil, Portugal, Angola e outros'},
+ {id:'movies',name:'Filmes (mundo)',url:'https://iptv-org.github.io/iptv/categories/movies.m3u',d:'canais de filmes, a maioria em outras línguas'},
+ {id:'series',name:'Séries (mundo)',url:'https://iptv-org.github.io/iptv/categories/series.m3u',d:'canais de séries, a maioria em inglês'},
+ {id:'kids',name:'Infantil (mundo)',url:'https://iptv-org.github.io/iptv/categories/kids.m3u',d:'desenhos e programas infantis'},
+ {id:'pt',name:'Portugal',url:'https://iptv-org.github.io/iptv/countries/pt.m3u',d:'canais portugueses'}
+];
+
+/* ---------- estado salvo ---------- */
+const DEF={bri:100,vol:80,last:'jpnews',auto:true,skip:true,favs:['jpnews','oeste','paa'],hidden:[],custom:[],ytMode:{},lists:[],cat:'Todos',lang:''};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('dvatv')||'{}'))}catch(e){S={...DEF}}
+if(S.lang)LANG=S.lang;delete S.mos;
+const save=()=>{try{localStorage.setItem('dvatv',JSON.stringify(S))}catch(e){}};
+const LDATA={};
+S.lists.forEach(l=>{try{LDATA[l.id]=JSON.parse(localStorage.getItem('dvatv_l_'+l.id)||'[]')}catch(e){LDATA[l.id]=[]}});
+
+let CH=[];const bad=new Set();
+function buildList(){
+  CH=BASE.concat(S.custom).filter(c=>!S.hidden.includes(c.id));
+  CH.forEach((c,i)=>c.num=i+1);
+  let n=101;
+  S.lists.forEach(l=>(LDATA[l.id]||[]).forEach((x,i)=>{CH.push({id:'L'+l.id+'_'+i,n:x.n,c:'IPTV: '+l.name,list:l.id,logo:x.logo,grp:x.g,src:[x.u],num:n++})}));
+}
+const byId=id=>CH.find(c=>c.id===id);
+const initials=n=>String(n).replace(/[^A-Za-zÀ-ú0-9! ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const ytMode=c=>S.ytMode[c.id]||c.ytMode||'live';
+
+/* ---------- motor de vídeo (HLS ou YouTube) ---------- */
+function makePlayer(box,c,muted){
+  box.innerHTML='<div class="msg"><div class="spin"></div></div>';
+  const h={c,muted,vol:S.vol,kill(){},setVol(){},mute(){},onDead:null};
+  const dieMsg=(t,s)=>{box.querySelector('.msg')?.remove();box.insertAdjacentHTML('beforeend','<div class="msg"><b>'+esc(t)+'</b>'+esc(s)+'</div>')};
+  if(c.yt&&!(c.src&&c.src.length)){
+    /* listas do canal: UULV = transmissões ao vivo (a mais recente primeiro), UULF = vídeos longos */
+    const list=(ytMode(c)==='live'?'UULV':'UULF')+c.yt.slice(2);
+    const f=document.createElement('iframe');
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.referrerPolicy='strict-origin-when-cross-origin';
+    f.src='https://www.youtube.com/embed/videoseries?list='+list+'&autoplay=1&playsinline=1&enablejsapi=1&rel=0&mute='+(muted?1:0);
+    let ok=false;
+    const cmd=(func,args=[])=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'*')}catch(e){}};
+    const onMsg=e=>{if(e.source!==f.contentWindow)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
+      if(d.event==='onReady'){box.querySelector('.msg')?.remove();cmd('setVolume',[h.vol]);if(!h.muted)cmd('unMute')}
+      if(d.event==='infoDelivery'&&d.info&&d.info.playerState===1)ok=true;
+      if(d.event==='onError'){ok=false;fail()}};
+    const fail=()=>{dieMsg(T('O YouTube não tocou aqui','YouTube did not play here'),location.protocol==='file:'?T('Aberto direto da pasta, o YouTube recusa (erro 153). Use "Abrir no YouTube" na lista de canais, ou abra pelo site ou pelo app.','Opened straight from the folder, YouTube refuses it (error 153). Use "Open on YouTube" in the channel list, or open it from the website or the app.'):T('Tente "Vídeos recentes" ou "Abrir no YouTube" na lista de canais.','Try "Recent videos" or "Open on YouTube" in the channel list.'));h.onDead&&h.onDead()};
+    addEventListener('message',onMsg);
+    f.onload=()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:c.id}),'*')}catch(e){}};
+    box.appendChild(f);
+    const to=setTimeout(()=>{if(!ok)fail()},20000);
+    h.setVol=v=>{h.vol=v;cmd('setVolume',[v])};
+    h.mute=m=>{h.muted=m;cmd(m?'mute':'unMute');if(!m)cmd('setVolume',[h.vol])};
+    h.kill=()=>{clearTimeout(to);removeEventListener('message',onMsg);f.src='about:blank';f.remove()};
+    return h;
+  }
+  const v=document.createElement('video');
+  v.playsInline=true;v.autoplay=true;v.muted=muted;v.volume=S.vol/100;
+  box.appendChild(v);
+  let i=0,hls=null,dead=false;
+  const fail=()=>{if(dead)return;i++;if(i<c.src.length){start()}else if(c.yt){dead=true;clearTimeout(to);if(hls){hls.destroy();hls=null}v.remove();
+      const y=makePlayer(box,Object.assign({},c,{src:null}),h.muted);y.setVol(h.vol);y.onDead=()=>h.onDead&&h.onDead();
+      h.setVol=y.setVol;h.mute=y.mute;h.kill=y.kill}else{dead=true;bad.add(c.id);
+    dieMsg(T('Sem sinal agora','No signal right now'),c.n+T(' não respondeu. Toque duas vezes na tela e escolha outro canal.',' did not respond. Double-tap the screen and pick another channel.'));h.onDead&&h.onDead()}};
+  const ok=()=>{bad.delete(c.id);box.querySelector('.msg')?.remove()};
+  function start(){
+    if(hls){hls.destroy();hls=null}
+    const url=c.src[i];
+    if(window.Hls&&Hls.isSupported()){
+      hls=new Hls({capLevelToPlayerSize:true,maxBufferLength:20,manifestLoadingMaxRetry:2,levelLoadingMaxRetry:2,fragLoadingMaxRetry:3});
+      let rec=0;
+      hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal){if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&rec++<2){hls.recoverMediaError()}else fail()}});
+      hls.loadSource(url);hls.attachMedia(v);
+    }else{v.src=url}
+    v.play().catch(()=>{if(!v.muted){v.muted=true;v.play().catch(()=>{});h.needTap=true}});
+  }
+  v.addEventListener('playing',ok);
+  v.addEventListener('error',()=>{if(!hls)fail()});
+  const to=setTimeout(()=>{if(v.readyState<2&&!dead)fail()},15000);
+  start();
+  h.setVol=x=>{h.vol=x;v.volume=x/100};
+  h.mute=m=>{h.muted=m;v.muted=m;if(!m)v.play().catch(()=>{})};
+  h.kill=()=>{dead=true;clearTimeout(to);if(hls)hls.destroy();v.removeAttribute('src');v.load();v.remove()};
+  return h;
+}
+
+/* ---------- canal principal ---------- */
+let main=null,cur=null,lastDir=0,skipped=0;
+function play(id,showOsd=true,dir=0){
+  const c=byId(id)||CH[0];if(!c)return;
+  if(main)main.kill();
+  cur=c;S.last=c.id;save();lastDir=dir;
+  main=makePlayer($('stage'),c,false);
+  main.onDead=()=>{if(S.skip&&lastDir&&skipped<8&&!guide.classList.contains('show')){skipped++;setTimeout(()=>step(lastDir),700)}else skipped=0};
+  if(!dir)skipped=0;
+  updNow();
+  if(showOsd)osd(c);
+}
+function updNow(){const c=cur;if(!c)return;
+  $('nowT').innerHTML='<b>'+c.num+'</b>'+esc(c.n)+'<i>'+esc(catName(c.c))+(c.lang?' · '+esc(lngName(c.lang)):'')+'</i>';
+  const fav=S.favs.includes(c.id);$('bFav').textContent=fav?T('★ Favorito','★ Favorite'):T('☆ Favorito','☆ Favorite');$('bFav').classList.toggle('on',fav);
+  $('bYt').style.display=c.yt?'':'none';$('bYt').textContent=ytMode(c)==='live'?T('Vídeos recentes','Recent videos'):T('Ao vivo','Live');
+  const yo=$('bOpenYt');yo.style.display=c.yt?'':'none';
+  if(c.yt)yo.href='https://www.youtube.com/channel/'+c.yt+(ytMode(c)==='live'?'/streams':'/videos');
+}
+let osdT;function osd(c){$('osdN').textContent=c.num;$('osdT').textContent=c.n;$('osdC').textContent=catName(c.c)+(c.lang?' · '+lngName(c.lang):'');
+  $('osd').classList.add('show');clearTimeout(osdT);osdT=setTimeout(()=>$('osd').classList.remove('show'),3000)}
+function step(d){if(!CH.length)return;const i=CH.indexOf(cur);play(CH[(i+d+CH.length)%CH.length].id,true,d);if(guide.classList.contains('show'))renderGuide(true)}
+
+/* ---------- brilho e volume (igual ao Rádio Relógio) ---------- */
+let lastScreen=-1;
+function applyLook(){
+  const b=S.bri/100;
+  if(BRIDGE&&BRIDGE.setBrightness){
+    document.documentElement.style.setProperty('--dim','0');
+    const sb=Math.max(.01,b);if(Math.abs(sb-lastScreen)>.004){lastScreen=sb;try{BRIDGE.setBrightness(sb)}catch(e){}}
+  }else document.documentElement.style.setProperty('--dim',(0.92*(1-b)).toFixed(3));
+}
+function applyVol(){if(main)main.setVol(S.vol)}
+let hudT;function hud(t,v,pct){$('hudT').textContent=t+': '+v;$('hudB').parentNode.style.display=pct==null?'none':'block';if(pct!=null)$('hudB').style.width=pct+'%';
+  $('hud').style.display='block';clearTimeout(hudT);hudT=setTimeout(()=>$('hud').style.display='none',1200)}
+const setBri=v=>{S.bri=Math.round(Math.max(1,Math.min(100,v)));applyLook();hud(T('Brilho','Brightness'),S.bri+'%',S.bri);save()};
+const setVol=v=>{S.vol=Math.round(Math.max(0,Math.min(100,v)));applyVol();hud('Volume',S.vol+'%',S.vol);save()};
+
+function toggleFull(){const d=document,el=d.documentElement;
+  if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}
+  else{const f=el.requestFullscreen||el.webkitRequestFullscreen;if(f)try{f.call(el)?.catch?.(()=>{})}catch(e){}}}
+
+/* ---------- gestos na tela ---------- */
+let g0=null,lastTap=0,tapT;const catcher=$('catch');
+catcher.addEventListener('pointerdown',e=>{
+  wake();if(main&&main.needTap){main.needTap=false;main.mute(false)}
+  g0={type:'tap',x:e.clientX,y:e.clientY,t:Date.now(),side:e.clientX<innerWidth/2?'L':'R',bri:S.bri,vol:S.vol};
+  try{catcher.setPointerCapture(e.pointerId)}catch(x){}
+});
+catcher.addEventListener('pointermove',e=>{
+  if(!g0)return;const dyy=g0.y-e.clientY,dxx=e.clientX-g0.x;
+  if(g0.type==='tap'){if(Math.abs(dyy)>18&&Math.abs(dyy)>Math.abs(dxx))g0.type='slide';else if(Math.abs(dxx)>60&&Math.abs(dxx)>Math.abs(dyy)*2)g0.type='swipe'}
+  if(g0.type==='slide'){const delta=dyy/(innerHeight*.6)*100;g0.side==='L'?setBri(g0.bri+delta):setVol(g0.vol+delta)}
+});
+catcher.addEventListener('pointerup',e=>{if(!g0)return;
+  if(g0.type==='tap'&&Date.now()-g0.t<450){const t=Date.now();clearTimeout(tapT);
+    if(t-lastTap<400){lastTap=0;openGuide()}else{lastTap=t;tapT=setTimeout(()=>{if(cur)osd(cur)},400)}}
+  else if(g0.type==='swipe')step(e.clientX>g0.x?1:-1);
+  g0=null});
+catcher.addEventListener('pointercancel',()=>g0=null);
+addEventListener('wheel',e=>{if(e.target.closest('.panel'))return;setVol(S.vol+(e.deltaY<0?5:-5))},{passive:true});
+
+/* ---------- lista de canais ---------- */
+const guide=$('guide');let pickCb=null;
+function openGuide(){guide.classList.add('show');$('osd').classList.remove('show');$('q').value='';updNow();renderGuide(true);placePip()}
+function closeGuide(){guide.classList.remove('show');pickCb=null;placePip()}
+/* janela pequena: o vídeo fica no espaço #pip enquanto a lista está aberta */
+const pipEl=$('pip'),pipHit=$('pipHit'),stageEl=$('stage');
+function placePip(){const on=guide.classList.contains('show');document.body.classList.toggle('pipon',on);
+  if(!on){stageEl.style.cssText='';pipHit.style.cssText='';return}
+  const r=pipEl.getBoundingClientRect(),css=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+  stageEl.style.cssText='inset:auto;'+css;pipHit.style.cssText=css}
+addEventListener('resize',placePip);
+if(window.ResizeObserver){const pipRO=new ResizeObserver(placePip);pipRO.observe(pipEl);pipRO.observe(guide)}
+let lastPip=0;
+pipHit.addEventListener('pointerup',()=>{if(main&&main.needTap){main.needTap=false;main.mute(false)}
+  const t=Date.now();if(t-lastPip<400){lastPip=0;closeGuide();if(cur)osd(cur)}else lastPip=t});
+$('gClose').onclick=closeGuide;
+$('bPrev').onclick=()=>step(-1);$('bNext').onclick=()=>step(1);
+$('bCfg').onclick=()=>{closeGuide();openCfg()};
+$('bFull').onclick=toggleFull;
+$('bFav').onclick=()=>{const i=S.favs.indexOf(cur.id);i<0?S.favs.push(cur.id):S.favs.splice(i,1);save();updNow();renderGuide(false)};
+$('bYt').onclick=()=>{S.ytMode[cur.id]=ytMode(cur)==='live'?'videos':'live';save();play(cur.id,false)};
+function allCats(){return CATS.concat(S.lists.filter(l=>(LDATA[l.id]||[]).length).map(l=>'IPTV: '+l.name))}
+function guideItems(){const k=S.cat,q=$('q').value.trim().toLowerCase();
+  let r=k==='Favoritos'?CH.filter(c=>S.favs.includes(c.id)):k==='Todos'?CH.filter(c=>!c.list):CH.filter(c=>c.c===k);
+  if(q)r=CH.filter(c=>c.n.toLowerCase().includes(q)||String(c.num)===q);
+  return r}
+function chHtml(c){
+  const lg=c.logo?`<span class="lg"><img src="${esc(c.logo)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(initials(c.n))}'))"></span>`
+    :`<span class="lg" style="background:${esc(c.col||'#888')}">${esc(initials(c.n))}</span>`;
+  const sub=c.list?(c.grp||'IPTV'):catName(c.c)+(c.lang?' · '+lngName(c.lang):'')+(c.yt?' · YouTube':'');
+  return `<button class="ch${cur&&c.id===cur.id?' cur':''}${bad.has(c.id)?' off':''}" data-id="${esc(c.id)}">
+    <span class="n">${c.num}</span>${lg}<span class="t"><b>${esc(c.n)}</b><i>${esc(sub)}${bad.has(c.id)?T(' · sem sinal',' · no signal'):''}</i></span>
+    <span class="st${S.favs.includes(c.id)?' on':''}" data-fav="${esc(c.id)}">★</span></button>`}
+function renderGuide(focusCur){
+  const cats=allCats();if(!cats.includes(S.cat))S.cat='Todos';
+  $('cats').innerHTML=cats.map(k=>`<button class="tab${k===S.cat?' on':''}" data-k="${esc(k)}">${esc(catName(k))}</button>`).join('');
+  const items=guideItems().slice(0,800);
+  $('list').innerHTML=items.length?items.map(chHtml).join(''):'<p class="empty2">'+T('Nenhum canal aqui. Marque favoritos com a estrela ★, ou ligue uma lista em ⚙ → Listas IPTV.','No channels here. Mark favorites with the ★ star, or turn on a list in ⚙ → IPTV lists.')+'</p>';
+  if(focusCur){const b=[...$('list').querySelectorAll('.ch')];if(b.length){const i=Math.max(0,b.findIndex(x=>cur&&x.dataset.id===cur.id));b[i].focus({preventScroll:true});b[i].scrollIntoView({block:'center'})}}
+}
+$('q').addEventListener('input',()=>renderGuide(false));
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;S.cat=b.dataset.k;$('q').value='';save();renderGuide(false);$('list').scrollTop=0});
+$('list').addEventListener('click',e=>{
+  const f=e.target.closest('[data-fav]');
+  if(f){e.stopPropagation();const id=f.dataset.fav,i=S.favs.indexOf(id);i<0?S.favs.push(id):S.favs.splice(i,1);save();renderGuide(false);updNow();return}
+  const b=e.target.closest('.ch');if(!b)return;
+  if(pickCb){const cb=pickCb;pickCb=null;closeGuide();cb(b.dataset.id);return}
+  play(b.dataset.id,false);$('list').querySelectorAll('.ch.cur').forEach(x=>x.classList.remove('cur'));b.classList.add('cur');
+});
+
+/* ---------- listas IPTV ---------- */
+function parseM3U(t){const L=t.split(/\r?\n/),r=[];
+  for(let i=0;i<L.length;i++){const s=L[i];if(!s.startsWith('#EXTINF'))continue;
+    const n=s.slice(s.lastIndexOf(',')+1).replace(/\s*\(\d+p\)/,'').replace(/\s*\[(Not 24\/7|Geo-blocked)\]/g,'').trim();
+    const g=(s.match(/group-title="([^"]*)"/)||[])[1]||'';const logo=(s.match(/tvg-logo="([^"]*)"/)||[])[1]||'';
+    let j=i+1;while(j<L.length&&(L[j].startsWith('#')||!L[j].trim()))j++;
+    const u=(L[j]||'').trim();if(/^https?:\/\//.test(u))r.push({n:n||'Canal',g:g.split(';')[0],logo,u});}
+  return r}
+function storeList(l,items){LDATA[l.id]=items;try{localStorage.setItem('dvatv_l_'+l.id,JSON.stringify(items))}catch(e){$('lMsg').textContent=T('A lista é grande demais para ficar salva; ela será baixada de novo ao abrir o app.','The list is too big to save; it will be downloaded again when the app opens.')}}
+async function loadList(l,quiet){
+  if(!quiet)$('lMsg').textContent=T('Baixando "','Downloading "')+l.name+'"…';
+  try{const r=await fetch(l.url);if(!r.ok)throw new Error(r.status);const items=parseM3U(await r.text());
+    if(!items.length)throw new Error('vazia');storeList(l,items);buildList();
+    if(!quiet)$('lMsg').textContent='"'+l.name+'" '+T('carregada: ','loaded: ')+items.length+T(' canais. Veja na aba "IPTV: ',' channels. See the "IPTV: ')+l.name+T('" da lista de canais.','" tab in the channel list.');
+  }catch(e){if(!quiet)$('lMsg').textContent=T('Não consegui baixar "','Could not download "')+l.name+'" ('+e.message+T('). Confira o link e a internet.','). Check the link and the internet.')}
+  fillLists();
+}
+function addList(name,url){if(S.lists.some(l=>l.url===url)){return}
+  const l={id:Date.now().toString(36),name,url};S.lists.push(l);save();return loadList(l)}
+function fillLists(){
+  $('presets').innerHTML=PRESETS.map(p=>{const on=S.lists.some(l=>l.url===p.url);
+    return `<div class="cl"><span>${esc(p.name)} <i>${esc(p.d)}</i></span><button class="btn${on?' on':''}" data-pre="${p.id}">${on?T('Ligada','On'):T('Ligar','Turn on')}</button></div>`}).join('');
+  $('lists').innerHTML=S.lists.length?S.lists.map(l=>`<div class="cl"><span>${esc(l.name)} <i>${(LDATA[l.id]||[]).length} ${T('canais','channels')}</i></span>
+    <button class="btn" data-ltest="${esc(l.id)}">${T('Testar','Test')}</button><button class="btn" data-lre="${esc(l.id)}">${T('Atualizar','Refresh')}</button><button class="x" data-ldel="${esc(l.id)}">${T('Remover','Remove')}</button></div>`).join(''):'<p class="small">'+T('Nenhuma lista ligada.','No list turned on.')+'</p>';
+}
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;const p=PRESETS.find(x=>x.id===b.dataset.pre);
+  const ex=S.lists.find(l=>l.url===p.url);if(ex){delList(ex.id)}else addList(p.name,p.url)});
+function delList(id){S.lists=S.lists.filter(l=>l.id!==id);delete LDATA[id];try{localStorage.removeItem('dvatv_l_'+id)}catch(e){}save();buildList();fillLists()}
+$('lists').addEventListener('click',async e=>{const t=e.target;
+  if(t.dataset.ldel)delList(t.dataset.ldel);
+  else if(t.dataset.lre)loadList(S.lists.find(l=>l.id===t.dataset.lre));
+  else if(t.dataset.ltest){const l=S.lists.find(x=>x.id===t.dataset.ltest);const items=LDATA[l.id]||[];
+    let done=0;const okI=[];const q=items.map((x,i)=>[x,i]);
+    await Promise.all(Array.from({length:25},async()=>{while(q.length){const[x,i]=q.shift();
+      if(await probe(x.u))okI.push(i);done++;$('lMsg').textContent=`${T('Testando','Testing')} "${l.name}": ${done}/${items.length}`}}));
+    const keep=items.filter((x,i)=>okI.includes(i));
+    storeList(l,keep);buildList();fillLists();
+    $('lMsg').textContent=`"${l.name}": ${keep.length} ${T('de','of')} ${items.length} ${T('canais responderam. Os outros foram tirados da lista (use "Atualizar" para trazer todos de volta).','channels responded. The others were removed from the list (use "Refresh" to bring them all back).')}`}
+});
+$('lSave').onclick=()=>{const u=$('lUrl').value.trim();if(!/^https?:\/\//.test(u)){$('lUrl').focus();return}
+  addList($('lName').value.trim()||'Minha lista',u);$('lName').value='';$('lUrl').value=''};
+$('lFile').onchange=()=>{const f=$('lFile').files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{const items=parseM3U(rd.result);if(!items.length){$('lMsg').textContent=T('Esse arquivo não tem canais com link.','This file has no channels with a link.');return}
+    const l={id:Date.now().toString(36),name:f.name.replace(/\.m3u8?$/i,''),url:'arquivo'};S.lists.push(l);save();storeList(l,items);buildList();fillLists();
+    $('lMsg').textContent='"'+l.name+'" '+T('carregada: ','loaded: ')+items.length+T(' canais.',' channels.')};rd.readAsText(f)};
+async function probe(u){try{const r=await fetch(u,{signal:AbortSignal.timeout?AbortSignal.timeout(8000):undefined});return r.ok&&(await r.text()).includes('#EXT')}catch(e){return false}}
+
+/* ---------- configurações ---------- */
+const cfg=$('cfg');
+function openCfg(){fillCfg();cfg.classList.add('show');cfg.querySelector('#tabs .tab.on').focus()}
+$('cfgClose').onclick=()=>cfg.classList.remove('show');
+document.querySelectorAll('#tabs .tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.toggle('on',x===t));
+  document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id===t.dataset.p))});
+function bindRange(id,key,vid,cb){const el=$(id);el.value=S[key];$(vid).textContent=S[key]+'%';
+  el.oninput=()=>{S[key]=+el.value;$(vid).textContent=S[key]+'%';cb();save()}}
+function fillCfg(){
+  bindRange('sBri','bri','vBri',applyLook);bindRange('sVol','vol','vVol',applyVol);
+  $('briNote').textContent=BRIDGE?T('No app, o brilho controla a luz da própria tela.','In the app, brightness controls the screen light itself.'):T('No navegador o brilho escurece a imagem. No app Android ele controla a luz da tela.','In the browser, brightness darkens the picture. In the Android app it controls the screen light.');
+  $('cAuto').checked=S.auto;$('cAuto').onchange=()=>{S.auto=$('cAuto').checked;save()};
+  $('cSkip').checked=S.skip;$('cSkip').onchange=()=>{S.skip=$('cSkip').checked;save()};
+  $('selLang').value=LANG;$('selLang').onchange=()=>{S.lang=LANG=$('selLang').value;save();applyLang();fillCfg();updNow();if(guide.classList.contains('show'))renderGuide(false)};
+  $('aCat').innerHTML=CATS.slice(2).map(k=>`<option value="${esc(k)}">${esc(catName(k))}</option>`).join('');
+  $('custList').innerHTML=S.custom.length?S.custom.map(c=>`<div class="cl"><span>${esc(c.n)} <i>${esc(catName(c.c))}</i></span><button class="x" data-del="${esc(c.id)}">${T('Remover','Remove')}</button></div>`).join(''):'<p class="small">'+T('Nenhum ainda.','None yet.')+'</p>';
+  $('hideList').innerHTML=BASE.concat(S.custom).map(c=>`<div class="cl"><span>${esc(c.n)} <i>${esc(catName(c.c))}</i></span><label class="sw"><input type="checkbox" data-hide="${esc(c.id)}"${S.hidden.includes(c.id)?'':' checked'}><span></span></label></div>`).join('');
+  fillLists();
+  $('appVer').textContent=APP_VERSION+(BRIDGE?' (Android)':T(' (navegador)',' (browser)'));
+}
+$('custList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;
+  S.custom=S.custom.filter(c=>c.id!==b.dataset.del);save();buildList();fillCfg()});
+$('hideList').addEventListener('change',e=>{const id=e.target.dataset.hide;if(!id)return;
+  S.hidden=e.target.checked?S.hidden.filter(x=>x!==id):S.hidden.concat(id);save();buildList()});
+$('aSave').onclick=()=>{const n=$('aName').value.trim(),u=$('aUrl').value.trim();if(!n||!u){$('aName').focus();return}
+  const c={id:'u'+Date.now(),n,c:$('aCat').value,col:'#9e9e9e'};
+  if(/^UC[\w-]{20,}$/.test(u))c.yt=u;else if(/^https?:\/\//.test(u))c.src=[u];else{$('aUrl').focus();return}
+  S.custom.push(c);save();buildList();$('aName').value='';$('aUrl').value='';fillCfg()};
+$('bTest').onclick=async()=>{
+  const list=CH.filter(c=>c.src&&!c.list);let okN=0,done=0;$('testRes').textContent=T('Testando…','Testing…');
+  await Promise.all(list.map(async c=>{let ok=false;for(const u of c.src){if(await probe(u)){ok=true;break}}
+    ok?(bad.delete(c.id),okN++):bad.add(c.id);done++;$('testRes').textContent=`${T('Testando…','Testing…')} ${done}/${list.length}`}));
+  $('testRes').textContent=`${okN} ${T('de','of')} ${list.length} ${T('canais responderam. Os que não responderam aparecem apagados na lista. Os do YouTube não entram no teste.','channels responded. The ones that did not respond are dimmed in the list. YouTube channels are not part of the test.')}`;
+};
+
+/* ---------- teclado / controle remoto ---------- */
+let numBuf='',numT;
+function typeNum(d){numBuf+=d;$('osdN').textContent=numBuf;$('osdT').textContent=T('Canal','Channel');$('osdC').textContent='';
+  $('osd').classList.add('show');clearTimeout(numT);
+  numT=setTimeout(()=>{const c=CH.find(x=>x.num===+numBuf);numBuf='';if(c){closeGuide();play(c.id)}else $('osd').classList.remove('show')},1500)}
+function gridCols(){const it=$('list').querySelector('.ch');return it?Math.max(1,Math.round($('list').clientWidth/(it.offsetWidth+8))):1}
+function moveFocus(d){const items=[...$('list').querySelectorAll('.ch')];if(!items.length)return;
+  let i=items.indexOf(document.activeElement);if(i<0){items[0].focus();return}
+  const j=i+d;if(j<0){$('cats').querySelector('.on')?.focus();return}
+  i=Math.min(items.length-1,j);items[i].focus();items[i].scrollIntoView({block:'nearest'})}
+const isChUp=k=>k==='PageUp'||k==='ChannelUp'||k==='MediaTrackNext',isChDn=k=>k==='PageDown'||k==='ChannelDown'||k==='MediaTrackPrevious';
+addEventListener('keydown',e=>{
+  const k=e.key,inField=e.target.closest('input,select');
+  const back=k==='Escape'||k==='GoBack'||k==='BrowserBack'||(k==='Backspace'&&!inField);
+  if(cfg.classList.contains('show')){if(back){e.preventDefault();cfg.classList.remove('show')}return}
+  if(guide.classList.contains('show')){
+    if(back){e.preventDefault();closeGuide();return}
+    if(isChUp(k)){e.preventDefault();step(1);return}if(isChDn(k)){e.preventDefault();step(-1);return}
+    if(inField){if(k==='ArrowDown'||k==='Enter'){e.preventDefault();$('list').querySelector('.ch')?.focus()}return}
+    if(/^[0-9]$/.test(k)){typeNum(k);return}
+    const a=document.activeElement;
+    if(a&&a.closest('#list')){
+      if(k==='ArrowDown'){e.preventDefault();moveFocus(gridCols())}else if(k==='ArrowUp'){e.preventDefault();moveFocus(-gridCols())}
+      else if(k==='ArrowRight'){e.preventDefault();moveFocus(1)}else if(k==='ArrowLeft'){e.preventDefault();moveFocus(-1)}
+    }else if(a&&a.closest('#cats')&&k==='ArrowDown'){e.preventDefault();$('list').querySelector('.ch')?.focus()}
+    else if(a&&a.closest('#cats')&&k==='ArrowUp'){e.preventDefault();$('bPrev').focus()}
+    else if(a&&a.closest('#now')&&k==='ArrowDown'){e.preventDefault();$('cats').querySelector('.on')?.focus()}
+    else if(a&&a.closest('#now')&&k==='ArrowUp'){e.preventDefault();$('q').focus()}
+    else if(a&&a.closest('.phead')&&k==='ArrowDown'){e.preventDefault();$('bPrev').focus()}
+    return}
+  if(inField)return;
+  if(/^[0-9]$/.test(k)){typeNum(k);return}
+  if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();setVol(S.vol+(k==='ArrowUp'?5:-5))}
+  else if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();setBri(S.bri+(k==='ArrowRight'?5:-5))}
+  else if(isChUp(k)||k==='+'){e.preventDefault();step(1)}
+  else if(isChDn(k)||k==='-'){e.preventDefault();step(-1)}
+  else if(k==='Enter'||k===' '||k==='ContextMenu'){e.preventDefault();openGuide()}
+  else if(k==='f'||k==='F')toggleFull();
+});
+
+/* ---------- tela ligada ---------- */
+let wl=null;async function wake(){try{if('wakeLock'in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake()});
+
+/* ---------- idioma ---------- */
+function applyLang(){document.documentElement.lang=LANG==='pt'?'pt-BR':'en';
+  document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.pt==null)el.dataset.pt=el.textContent;el.textContent=LANG==='pt'?el.dataset.pt:el.dataset.en});
+  document.querySelectorAll('[data-en-ph]').forEach(el=>{if(el.dataset.ptPh==null)el.dataset.ptPh=el.placeholder;el.placeholder=LANG==='pt'?el.dataset.ptPh:el.dataset.enPh});
+  document.querySelectorAll('[data-en-title]').forEach(el=>{if(el.dataset.ptTitle==null)el.dataset.ptTitle=el.title;el.title=LANG==='pt'?el.dataset.ptTitle:el.dataset.enTitle});
+  pipHit.title=T('2 cliques: tela cheia','Double-click: full screen');
+  $('credit').textContent='v'+APP_VERSION+' · '+T('feito por Daniel Vale Abrão','made by Daniel Vale Abrão')}
+
+/* ---------- conferência dos sinais diretos neste aparelho ---------- */
+async function autoCheck(){const list=CH.filter(c=>c.src&&!c.list&&!c.yt);const q=list.slice();
+  await Promise.all(Array.from({length:6},async()=>{while(q.length){const c=q.shift();
+    if(await probe(c.src[0]))bad.delete(c.id);else bad.add(c.id)}}));
+  if(guide.classList.contains('show'))renderGuide(false)}
+
+/* ---------- início ---------- */
+applyLang();
+document.title='DVA TV Plus '+APP_VERSION;
+buildList();applyLook();
+play(S.auto&&byId(S.last)?S.last:CH[0].id);
+S.lists.filter(l=>l.url!=='arquivo').forEach(l=>loadList(l,true));
+setTimeout(autoCheck,4000);
+window.DVATV={play,step,setVol,setBri,openGuide,closeGuide,version:APP_VERSION};
+}
+</script>
+</body>
+</html>
