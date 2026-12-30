@@ -1433,7 +1433,7 @@ function domAI(hand,ends,level,oppCount){const opts=[];hand.forEach((t,i)=>domPl
 // ===================== base do app =====================
 const $=s=>document.querySelector(s);
 const app=$('#app');
-const APP_VERSION='1.0.9';// trocado pela versão real (1.0.N) quando o APK é gerado
+const APP_VERSION='1.0.10';// trocado pela versão real (1.0.N) quando o APK é gerado
 const VER=APP_VERSION.indexOf('__')===0?'1.0 (prévia web)':APP_VERSION;
 const LV=['Fácil','Médio','Difícil'];
 const PAL=['#ff4757','#3d8bfd','#2ed573','#ffc312','#a55eea','#ff8c1a','#00cec9','#ff6b9d','#8bc34a','#8d6e63','#1e3799','#e84393','#f8a5c2','#00b894'];
@@ -2228,7 +2228,11 @@ function crossUI(m,P,k,l,n){const S=P.S,HH=P.H||P.S,NN=S*HH,sol=P.let;let pr=sto
   startTimer(()=>t,x=>t=x,()=>done,save);fixDir();render();}
 
 // ===================== CAÇA-PALAVRAS UI =====================
-function wsUI(m,P,k,l,n){const S=P.S;const pr=store.d.prog[k];let found=new Set(pr?pr.f:[]),t=pr?pr.t:0,done=false;
+const WCOL=['#ff6b6b','#ffd93d','#5ad17a','#4d96ff','#c77dff','#ff9f45','#2ec4b6','#f15bb5','#9ef01a','#00bbf9','#fee440','#ff7096','#8ac926','#ffca3a','#9b72cf','#1982c4'];
+function wsUI(m,P,k,l,n){const S=P.S;const pr=store.d.prog[k];const NW=P.words.length;
+  let found=new Set((pr&&Array.isArray(pr.f)?pr.f:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<NW)),t=pr&&pr.t>0?pr.t:0,done=false;
+  // onde cada palavra foi achada (quando o jogador acha a mesma palavra em outro lugar da grade)
+  const pos={};if(pr&&pr.p&&typeof pr.p==='object')for(const i in pr.p){const q=pr.p[i];if(found.has(+i)&&Array.isArray(q)&&q.length===4&&q.every(x=>Number.isInteger(x)&&x>=0&&x<S))pos[i]=q;}
   const cs=boardPx(S,330,560);
   m.innerHTML=`<div class="sub">${LV[l]} · Jogo nº ${n} · Tema: <b>${esc(P.theme)}</b> ${prevBest(k)}</div>
   <div class="wsb" id="bd" style="width:${cs*S}px;height:${cs*S}px"><div class="wsg" style="grid-template-columns:repeat(${S},${cs}px);font-size:${Math.round(cs*0.56)}px">${P.grid.map(ch=>`<div style="height:${cs}px">${ch}</div>`).join('')}</div><svg id="sv" width="${cs*S}" height="${cs*S}"></svg></div>
@@ -2237,18 +2241,28 @@ function wsUI(m,P,k,l,n){const S=P.S;const pr=store.d.prog[k];let found=new Set(
   const ctr=([r,c])=>[(c+.5)*cs,(r+.5)*cs];
   const line=(a,b,col,op)=>{const[x1,y1]=ctr(a),[x2,y2]=ctr(b);return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-opacity="${op}" stroke-width="${cs*0.78}" stroke-linecap="round"/>`;};
   const endOf=w=>[w.r+w.dr*(w.w.length-1),w.c+w.dc*(w.w.length-1)];
-  function draw(){let h='';P.words.forEach((w,wi)=>{if(found.has(wi))h+=line([w.r,w.c],endOf(w),WCOL[wi%WCOL.length],0.45);});
+  const ends=wi=>{const q=pos[wi];if(q)return[[q[0],q[1]],[q[2],q[3]]];const w=P.words[wi];return[[w.r,w.c],endOf(w)];};
+  function draw(){let h='';P.words.forEach((w,wi)=>{if(found.has(wi)){const[a,b]=ends(wi);h+=line(a,b,WCOL[wi%WCOL.length],0.45);}});
     if(start&&cur)h+=line(start,cur,'#8fa2ff',0.5);if(armed&&!start)h+=line(armed,armed,'#8fa2ff',0.5);sv.innerHTML=h;}
   function renderList(){wl.innerHTML=P.words.map((w,wi)=>`<span class="${found.has(wi)?'f':''}" style="${found.has(wi)?'--wc:'+WCOL[wi%WCOL.length]:''}">${esc(w.show)}</span>`).join('')+`<div class="cnt">${found.size} de ${P.words.length}</div>`;}
   const eq=(a,b)=>a[0]===b[0]&&a[1]===b[1];
   function cellAt(e){const r=bd.getBoundingClientRect();return[Math.max(0,Math.min(S-1,Math.floor((e.clientY-r.top)/cs))),Math.max(0,Math.min(S-1,Math.floor((e.clientX-r.left)/cs)))];}
   function snapEnd(a,b){const dr=b[0]-a[0],dc=b[1]-a[1];if(!dr&&!dc)return a.slice();const q=Math.round(Math.atan2(dr,dc)/(Math.PI/4));const sr=Math.round(Math.sin(q*Math.PI/4)),sc=Math.round(Math.cos(q*Math.PI/4));
     let len=Math.max(Math.abs(dr),Math.abs(dc));while(len>0){const r=a[0]+sr*len,c=a[1]+sc*len;if(r>=0&&r<S&&c>=0&&c<S)break;len--;}return[a[0]+sr*len,a[1]+sc*len];}
-  function tryWord(a,b){for(let wi=0;wi<P.words.length;wi++){if(found.has(wi))continue;const w=P.words[wi];const s=[w.r,w.c],e=endOf(w);
-      if((eq(a,s)&&eq(b,e))||(eq(a,e)&&eq(b,s))){found.add(wi);save();draw();renderList();if(navigator.vibrate)try{navigator.vibrate(30);}catch(x){}
-        if(found.size===P.words.length)win();else toast('✓ '+w.show);return;}}
+  // letras do trecho de a até b (a e b já estão na mesma linha, coluna ou diagonal)
+  function lettersOf(a,b){const dr=Math.sign(b[0]-a[0]),dc=Math.sign(b[1]-a[1]);const len=Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]));let s='';
+    for(let i=0;i<=len;i++)s+=P.grid[(a[0]+dr*i)*S+a[1]+dc*i];return s;}
+  function hit(wi,a,b){const w=P.words[wi];found.add(wi);if(!(eq(a,[w.r,w.c])&&eq(b,endOf(w)))&&!(eq(b,[w.r,w.c])&&eq(a,endOf(w))))pos[wi]=[a[0],a[1],b[0],b[1]];
+    save();renderList();draw();if(navigator.vibrate)try{navigator.vibrate(30);}catch(x){}
+    if(found.size===NW)win();else toast('✓ '+w.show);}
+  function tryWord(a,b){
+    for(let wi=0;wi<NW;wi++){if(found.has(wi))continue;const w=P.words[wi];const s=[w.r,w.c],e=endOf(w);
+      if((eq(a,s)&&eq(b,e))||(eq(a,e)&&eq(b,s))){hit(wi,a,b);return;}}
+    // a mesma palavra pode aparecer em outro lugar da grade por acaso: vale também
+    if(!eq(a,b)){const txt=lettersOf(a,b),rev=txt.split('').reverse().join('');
+      for(let wi=0;wi<NW;wi++){if(found.has(wi))continue;const w=P.words[wi].w;if(w===txt||w===rev){hit(wi,a,b);return;}}}
     draw();}
-  function save(){if(done)return;store.d.prog[k]={f:[...found],t};store.save();}
+  function save(){if(done)return;const o={f:[...found],t};if(Object.keys(pos).length)o.p=pos;store.d.prog[k]=o;store.save();}
   function win(){done=true;delete store.d.prog[k];const old=store.d.done[k];store.d.done[k]={t:old?Math.min(old.t,t):t};store.save();winModal1('ws','-',l,n,t,'');}
   bd.addEventListener('pointerdown',e=>{if(done)return;e.preventDefault();try{bd.setPointerCapture(e.pointerId);}catch(x){}start=cellAt(e);cur=start.slice();draw();});
   bd.addEventListener('pointermove',e=>{if(!start)return;const s=snapEnd(start,cellAt(e));if(!eq(s,cur)){cur=s;draw();}});
@@ -2256,7 +2270,9 @@ function wsUI(m,P,k,l,n){const S=P.S;const pr=store.d.prog[k];let found=new Set(
     if(eq(a,b)){if(armed&&!eq(armed,a)){const ar=armed;armed=null;tryWord(ar,snapEnd(ar,a));}else{armed=armed?null:a;draw();}return;}
     armed=null;tryWord(a,b);};
   bd.addEventListener('pointerup',up);bd.addEventListener('pointercancel',()=>{start=null;cur=null;draw();});
-  startTimer(()=>t,x=>t=x,()=>done,save);draw();renderList();}
+  renderList();startTimer(()=>t,x=>t=x,()=>done,save);draw();
+  // todas achadas num jogo salvo que ficou sem terminar: fecha o jogo agora
+  if(NW&&found.size===NW)win();}
 
 
 // ===================== SINUCA (bola 8) =====================
