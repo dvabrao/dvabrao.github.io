@@ -283,6 +283,8 @@ function rateBox(key){const el=document.createElement('div');el.className='rate'
   return el}
 const box=document.getElementById('apps');
 function appCard(a){const el=card(a);el.querySelector('.act').before(rateBox(a.repo));box.appendChild(el);
+  if(a.web){const b=el.querySelector('.btn.main');b.href=a.web;b.target='_blank';b.rel='noopener';b.textContent=t('openWeb');b.classList.remove('off');
+    const novo=Date.now()-new Date(a.date).getTime()<15*864e5;el.querySelector('.ver').innerHTML=`${t('version')} <b>${esc(a.ver)}</b> · ${fmt(a.date)}${novo?`<span class="badge show">${t('updated')}</span>`:''}`;return}
   latest(a.repo).then(d=>{const v=(d.tag||'').replace(/^v/i,'');
     const novo=Date.now()-new Date(d.date).getTime()<15*864e5;el.querySelector('.ver').innerHTML=`${t('version')} <b>${esc(v)}</b> · ${fmt(d.date)}${novo?`<span class="badge show">${t('updated')}</span>`:''}`;
     const b=el.querySelector('.btn.main');if(d.apk){b.href=d.apk;b.textContent=t('download')+' '+v}b.classList.remove('off');
