@@ -287,7 +287,7 @@ a{color:var(--c)}
 
 <script>
 {
-const APP_VERSION='1.6';
+const APP_VERSION='1.6.1';
 const BRIDGE=window.AndroidApp||null;
 const $=id=>document.getElementById(id);
 const LANG0=(navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en';
@@ -401,11 +401,14 @@ function makePlayer(box,c,muted,top){
     const f=document.createElement('iframe');
     f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.referrerPolicy='strict-origin-when-cross-origin';
-    f.src='https://www.youtube.com/embed/videoseries?list='+list+'&autoplay=1&playsinline=1&enablejsapi=1&rel=0&mute='+(muted?1:0);
+    /* nos canais de vídeos, começa num vídeo sorteado e segue em ordem aleatória, como uma TV */
+    const rnd=mode==='live'?0:Math.floor(Math.random()*25);
+    f.src='https://www.youtube.com/embed/videoseries?list='+list+(rnd?'&index='+rnd:'')+'&autoplay=1&playsinline=1&enablejsapi=1&rel=0&mute='+(muted?1:0);
     let ok=false,ready=false,gone=false,rescue=null,lastSt=null;
     const cmd=(func,args=[])=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'*')}catch(e){}};
     const onMsg=e=>{if(e.source!==f.contentWindow)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
       if(d.event==='onReady'&&!ready){ready=true;box.querySelector('.msg')?.remove();cmd('setVolume',[h.vol]);if(!h.muted)cmd('unMute');
+        if(mode!=='live'){cmd('setShuffle',[true]);cmd('setLoop',[true])}
         /* se o navegador barrar o som no início, toca mudo e pede um toque */
         let tries=0;const chk=()=>{if(ok||gone)return;
           if(lastSt===3&&tries++<3){rescue=setTimeout(chk,3000);return}
