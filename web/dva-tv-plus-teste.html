@@ -53,7 +53,10 @@ button,input{font-family:inherit}
 .phead{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #222;flex-wrap:wrap}
 .phead h2{margin:0;font-size:18px;font-weight:600;color:#ddd;margin-right:auto}
 #gBody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,32%);gap:14px;padding:12px}
-#gLeft{display:flex;flex-direction:column;gap:10px;min-height:0;overflow-y:auto}
+#gLeft{display:flex;flex-direction:column;gap:10px;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#333 transparent}
+#nowBtns .btn{min-height:36px;padding:6px 12px;font-size:14px;border-radius:18px}
+#cats .tab{min-height:32px;padding:5px 12px;font-size:13px}
+#list{scrollbar-width:thin;scrollbar-color:#333 transparent}
 .phead h2 span{color:var(--c)}
 #now{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 #nowT{font-size:17px;color:#eee}
@@ -80,7 +83,7 @@ button,input{font-family:inherit}
 .empty2{padding:20px;color:#777;font-size:14px}
 
 #pipBox{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-#pip{width:min(100%,calc((100vh - 290px)*16/9));min-width:min(100%,280px);aspect-ratio:16/9;border-radius:12px;background:#000;border:1px solid #333}
+#pip{width:min(100%,calc((100vh - 330px)*16/9));min-width:min(100%,280px);aspect-ratio:16/9;border-radius:12px;background:#000;border:1px solid #333}
 #pipHint{font-size:11px;color:#888;white-space:nowrap}
 body.pipon #stage{z-index:45;border-radius:8px;overflow:hidden}
 #pipHit{position:fixed;z-index:46;display:none;cursor:zoom-in;touch-action:manipulation}
