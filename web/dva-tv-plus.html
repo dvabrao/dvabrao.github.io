@@ -64,6 +64,13 @@ button,input{font-family:inherit}
 #nowBtns{display:flex;gap:8px;flex-wrap:wrap}
 #tabs{display:flex;gap:6px;padding:8px 12px;overflow-x:auto;border-bottom:1px solid #1c1c1c;flex:0 0 auto;scrollbar-width:none}
 #cats{display:flex;gap:6px;flex-wrap:wrap;padding-top:10px;border-top:1px solid #1c1c1c}
+#vids{padding-top:12px;margin-top:4px;border-top:1px solid #1c1c1c}
+#vidsH{font-size:14px;font-weight:600;margin-bottom:10px;color:#ddd}
+#vidsG{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.vc{background:none;border:0;padding:0;color:#ddd;text-align:left;cursor:pointer;font:inherit}
+.vc img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#151515;display:block}
+.vc span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.3;margin-top:6px;min-height:2.6em}
+.vc.on img{outline:2px solid #ffb347;outline-offset:1px}.vc.on span{color:#ffb347}
 .tab{background:#161616;border:1px solid #2a2a2a;color:#aaa;padding:9px 14px;border-radius:20px;font-size:14px;white-space:nowrap;min-height:40px;cursor:pointer;flex:none}
 .tab.on{color:var(--c);border-color:var(--c)}
 #q{background:#151515;color:#ddd;border:1px solid #333;border-radius:20px;padding:9px 14px;font-size:16px;width:200px}
@@ -160,6 +167,7 @@ a{color:var(--c)}
     </div>
   </div>
   <div id="cats"></div>
+  <div id="vids" hidden><div id="vidsH"></div><div id="vidsG"></div></div>
   </div>
   <div id="list"></div>
   </div>
@@ -240,7 +248,7 @@ a{color:var(--c)}
         <tr><td>Configurações → Listas IPTV</td><td>Ligue uma lista pronta ou cole o link de outra. Os canais aparecem numa aba própria da lista de canais, a partir do número 101</td></tr>
       </table>
       <p class="small">Canais do YouTube tocam a transmissão ao vivo mais recente do canal oficial; "Vídeos recentes" toca os vídeos. Se o arquivo HTML for aberto direto da pasta do aparelho, o YouTube recusa (erro 153). Pelo site ou pelo app Android ele funciona.</p>
-      <p class="small">O navegador só libera o som depois do primeiro toque na tela. Até lá aparece um 🔇 pequeno no canto do vídeo; depois do primeiro toque, os canais já trocam com som. O app abre com a lista e a janela pequena, no último canal que tocou de verdade (na primeira vez, SBT News). Ao abrir, o app confere sozinho os sinais diretos. Os que não respondem no seu aparelho ficam apagados na lista.</p>
+      <p class="small">Nos canais do YouTube, o app procura a transmissão ao vivo do canal. Se o canal não estiver ao vivo naquela hora (como o Manual do Mundo), aparece embaixo da imagem a lista de vídeos do canal: toque num vídeo para assistir.</p><p class="small">O navegador só libera o som depois do primeiro toque na tela. Até lá aparece um 🔇 pequeno no canto do vídeo; depois do primeiro toque, os canais já trocam com som. O app abre com a lista e a janela pequena, no último canal que tocou de verdade (na primeira vez, SBT News). Ao abrir, o app confere sozinho os sinais diretos. Os que não respondem no seu aparelho ficam apagados na lista.</p>
       </div>
       <div data-lang="en">
       <h3>On phone and tablet</h3>
@@ -271,7 +279,7 @@ a{color:var(--c)}
         <tr><td>Settings → IPTV lists</td><td>Turn on a ready-made list or paste the link of another one. Its channels show in their own tab of the channel list, from number 101</td></tr>
       </table>
       <p class="small">YouTube channels play the official channel's latest live stream; "Recent videos" plays its videos. If the HTML file is opened straight from the device's folder, YouTube refuses it (error 153). From the website or the Android app it works.</p>
-      <p class="small">The browser only allows sound after the first tap on the screen. Until then a small 🔇 shows in the corner of the video; after the first tap, channels switch with sound. The app opens with the list and the small window, on the last channel that really played (SBT News the first time). When it opens, the app checks the direct signals by itself. The ones that don't respond on your device are dimmed in the list.</p>
+      <p class="small">On YouTube channels, the app looks for the channel's live broadcast. If the channel isn't live at that moment (like Manual do Mundo), the channel's videos show below the picture: tap one to watch.</p><p class="small">The browser only allows sound after the first tap on the screen. Until then a small 🔇 shows in the corner of the video; after the first tap, channels switch with sound. The app opens with the list and the small window, on the last channel that really played (SBT News the first time). When it opens, the app checks the direct signals by itself. The ones that don't respond on your device are dimmed in the list.</p>
       </div>
     </div>
     <div class="pg" id="pSobre">
@@ -286,7 +294,7 @@ a{color:var(--c)}
 
 <script>
 {
-const APP_VERSION='1.6';
+const APP_VERSION='1.7';
 const BRIDGE=window.AndroidApp||null;
 const $=id=>document.getElementById(id);
 const LANG0=(navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en';
@@ -400,7 +408,8 @@ function makePlayer(box,c,muted,top){
     const f=document.createElement('iframe');
     f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.referrerPolicy='strict-origin-when-cross-origin';
-    f.src='https://www.youtube.com/embed/videoseries?list='+list+'&autoplay=1&playsinline=1&enablejsapi=1&rel=0&mute='+(muted?1:0);
+    const q='autoplay=1&playsinline=1&enablejsapi=1&rel=0&mute='+(muted?1:0);
+    f.src=mode==='live'?'https://www.youtube.com/embed/live_stream?channel='+encodeURIComponent(c.yt)+'&'+q:'https://www.youtube.com/embed/videoseries?list='+list+'&'+q;
     let ok=false,ready=false,gone=false,rescue=null,lastSt=null;
     const cmd=(func,args=[])=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'*')}catch(e){}};
     const onMsg=e=>{if(e.source!==f.contentWindow)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
@@ -411,19 +420,21 @@ function makePlayer(box,c,muted,top){
           if(soundOk()){cmd('playVideo');return}
           cmd('mute');cmd('playVideo');if(!h.muted)tapOn()};
         rescue=setTimeout(chk,5000)}
+      if(mode!=='live'&&box.id==='stage'&&d.info){if(Array.isArray(d.info.playlist)&&d.info.playlist.length)vidsList(c,d.info.playlist);if(typeof d.info.playlistIndex==='number')vidsMark(d.info.playlistIndex);if(d.info.videoData&&d.info.videoData.video_id)vidsTitle(d.info.videoData.video_id,d.info.videoData.title)}
       const st=d.info&&d.info.playerState;if(typeof st==='number')lastSt=st;if(d.event==='onStateChange'&&typeof d.info==='number')lastSt=d.info;
       if((d.event==='infoDelivery'||d.event==='onStateChange')&&(st===1||d.info===1)&&!ok){ok=true;good()}
       if(d.event==='onError'){ok=false;fail()}};
     const fail=()=>{if(gone)return;
       if(mode==='live'&&!c._v&&location.protocol!=='file:'){gone=true;h.kill();
         const y=makePlayer(box,Object.assign({},c,{_v:true}),h.muted,H);y.setVol(h.vol);
-        H.setVol=y.setVol;H.mute=y.mute;H.kill=y.kill;return}
+        H.setVol=y.setVol;H.mute=y.mute;H.kill=y.kill;if(y.playAt)H.playAt=y.playAt;return}
       gone=true;H.onDead&&H.onDead();dieMsg(T('O YouTube não tocou aqui','YouTube did not play here'),location.protocol==='file:'?T('Aberto direto da pasta, o YouTube recusa (erro 153). Use "Abrir no YouTube" na lista de canais, ou abra pelo site ou pelo app.','Opened straight from the folder, YouTube refuses it (error 153). Use "Open on YouTube" in the channel list, or open it from the website or the app.'):T('Tente "Vídeos recentes" ou "Abrir no YouTube" na lista de canais.','Try "Recent videos" or "Open on YouTube" in the channel list.'));h.onDead&&h.onDead()};
     addEventListener('message',onMsg);
     f.onload=()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:c.id}),'*')}catch(e){}};
     box.appendChild(f);
-    const to=setTimeout(()=>{if(!ok)fail()},25000);
+    const to=setTimeout(()=>{if(!ok)fail()},mode==='live'?15000:25000);
     h.setVol=v=>{h.vol=v;cmd('setVolume',[v])};
+    H.playAt=i=>cmd('playVideoAt',[i]);
     h.mute=m=>{h.muted=m;cmd(m?'mute':'unMute');if(!m){cmd('setVolume',[h.vol]);cmd('playVideo');tapOff()}};
     h.kill=()=>{clearTimeout(to);clearTimeout(rescue);removeEventListener('message',onMsg);f.src='about:blank';f.remove()};
     return h;
@@ -458,6 +469,22 @@ function makePlayer(box,c,muted,top){
   return h;
 }
 
+/* ---------- vídeos do canal (canais sem ao vivo): escolha como num mini YouTube ---------- */
+let vidsFor=null,vidsIds=[];const vidsTitles={};
+function vidsHide(){vidsFor=null;vidsIds=[];$('vids').hidden=true;$('vidsG').innerHTML=''}
+function vidsList(c,ids){
+  ids=ids.slice(0,40);if(vidsFor===c.id&&ids.join()===vidsIds.join())return;
+  vidsFor=c.id;vidsIds=ids;$('vids').hidden=false;
+  $('vidsH').textContent=T('Vídeos do canal ','Channel videos: ')+c.n+T(' (toque para assistir)',' (tap to watch)');
+  $('vidsG').innerHTML=ids.map((id,i)=>'<button class="vc" data-i="'+i+'" data-v="'+esc(id)+'"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/mqdefault.jpg"><span>'+esc(vidsTitles[id]||'')+'</span></button>').join('');
+  ids.forEach(vidsFetchTitle);
+}
+function vidsMark(i){$('vidsG').querySelectorAll('.vc').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
+function vidsTitle(id,t){if(!t)return;vidsTitles[id]=t;const b=$('vidsG').querySelector('.vc[data-v="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"] span');if(b)b.textContent=t}
+function vidsFetchTitle(id){if(vidsTitles[id]||!window.fetch)return;
+  fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id)).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.title)vidsTitle(id,j.title)}).catch(()=>{})}
+$('vidsG').addEventListener('click',e=>{const b=e.target.closest('.vc');if(!b||!main||!main.playAt)return;main.playAt(+b.dataset.i);vidsMark(+b.dataset.i)});
+
 /* ---------- som: o navegador só libera depois do primeiro toque ---------- */
 let soundUnlocked=false;
 const soundOk=()=>soundUnlocked||!!(navigator.userActivation&&navigator.userActivation.hasBeenActive);
@@ -470,6 +497,7 @@ function play(id,showOsd=true,dir=0){
   const c=byId(id)||CH[0];if(!c)return;
   if(main)main.kill();
   cur=c;S.last=c.id;save();lastDir=dir;
+  vidsHide();
   main=makePlayer($('stage'),c,false);
   main.onOk=()=>{if(S.lastOk!==c.id){S.lastOk=c.id;save()}};
   main.onDead=()=>{if(S.skip&&lastDir&&skipped<8&&!guide.classList.contains('show')){skipped++;setTimeout(()=>step(lastDir),700)}else skipped=0};
