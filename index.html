@@ -48,16 +48,30 @@ footer a{color:var(--acc);text-decoration:none}
 .rate .st{display:inline-flex;gap:2px}.rate .st button{background:none;border:0;padding:0 1px;font-size:24px;line-height:1;cursor:pointer;color:#3a4260;transition:transform .12s}
 .rate .st button.on{color:#ffc107}.rate .st button:hover{transform:scale(1.18)}.rate.voted .st button{cursor:default}.rate.voted .st button:hover{transform:none}
 .rate b{color:var(--tx)}
-.dev{margin-top:34px;border-radius:22px;padding:26px 26px 24px;border:1px solid #4a3c86;background:linear-gradient(135deg,#1d1840,#14182a 60%)}
-.dev h3{margin:0 0 6px;font-size:22px}.dev>p{margin:0 0 16px;color:#c6cbe0}
-.dev .sv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}@media(max-width:800px){.dev .sv{grid-template-columns:1fr 1fr}}@media(max-width:480px){.dev .sv{grid-template-columns:1fr}}
-.dev .sv div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:#cfd4e6}.dev .sv b{display:block;color:var(--tx);font-size:15px;margin-bottom:2px}
-.dev .act{display:flex;flex-wrap:wrap;gap:10px}
+.dev{margin-top:28px;border-radius:18px;padding:18px 20px;border:1px solid #352d63;background:linear-gradient(135deg,#191535,#141828 70%)}
+.dev h3{margin:0 0 4px;font-size:17px}.dev>p{margin:0 0 12px;color:#c6cbe0;font-size:14px}
+.dev .sv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}@media(max-width:800px){.dev .sv{grid-template-columns:1fr 1fr}}@media(max-width:420px){.dev .sv{grid-template-columns:1fr}}
+.dev .sv div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:12.5px;line-height:1.4;color:#bfc5da}.dev .sv b{display:block;color:var(--tx);font-size:13.5px;margin-bottom:1px}
+.dev .act{display:flex;flex-wrap:wrap;gap:8px}.dev .btn{font-size:14px;padding:8px 14px;border-radius:12px}
 .lang{position:absolute;top:16px;right:16px;display:flex;gap:4px;background:rgba(10,12,22,.6);border:1px solid var(--line);border-radius:30px;padding:4px;z-index:5;backdrop-filter:blur(8px)}
 .lang button{background:none;border:0;color:var(--mut);font:700 13px system-ui;padding:6px 10px;border-radius:20px;cursor:pointer}
 .lang button.on{background:var(--acc);color:#1a1200}
 .hero{position:relative}
+.news{display:flex;align-items:center;gap:10px;height:34px;padding:0 4px 0 12px;background:#10142a;border-bottom:1px solid var(--line);font-size:13px;color:#c6cbe0}
+.news[hidden]{display:none}
+.news .nl{flex:0 0 auto;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#1a1200;background:var(--acc);border-radius:20px;padding:2px 9px}
+.news .nv{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
+.news .nt{display:inline-flex;white-space:nowrap;animation:tick var(--dur,40s) linear infinite}
+.news .nv:hover .nt,.news .nv:focus-within .nt{animation-play-state:paused}
+.news .nt a{color:#dfe3f1;text-decoration:none;padding:0 14px 0 0}.news .nt a::before{content:'•';color:var(--acc);margin-right:14px}
+.news .nt a:hover{color:var(--acc)}.news .nt small{color:var(--mut);font-size:12px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.news .nt{animation:none}.news .nv{overflow-x:auto}}
+.news .nx{flex:0 0 auto;background:none;border:0;color:var(--mut);font-size:20px;line-height:1;width:30px;height:30px;border-radius:50%;cursor:pointer}
+.news .nx:hover{background:#1b2034;color:var(--tx)}
+.card.flash{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,179,71,.25)}
 </style></head><body>
+<div class="news" id="news" hidden><span class="nl" data-t="newsH">Novidades</span><div class="nv"><div class="nt" id="newsT"></div></div><button class="nx" id="newsX" type="button">×</button></div>
 <header class="hero">
   <div class="lang" id="lang"></div>
   <div class="logo">DVA</div>
@@ -111,7 +125,8 @@ const FORM='https://formsubmit.co/dvabrao@gmail.com';
 const LANGS=[['pt','PT'],['en','EN'],['es','ES'],['fr','FR'],['zh','中文']];
 const LOC={pt:'pt-BR',en:'en-US',es:'es-ES',fr:'fr-FR',zh:'zh-CN'};
 const T={
-pt:{title:'Oficina de Aplicativos DVA',
+pt:{newsH:'Novidades',newsNew:'Novo no site: {n}',newsUpd:'{n}: nova versão {v}',newsClose:'Fechar',
+ title:'Oficina de Aplicativos DVA',
  heroP:'Aplicativos Android feitos sob medida para o dia a dia: rádio-relógio, jogos, calculadora, senhas e muito mais. Baixe direto no celular ou use no computador pelo navegador, de graça.',
  howH:'Como instalar no Android',how1:'Toque em <b>Baixar APK</b> no app que você quer.',
  how2:'Abra o arquivo baixado. Na primeira vez, o Android pede para <b>permitir instalar apps desta fonte</b> (o navegador): é só permitir.',
@@ -137,7 +152,8 @@ pt:{title:'Oficina de Aplicativos DVA',
  rLoading:'carregando avaliações…',r1:'avaliação',rN:'avaliações',rFirst:'Seja o primeiro a avaliar',rMine:'sua nota',rThanks:'obrigado!',star:'estrela',stars:'estrelas',
  noMsg:'Escreva a mensagem antes de enviar.',sent:'Mensagem enviada. Obrigado!',about:'sobre',aboutSite:'a Oficina de Aplicativos DVA',hello:'Olá, Daniel! ',
  devWaMsg:'Olá, Daniel! Vi o site da Oficina DVA e gostaria de um orçamento para desenvolver um aplicativo ou sistema.',devMailSub:'Desenvolvimento de software'},
-en:{title:'DVA App Workshop',
+en:{newsH:'What’s new',newsNew:'New on the site: {n}',newsUpd:'{n}: new version {v}',newsClose:'Close',
+ title:'DVA App Workshop',
  heroP:'Custom-made Android apps for everyday life: radio clock, games, calculator, passwords and much more. Download them straight to your phone or use them on your computer in the browser, for free.',
  howH:'How to install on Android',how1:'Tap <b>Download APK</b> on the app you want.',
  how2:'Open the downloaded file. The first time, Android asks you to <b>allow installing apps from this source</b> (your browser): just allow it.',
@@ -163,7 +179,8 @@ en:{title:'DVA App Workshop',
  rLoading:'loading ratings…',r1:'rating',rN:'ratings',rFirst:'Be the first to rate',rMine:'your rating',rThanks:'thank you!',star:'star',stars:'stars',
  noMsg:'Please write your message before sending.',sent:'Message sent. Thank you!',about:'about',aboutSite:'the DVA App Workshop',hello:'Hello, Daniel! ',
  devWaMsg:'Hello, Daniel! I saw the DVA Workshop website and would like a quote to develop an app or system.',devMailSub:'Software development'},
-es:{title:'Taller de Aplicaciones DVA',
+es:{newsH:'Novedades',newsNew:'Nuevo en el sitio: {n}',newsUpd:'{n}: nueva versión {v}',newsClose:'Cerrar',
+ title:'Taller de Aplicaciones DVA',
  heroP:'Aplicaciones Android hechas a medida para el día a día: radio reloj, juegos, calculadora, contraseñas y mucho más. Descárgalas directo en el celular o úsalas en la computadora desde el navegador, gratis.',
  howH:'Cómo instalar en Android',how1:'Toca <b>Descargar APK</b> en la app que quieras.',
  how2:'Abre el archivo descargado. La primera vez, Android pide <b>permitir instalar apps de esta fuente</b> (el navegador): solo permítelo.',
@@ -189,7 +206,8 @@ es:{title:'Taller de Aplicaciones DVA',
  rLoading:'cargando valoraciones…',r1:'valoración',rN:'valoraciones',rFirst:'Sé el primero en valorar',rMine:'tu nota',rThanks:'¡gracias!',star:'estrella',stars:'estrellas',
  noMsg:'Escribe el mensaje antes de enviar.',sent:'Mensaje enviado. ¡Gracias!',about:'sobre',aboutSite:'el Taller de Aplicaciones DVA',hello:'¡Hola, Daniel! ',
  devWaMsg:'¡Hola, Daniel! Vi el sitio del Taller DVA y me gustaría un presupuesto para desarrollar una aplicación o sistema.',devMailSub:'Desarrollo de software'},
-fr:{title:'Atelier d’Applications DVA',
+fr:{newsH:'Nouveautés',newsNew:'Nouveau sur le site : {n}',newsUpd:'{n} : nouvelle version {v}',newsClose:'Fermer',
+ title:'Atelier d’Applications DVA',
  heroP:'Des applications Android sur mesure pour le quotidien : radio-réveil, jeux, calculatrice, mots de passe et bien plus. Téléchargez-les directement sur votre téléphone ou utilisez-les sur ordinateur dans le navigateur, gratuitement.',
  howH:'Installer sur Android',how1:'Appuyez sur <b>Télécharger l’APK</b> pour l’appli de votre choix.',
  how2:'Ouvrez le fichier téléchargé. La première fois, Android demande d’<b>autoriser l’installation d’applis depuis cette source</b> (le navigateur) : il suffit d’accepter.',
@@ -215,7 +233,8 @@ fr:{title:'Atelier d’Applications DVA',
  rLoading:'chargement des avis…',r1:'avis',rN:'avis',rFirst:'Soyez le premier à noter',rMine:'votre note',rThanks:'merci !',star:'étoile',stars:'étoiles',
  noMsg:'Écrivez votre message avant d’envoyer.',sent:'Message envoyé. Merci !',about:'sur',aboutSite:'l’Atelier d’Applications DVA',hello:'Bonjour Daniel ! ',
  devWaMsg:'Bonjour Daniel ! J’ai vu le site de l’Atelier DVA et j’aimerais un devis pour développer une application ou un système.',devMailSub:'Développement de logiciel'},
-zh:{title:'DVA 应用工坊',
+zh:{newsH:'最新动态',newsNew:'本站新增：{n}',newsUpd:'{n}：新版本 {v}',newsClose:'关闭',
+ title:'DVA 应用工坊',
  heroP:'为日常生活量身打造的安卓应用：收音机时钟、游戏、计算器、密码管理等等。可直接下载到手机，也可以在电脑浏览器中免费使用。',
  howH:'如何在安卓手机上安装',how1:'在想要的应用上点击 <b>下载 APK</b>。',
  how2:'打开下载的文件。第一次安装时，安卓会要求<b>允许从此来源安装应用</b>（即浏览器），选择允许即可。',
@@ -257,13 +276,15 @@ document.getElementById('lang').addEventListener('click',e=>{const b=e.target.cl
 let APPS=[];
 const PRO={name:'DVA Roads',icon:'🛣️',g:'linear-gradient(135deg,#37474f,#ffb300)'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt=d=>new Date(d).toLocaleDateString(LOC[L],{day:'2-digit',month:'2-digit',year:'numeric'});
+const pd=d=>/^\d{4}-\d\d-\d\d$/.test(d)?new Date(d+'T12:00:00'):new Date(d);
+const fmt=d=>pd(d).toLocaleDateString(LOC[L],{day:'2-digit',month:'2-digit',year:'numeric'});
 const tr=a=>(a.i18n&&a.i18n[L])||a;
-function card(a){const x=tr(a),el=document.createElement('article');el.className='card';el.style.setProperty('--g',a.g);
+function card(a){const x=tr(a),el=document.createElement('article');el.className='card';el.id='app-'+a.repo;el.style.setProperty('--g',a.g);
   el.innerHTML=`<div class="top"><div class="ic">${a.icon}</div><div><h2>${esc(a.name)}</h2><div class="ver">${t('loadingVer')}</div></div></div>
   <p>${esc(x.desc)}</p><ul>${x.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
   <div class="act"><a class="btn main off" href="https://github.com/${USER}/${a.repo}/releases/latest">${t('download')}</a></div>`;return el}
-async function latest(repo){const key='rel_'+repo;
+const _REL={};function latest(repo){return _REL[repo]||(_REL[repo]=latest0(repo).catch(e=>{delete _REL[repo];throw e}))}
+async function latest0(repo){const key='rel_'+repo;
   try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<30*60000)return c.d}catch(e){}
   const r=await fetch(`https://api.github.com/repos/${USER}/${repo}/releases/latest`);if(!r.ok)throw new Error(r.status);const j=await r.json();
   const d={tag:j.tag_name,date:j.published_at,apk:(j.assets.find(x=>/\.apk$/i.test(x.name))||{}).browser_download_url,html:(j.assets.find(x=>/\.html?$/i.test(x.name))||{}).browser_download_url};
@@ -310,7 +331,31 @@ function enviar(via){const t0=document.getElementById('mTxt').value.trim(),av=do
   window.open('https://wa.me/5516981119990?text='+encodeURIComponent(t('hello')+txt),'_blank','noopener')}
 function opcoesApps(){const s=document.getElementById('mApp'),v=s.value;s.querySelectorAll('option:not([value="Geral"])').forEach(o=>o.remove());
   [...APPS.map(a=>a.name),PRO.name].forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;s.appendChild(o)});s.value=v||'Geral'}
-function render(){box.innerHTML='';APPS.forEach(appCard);proCard();opcoesApps()}
+function render(){box.innerHTML='';APPS.forEach(appCard);proCard();opcoesApps();buildNews()}
+// Faixa de novidades: monta sozinha a partir do apps.json e das versões (apps novos usam o campo "added")
+const NEWS_DAYS=15,NEWS_MAX=6,nwBar=document.getElementById('news'),nwT=document.getElementById('newsT');let nwSeq=0,nwKey='';
+async function buildNews(){const seq=++nwSeq;
+  const it=(await Promise.all(APPS.map(async a=>{try{let v,d;if(a.web){v=a.ver;d=a.date}else{const r=await latest(a.repo);v=(r.tag||'').replace(/^v/i,'');d=r.date}
+    const fresh=x=>x&&Date.now()-pd(x).getTime()<NEWS_DAYS*864e5,novo=fresh(a.added);
+    const when=novo&&pd(a.added)>pd(d)?a.added:d;if(!fresh(when))return null;
+    return {a,v,when,novo}}catch(e){return null}}))).filter(Boolean).sort((x,y)=>pd(y.when)-pd(x.when)).slice(0,NEWS_MAX);
+  if(seq!==nwSeq)return;
+  if(!it.length){nwBar.hidden=true;return}
+  nwKey=it[0].a.repo+'@'+it[0].v;let closed='';try{closed=localStorage.getItem('news_closed')||''}catch(e){}
+  if(closed===nwKey){nwBar.hidden=true;return}
+  const day=d=>pd(d).toLocaleDateString(LOC[L],{day:'2-digit',month:'2-digit'});
+  const g=it.map(x=>`<a href="#app-${esc(x.a.repo)}" data-r="${esc(x.a.repo)}">${esc((x.novo?t('newsNew'):t('newsUpd')).replace('{n}',x.a.name).replace('{v}',x.v))} <small>${day(x.when)}</small></a>`).join('');
+  const nx=document.getElementById('newsX');nx.setAttribute('aria-label',t('newsClose'));nx.title=t('newsClose');
+  nwBar.hidden=false;nwT.style.animation='none';nwT.innerHTML=`<span>${g}</span>`;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const w=nwT.scrollWidth,n=Math.max(1,Math.ceil(nwT.parentNode.clientWidth/Math.max(w,1)));
+  const half=Array.from({length:n},(_,i)=>`<span${i?' aria-hidden="true"':''}>${g}</span>`).join('');
+  nwT.innerHTML=half+half.replace(/<span>/,'<span aria-hidden="true">');
+  nwT.querySelectorAll('[aria-hidden] a').forEach(x=>x.tabIndex=-1);
+  nwT.style.setProperty('--dur',Math.max(14,w*n/45)+'s');nwT.style.animation=''}
+nwT.addEventListener('click',e=>{const x=e.target.closest('a');if(!x)return;e.preventDefault();const c=document.getElementById('app-'+x.dataset.r);if(!c)return;
+  c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1800)});
+document.getElementById('newsX').addEventListener('click',()=>{nwBar.hidden=true;try{localStorage.setItem('news_closed',nwKey)}catch(e){}});
 applyStatic();
 fetch('apps.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{APPS=list;render()}).catch(()=>proCard());
 document.getElementById('yr').textContent=new Date().getFullYear();
