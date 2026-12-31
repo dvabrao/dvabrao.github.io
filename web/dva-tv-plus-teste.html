@@ -129,7 +129,7 @@ label.sw{flex:0 0 48px!important;width:48px;min-width:0!important}
 a{color:var(--c)}
 @media(max-width:900px){#gBody{display:flex;flex-direction:column;overflow-y:auto}#gLeft,#list{overflow:visible}#pip{width:100%;min-width:0}}
 @media(max-width:600px){.add{grid-template-columns:1fr}#q{width:100%}.btn{font-size:14px;padding:8px 12px}}
-.tapS{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(0,0,0,.72);color:#fff;padding:5px 12px;border-radius:16px;font-size:13px;pointer-events:none;white-space:nowrap;z-index:3}
+.tapS{position:absolute;right:8px;top:8px;width:28px;height:28px;line-height:28px;text-align:center;background:rgba(0,0,0,.45);border-radius:50%;font-size:14px;opacity:.75;pointer-events:none;z-index:3}
 </style>
 </head>
 <body>
@@ -241,7 +241,7 @@ a{color:var(--c)}
         <tr><td>Configurações → Listas IPTV</td><td>Ligue uma lista pronta ou cole o link de outra. Os canais aparecem numa aba própria da lista de canais, a partir do número 101</td></tr>
       </table>
       <p class="small">Canais do YouTube tocam a transmissão ao vivo mais recente do canal oficial; "Vídeos recentes" toca os vídeos. Se o arquivo HTML for aberto direto da pasta do aparelho, o YouTube recusa (erro 153). Pelo site ou pelo app Android ele funciona.</p>
-      <p class="small">O app abre com a lista e a janela pequena, no último canal que tocou de verdade (na primeira vez, SBT News). Ao abrir, o app confere sozinho os sinais diretos. Os que não respondem no seu aparelho ficam apagados na lista.</p>
+      <p class="small">O navegador só libera o som depois do primeiro toque na tela. Até lá aparece um 🔇 pequeno no canto do vídeo; depois do primeiro toque, os canais já trocam com som. O app abre com a lista e a janela pequena, no último canal que tocou de verdade (na primeira vez, SBT News). Ao abrir, o app confere sozinho os sinais diretos. Os que não respondem no seu aparelho ficam apagados na lista.</p>
       </div>
       <div data-lang="en">
       <h3>On phone and tablet</h3>
@@ -272,7 +272,7 @@ a{color:var(--c)}
         <tr><td>Settings → IPTV lists</td><td>Turn on a ready-made list or paste the link of another one. Its channels show in their own tab of the channel list, from number 101</td></tr>
       </table>
       <p class="small">YouTube channels play the official channel's latest live stream; "Recent videos" plays its videos. If the HTML file is opened straight from the device's folder, YouTube refuses it (error 153). From the website or the Android app it works.</p>
-      <p class="small">The app opens with the list and the small window, on the last channel that really played (SBT News the first time). When it opens, the app checks the direct signals by itself. The ones that don't respond on your device are dimmed in the list.</p>
+      <p class="small">The browser only allows sound after the first tap on the screen. Until then a small 🔇 shows in the corner of the video; after the first tap, channels switch with sound. The app opens with the list and the small window, on the last channel that really played (SBT News the first time). When it opens, the app checks the direct signals by itself. The ones that don't respond on your device are dimmed in the list.</p>
       </div>
     </div>
     <div class="pg" id="pSobre">
@@ -287,7 +287,7 @@ a{color:var(--c)}
 
 <script>
 {
-const APP_VERSION='1.5';
+const APP_VERSION='1.6';
 const BRIDGE=window.AndroidApp||null;
 const $=id=>document.getElementById(id);
 const LANG0=(navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en';
@@ -349,7 +349,13 @@ const BASE=[
  {id:'kkids',n:'Kuriakos Kids',c:'Infantil',col:'#fbc02d',src:['https://w2.manasat.com/kkids/smil:kkids.smil/playlist.m3u8']},
  {id:'babyfirst',n:'BabyFirst',c:'Infantil',col:'#29b6f6',lang:'em inglês',src:['https://cdn.fast.jwp.services/v1/channel/1_jB6940Ei_TvhvIHDL/manifest.m3u8']},
  {id:'trace',n:'Trace Brazuca',c:'Música',col:'#ffca28',src:['https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01131-tracetv-tracebrazuca-samsungbr/playlist.m3u8']},
- {id:'spinnin',n:'Spinnin’ Records (dance)',c:'Música',col:'#ff1744',lang:'internacional',yt:'UCpDJl2EmP7Oh90Vylx0dZtA'}
+ {id:'spinnin',n:'Spinnin’ Records (dance)',c:'Música',col:'#ff1744',lang:'internacional',yt:'UCpDJl2EmP7Oh90Vylx0dZtA'},
+ {id:'armada',n:'Armada Music (trance e dance)',c:'Música',col:'#1e88e5',lang:'internacional',yt:'UCGZXYc32ri4D0gSLPf2pZXQ'},
+ {id:'kontor',n:'Kontor.TV (dance e remixes)',c:'Música',col:'#e53935',lang:'internacional',yt:'UCb3tJ5NKw7mDxyaQ73mwbRg'},
+ {id:'globalrec',n:'Global Records (dance da Romênia)',c:'Música',col:'#8e24aa',lang:'internacional',yt:'UCXH2R1015c-YCZ2PO-0kanQ'},
+ {id:'tomorrowland',n:'Tomorrowland (sets de DJ)',c:'Música',col:'#6d4c41',lang:'internacional',yt:'UCsN8M73DMWa8SPp5o_0IAQQ'},
+ {id:'ncs',n:'NCS (eletrônica)',c:'Música',col:'#00acc1',lang:'internacional',yt:'UC_aEa8K-EOJ3D6gOs7HcyNg'},
+ {id:'monstercat',n:'Monstercat (eletrônica)',c:'Música',col:'#424242',lang:'internacional',yt:'UCJ6td3C9QlPO9O_J5dF4ZzA'}
 ];
 const PRESETS=[
  {id:'br',name:'Brasil',url:'https://iptv-org.github.io/iptv/countries/br.m3u',d:'cerca de 400 canais brasileiros'},
@@ -384,7 +390,7 @@ function makePlayer(box,c,muted,top){
   box.innerHTML='<div class="msg"><div class="spin"></div></div>';
   const h={c,muted,vol:S.vol,kill(){},setVol(){},mute(){},onDead:null,onOk:null};
   const H=top||h;
-  const tapOn=()=>{H.needTap=true;if(!box.querySelector('.tapS'))box.insertAdjacentHTML('beforeend','<div class="tapS">'+T('🔇 Toque para ativar o som','🔇 Tap to turn the sound on')+'</div>')};
+  const tapOn=()=>{H.needTap=true;if(!box.querySelector('.tapS'))box.insertAdjacentHTML('beforeend','<div class="tapS" title="'+T('Sem som: toque em qualquer lugar','Muted: tap anywhere')+'">🔇</div>')};
   const tapOff=()=>box.querySelector('.tapS')?.remove();
   const good=()=>{H.onOk&&H.onOk()};
   const dieMsg=(t,s)=>{box.querySelector('.msg')?.remove();box.insertAdjacentHTML('beforeend','<div class="msg"><b>'+esc(t)+'</b>'+esc(s)+'</div>')};
@@ -396,13 +402,17 @@ function makePlayer(box,c,muted,top){
     f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.referrerPolicy='strict-origin-when-cross-origin';
     f.src='https://www.youtube.com/embed/videoseries?list='+list+'&autoplay=1&playsinline=1&enablejsapi=1&rel=0&mute='+(muted?1:0);
-    let ok=false,ready=false,gone=false,rescue=null;
+    let ok=false,ready=false,gone=false,rescue=null,lastSt=null;
     const cmd=(func,args=[])=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'*')}catch(e){}};
     const onMsg=e=>{if(e.source!==f.contentWindow)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
       if(d.event==='onReady'&&!ready){ready=true;box.querySelector('.msg')?.remove();cmd('setVolume',[h.vol]);if(!h.muted)cmd('unMute');
         /* se o navegador barrar o som no início, toca mudo e pede um toque */
-        rescue=setTimeout(()=>{if(!ok&&!gone){cmd('mute');cmd('playVideo');if(!h.muted)tapOn()}},5000)}
-      const st=d.info&&d.info.playerState;
+        let tries=0;const chk=()=>{if(ok||gone)return;
+          if(lastSt===3&&tries++<3){rescue=setTimeout(chk,3000);return}
+          if(soundOk()){cmd('playVideo');return}
+          cmd('mute');cmd('playVideo');if(!h.muted)tapOn()};
+        rescue=setTimeout(chk,5000)}
+      const st=d.info&&d.info.playerState;if(typeof st==='number')lastSt=st;if(d.event==='onStateChange'&&typeof d.info==='number')lastSt=d.info;
       if((d.event==='infoDelivery'||d.event==='onStateChange')&&(st===1||d.info===1)&&!ok){ok=true;good()}
       if(d.event==='onError'){ok=false;fail()}};
     const fail=()=>{if(gone)return;
@@ -448,6 +458,12 @@ function makePlayer(box,c,muted,top){
   h.kill=()=>{dead=true;clearTimeout(to);if(hls)hls.destroy();v.removeAttribute('src');v.load();v.remove()};
   return h;
 }
+
+/* ---------- som: o navegador só libera depois do primeiro toque ---------- */
+let soundUnlocked=false;
+const soundOk=()=>soundUnlocked||!!(navigator.userActivation&&navigator.userActivation.hasBeenActive);
+const unlockSound=()=>{soundUnlocked=true;if(main&&main.needTap){main.needTap=false;main.mute(false)}};
+addEventListener('pointerdown',unlockSound,true);addEventListener('keydown',unlockSound,true);
 
 /* ---------- canal principal ---------- */
 let main=null,cur=null,lastDir=0,skipped=0;
