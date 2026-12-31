@@ -50,7 +50,7 @@ button,input{font-family:inherit}
 /* guia de canais: abre ao tocar na tela */
 .panel{position:fixed;inset:0;background:#0b0b0bf0;z-index:40;display:none;flex-direction:column}
 .panel.show{display:flex}
-.phead{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #222;flex-wrap:wrap}
+.phead{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #222;flex-wrap:wrap;flex:none}
 .phead h2{margin:0;font-size:18px;font-weight:600;color:#ddd;margin-right:auto}
 #gBody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,32%);gap:14px;padding:12px}
 #gLeft{display:flex;flex-direction:column;gap:10px;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#333 transparent}
@@ -134,7 +134,7 @@ label.sw{flex:0 0 48px!important;width:48px;min-width:0!important}
 .about{text-align:center;padding:30px 10px;color:#bbb;line-height:1.8}
 .about b{color:var(--c);font-size:22px}
 a{color:var(--c)}
-@media(max-width:900px){#gBody{display:flex;flex-direction:column;overflow-y:auto}#gLeft,#list{overflow:visible}#pip{width:100%;min-width:0}}
+@media(max-width:900px){#gBody{display:flex;flex-direction:column;overflow-y:auto}#gLeft,#list{overflow:visible;flex:none;min-height:auto}#pip{width:100%;min-width:0}}
 @media(max-width:600px){.add{grid-template-columns:1fr}#q{width:100%}.btn{font-size:14px;padding:8px 12px}}
 .tapS{position:absolute;right:8px;top:8px;width:28px;height:28px;line-height:28px;text-align:center;background:rgba(0,0,0,.45);border-radius:50%;font-size:14px;opacity:.75;pointer-events:none;z-index:3}
 </style>
@@ -295,7 +295,7 @@ a{color:var(--c)}
 
 <script>
 {
-const APP_VERSION='1.7';
+const APP_VERSION='1.7.1';
 const BRIDGE=window.AndroidApp||null;
 const $=id=>document.getElementById(id);
 const LANG0=(navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en';
@@ -565,7 +565,10 @@ const pipEl=$('pip'),pipHit=$('pipHit'),stageEl=$('stage');
 function placePip(){const on=guide.classList.contains('show');document.body.classList.toggle('pipon',on);
   if(!on){stageEl.style.cssText='';pipHit.style.cssText='';return}
   const r=pipEl.getBoundingClientRect(),css=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
-  stageEl.style.cssText='inset:auto;'+css;pipHit.style.cssText=css}
+  const g=$('gBody').getBoundingClientRect(),ct=Math.max(0,g.top-r.top),cb=Math.max(0,r.bottom-g.bottom);
+  const clip=(ct||cb)?`;clip-path:inset(${ct}px 0 ${cb}px 0)`:'';
+  const hide=ct>=r.height||cb>=r.height?';visibility:hidden':'';
+  stageEl.style.cssText='inset:auto;'+css+clip+hide;pipHit.style.cssText=css+clip+hide+(ct||cb?';pointer-events:'+(hide?'none':'auto'):'')}
 addEventListener('resize',placePip);
 $('gBody').addEventListener('scroll',placePip,{passive:true});$('gLeft').addEventListener('scroll',placePip,{passive:true});
 if(window.ResizeObserver){const pipRO=new ResizeObserver(placePip);pipRO.observe(pipEl);pipRO.observe(guide)}
