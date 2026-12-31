@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="robots" content="noindex">
 <title>DVA TV Plus</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
 <style>
@@ -129,6 +129,7 @@ label.sw{flex:0 0 48px!important;width:48px;min-width:0!important}
 a{color:var(--c)}
 @media(max-width:900px){#gBody{display:flex;flex-direction:column;overflow-y:auto}#gLeft,#list{overflow:visible}#pip{width:100%;min-width:0}}
 @media(max-width:600px){.add{grid-template-columns:1fr}#q{width:100%}.btn{font-size:14px;padding:8px 12px}}
+.tapS{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(0,0,0,.72);color:#fff;padding:5px 12px;border-radius:16px;font-size:13px;pointer-events:none;white-space:nowrap;z-index:3}
 </style>
 </head>
 <body>
@@ -240,7 +241,7 @@ a{color:var(--c)}
         <tr><td>Configurações → Listas IPTV</td><td>Ligue uma lista pronta ou cole o link de outra. Os canais aparecem numa aba própria da lista de canais, a partir do número 101</td></tr>
       </table>
       <p class="small">Canais do YouTube tocam a transmissão ao vivo mais recente do canal oficial; "Vídeos recentes" toca os vídeos. Se o arquivo HTML for aberto direto da pasta do aparelho, o YouTube recusa (erro 153). Pelo site ou pelo app Android ele funciona.</p>
-      <p class="small">Ao abrir, o app confere sozinho os sinais diretos. Os que não respondem no seu aparelho ficam apagados na lista.</p>
+      <p class="small">O app abre com a lista e a janela pequena, no último canal que tocou de verdade (na primeira vez, SBT News). Ao abrir, o app confere sozinho os sinais diretos. Os que não respondem no seu aparelho ficam apagados na lista.</p>
       </div>
       <div data-lang="en">
       <h3>On phone and tablet</h3>
@@ -271,7 +272,7 @@ a{color:var(--c)}
         <tr><td>Settings → IPTV lists</td><td>Turn on a ready-made list or paste the link of another one. Its channels show in their own tab of the channel list, from number 101</td></tr>
       </table>
       <p class="small">YouTube channels play the official channel's latest live stream; "Recent videos" plays its videos. If the HTML file is opened straight from the device's folder, YouTube refuses it (error 153). From the website or the Android app it works.</p>
-      <p class="small">When it opens, the app checks the direct signals by itself. The ones that don't respond on your device are dimmed in the list.</p>
+      <p class="small">The app opens with the list and the small window, on the last channel that really played (SBT News the first time). When it opens, the app checks the direct signals by itself. The ones that don't respond on your device are dimmed in the list.</p>
       </div>
     </div>
     <div class="pg" id="pSobre">
@@ -286,7 +287,7 @@ a{color:var(--c)}
 
 <script>
 {
-const APP_VERSION='1.4';
+const APP_VERSION='1.5';
 const BRIDGE=window.AndroidApp||null;
 const $=id=>document.getElementById(id);
 const LANG0=(navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en';
@@ -360,7 +361,7 @@ const PRESETS=[
 ];
 
 /* ---------- estado salvo ---------- */
-const DEF={bri:100,vol:80,last:'jpnews',auto:true,skip:true,favs:['jpnews','oeste','paa'],hidden:[],custom:[],ytMode:{},lists:[],cat:'Todos',lang:''};
+const DEF={bri:100,vol:80,last:'sbtnews',lastOk:'',auto:true,skip:true,favs:['jpnews','oeste','paa'],hidden:[],custom:[],ytMode:{},lists:[],cat:'Todos',lang:''};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('dvatv')||'{}'))}catch(e){S={...DEF}}
 if(S.lang)LANG=S.lang;delete S.mos;
 const save=()=>{try{localStorage.setItem('dvatv',JSON.stringify(S))}catch(e){}};
@@ -379,31 +380,43 @@ const initials=n=>String(n).replace(/[^A-Za-zÀ-ú0-9! ]/g,'').split(' ').filter
 const ytMode=c=>S.ytMode[c.id]||c.ytMode||'live';
 
 /* ---------- motor de vídeo (HLS ou YouTube) ---------- */
-function makePlayer(box,c,muted){
+function makePlayer(box,c,muted,top){
   box.innerHTML='<div class="msg"><div class="spin"></div></div>';
-  const h={c,muted,vol:S.vol,kill(){},setVol(){},mute(){},onDead:null};
+  const h={c,muted,vol:S.vol,kill(){},setVol(){},mute(){},onDead:null,onOk:null};
+  const H=top||h;
+  const tapOn=()=>{H.needTap=true;if(!box.querySelector('.tapS'))box.insertAdjacentHTML('beforeend','<div class="tapS">'+T('🔇 Toque para ativar o som','🔇 Tap to turn the sound on')+'</div>')};
+  const tapOff=()=>box.querySelector('.tapS')?.remove();
+  const good=()=>{H.onOk&&H.onOk()};
   const dieMsg=(t,s)=>{box.querySelector('.msg')?.remove();box.insertAdjacentHTML('beforeend','<div class="msg"><b>'+esc(t)+'</b>'+esc(s)+'</div>')};
   if(c.yt&&!(c.src&&c.src.length)){
     /* listas do canal: UULV = transmissões ao vivo (a mais recente primeiro), UULF = vídeos longos */
-    const list=(ytMode(c)==='live'?'UULV':'UULF')+c.yt.slice(2);
+    const mode=c._v?'videos':ytMode(c);
+    const list=(mode==='live'?'UULV':'UULF')+c.yt.slice(2);
     const f=document.createElement('iframe');
     f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.referrerPolicy='strict-origin-when-cross-origin';
     f.src='https://www.youtube.com/embed/videoseries?list='+list+'&autoplay=1&playsinline=1&enablejsapi=1&rel=0&mute='+(muted?1:0);
-    let ok=false;
+    let ok=false,ready=false,gone=false,rescue=null;
     const cmd=(func,args=[])=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'*')}catch(e){}};
     const onMsg=e=>{if(e.source!==f.contentWindow)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
-      if(d.event==='onReady'){box.querySelector('.msg')?.remove();cmd('setVolume',[h.vol]);if(!h.muted)cmd('unMute')}
-      if(d.event==='infoDelivery'&&d.info&&d.info.playerState===1)ok=true;
+      if(d.event==='onReady'&&!ready){ready=true;box.querySelector('.msg')?.remove();cmd('setVolume',[h.vol]);if(!h.muted)cmd('unMute');
+        /* se o navegador barrar o som no início, toca mudo e pede um toque */
+        rescue=setTimeout(()=>{if(!ok&&!gone){cmd('mute');cmd('playVideo');if(!h.muted)tapOn()}},5000)}
+      const st=d.info&&d.info.playerState;
+      if((d.event==='infoDelivery'||d.event==='onStateChange')&&(st===1||d.info===1)&&!ok){ok=true;good()}
       if(d.event==='onError'){ok=false;fail()}};
-    const fail=()=>{dieMsg(T('O YouTube não tocou aqui','YouTube did not play here'),location.protocol==='file:'?T('Aberto direto da pasta, o YouTube recusa (erro 153). Use "Abrir no YouTube" na lista de canais, ou abra pelo site ou pelo app.','Opened straight from the folder, YouTube refuses it (error 153). Use "Open on YouTube" in the channel list, or open it from the website or the app.'):T('Tente "Vídeos recentes" ou "Abrir no YouTube" na lista de canais.','Try "Recent videos" or "Open on YouTube" in the channel list.'));h.onDead&&h.onDead()};
+    const fail=()=>{if(gone)return;
+      if(mode==='live'&&!c._v&&location.protocol!=='file:'){gone=true;h.kill();
+        const y=makePlayer(box,Object.assign({},c,{_v:true}),h.muted,H);y.setVol(h.vol);
+        H.setVol=y.setVol;H.mute=y.mute;H.kill=y.kill;return}
+      gone=true;H.onDead&&H.onDead();dieMsg(T('O YouTube não tocou aqui','YouTube did not play here'),location.protocol==='file:'?T('Aberto direto da pasta, o YouTube recusa (erro 153). Use "Abrir no YouTube" na lista de canais, ou abra pelo site ou pelo app.','Opened straight from the folder, YouTube refuses it (error 153). Use "Open on YouTube" in the channel list, or open it from the website or the app.'):T('Tente "Vídeos recentes" ou "Abrir no YouTube" na lista de canais.','Try "Recent videos" or "Open on YouTube" in the channel list.'));h.onDead&&h.onDead()};
     addEventListener('message',onMsg);
     f.onload=()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:c.id}),'*')}catch(e){}};
     box.appendChild(f);
-    const to=setTimeout(()=>{if(!ok)fail()},20000);
+    const to=setTimeout(()=>{if(!ok)fail()},25000);
     h.setVol=v=>{h.vol=v;cmd('setVolume',[v])};
-    h.mute=m=>{h.muted=m;cmd(m?'mute':'unMute');if(!m)cmd('setVolume',[h.vol])};
-    h.kill=()=>{clearTimeout(to);removeEventListener('message',onMsg);f.src='about:blank';f.remove()};
+    h.mute=m=>{h.muted=m;cmd(m?'mute':'unMute');if(!m){cmd('setVolume',[h.vol]);cmd('playVideo');tapOff()}};
+    h.kill=()=>{clearTimeout(to);clearTimeout(rescue);removeEventListener('message',onMsg);f.src='about:blank';f.remove()};
     return h;
   }
   const v=document.createElement('video');
@@ -411,10 +424,10 @@ function makePlayer(box,c,muted){
   box.appendChild(v);
   let i=0,hls=null,dead=false;
   const fail=()=>{if(dead)return;i++;if(i<c.src.length){start()}else if(c.yt){dead=true;clearTimeout(to);if(hls){hls.destroy();hls=null}v.remove();
-      const y=makePlayer(box,Object.assign({},c,{src:null}),h.muted);y.setVol(h.vol);y.onDead=()=>h.onDead&&h.onDead();
-      h.setVol=y.setVol;h.mute=y.mute;h.kill=y.kill}else{dead=true;bad.add(c.id);
-    dieMsg(T('Sem sinal agora','No signal right now'),c.n+T(' não respondeu. Toque duas vezes na tela e escolha outro canal.',' did not respond. Double-tap the screen and pick another channel.'));h.onDead&&h.onDead()}};
-  const ok=()=>{bad.delete(c.id);box.querySelector('.msg')?.remove()};
+      const y=makePlayer(box,Object.assign({},c,{src:null}),h.muted,H);y.setVol(h.vol);
+      H.setVol=y.setVol;H.mute=y.mute;H.kill=y.kill}else{dead=true;bad.add(c.id);
+    dieMsg(T('Sem sinal agora','No signal right now'),c.n+T(' não respondeu. Escolha outro canal na lista.',' did not respond. Pick another channel in the list.'));H.onDead&&H.onDead()}};
+  const ok=()=>{bad.delete(c.id);box.querySelector('.msg')?.remove();good()};
   function start(){
     if(hls){hls.destroy();hls=null}
     const url=c.src[i];
@@ -424,14 +437,14 @@ function makePlayer(box,c,muted){
       hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal){if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&rec++<2){hls.recoverMediaError()}else fail()}});
       hls.loadSource(url);hls.attachMedia(v);
     }else{v.src=url}
-    v.play().catch(()=>{if(!v.muted){v.muted=true;v.play().catch(()=>{});h.needTap=true}});
+    v.play().catch(()=>{if(!v.muted){v.muted=true;v.play().catch(()=>{});tapOn()}});
   }
   v.addEventListener('playing',ok);
   v.addEventListener('error',()=>{if(!hls)fail()});
   const to=setTimeout(()=>{if(v.readyState<2&&!dead)fail()},15000);
   start();
   h.setVol=x=>{h.vol=x;v.volume=x/100};
-  h.mute=m=>{h.muted=m;v.muted=m;if(!m)v.play().catch(()=>{})};
+  h.mute=m=>{h.muted=m;v.muted=m;if(!m){v.play().catch(()=>{});tapOff()}};
   h.kill=()=>{dead=true;clearTimeout(to);if(hls)hls.destroy();v.removeAttribute('src');v.load();v.remove()};
   return h;
 }
@@ -443,6 +456,7 @@ function play(id,showOsd=true,dir=0){
   if(main)main.kill();
   cur=c;S.last=c.id;save();lastDir=dir;
   main=makePlayer($('stage'),c,false);
+  main.onOk=()=>{if(S.lastOk!==c.id){S.lastOk=c.id;save()}};
   main.onDead=()=>{if(S.skip&&lastDir&&skipped<8&&!guide.classList.contains('show')){skipped++;setTimeout(()=>step(lastDir),700)}else skipped=0};
   if(!dir)skipped=0;
   updNow();
@@ -692,7 +706,8 @@ async function autoCheck(){const list=CH.filter(c=>c.src&&!c.list&&!c.yt);const 
 applyLang();
 document.title='DVA TV Plus '+APP_VERSION;
 buildList();applyLook();
-closeGuide();play(byId(S.last)?S.last:CH[0].id);
+/* abre com a lista (janela pequena) no último canal que tocou de verdade; na primeira vez, SBT News */
+play(byId(S.lastOk)?S.lastOk:(byId('sbtnews')?'sbtnews':CH[0].id),false);openGuide();
 S.lists.filter(l=>l.url!=='arquivo').forEach(l=>loadList(l,true));
 setTimeout(autoCheck,4000);
 window.DVATV={play,step,setVol,setBri,openGuide,closeGuide,version:APP_VERSION};
