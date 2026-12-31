@@ -125,7 +125,7 @@ const FORM='https://formsubmit.co/dvabrao@gmail.com';
 const LANGS=[['pt','PT'],['en','EN'],['es','ES'],['fr','FR'],['zh','中文']];
 const LOC={pt:'pt-BR',en:'en-US',es:'es-ES',fr:'fr-FR',zh:'zh-CN'};
 const T={
-pt:{newsH:'Novidades',newsNew:'Novo no site: {n}',newsUpd:'{n} atualizado para a versão {v}',newsClose:'Fechar',
+pt:{newsH:'Novidades',newsNew:'Novo no site: {n}',newsUpd:'{n}: nova versão {v}',newsClose:'Fechar',
  title:'Oficina de Aplicativos DVA',
  heroP:'Aplicativos Android feitos sob medida para o dia a dia: rádio-relógio, jogos, calculadora, senhas e muito mais. Baixe direto no celular ou use no computador pelo navegador, de graça.',
  howH:'Como instalar no Android',how1:'Toque em <b>Baixar APK</b> no app que você quer.',
@@ -152,7 +152,7 @@ pt:{newsH:'Novidades',newsNew:'Novo no site: {n}',newsUpd:'{n} atualizado para a
  rLoading:'carregando avaliações…',r1:'avaliação',rN:'avaliações',rFirst:'Seja o primeiro a avaliar',rMine:'sua nota',rThanks:'obrigado!',star:'estrela',stars:'estrelas',
  noMsg:'Escreva a mensagem antes de enviar.',sent:'Mensagem enviada. Obrigado!',about:'sobre',aboutSite:'a Oficina de Aplicativos DVA',hello:'Olá, Daniel! ',
  devWaMsg:'Olá, Daniel! Vi o site da Oficina DVA e gostaria de um orçamento para desenvolver um aplicativo ou sistema.',devMailSub:'Desenvolvimento de software'},
-en:{newsH:'What’s new',newsNew:'New on the site: {n}',newsUpd:'{n} updated to version {v}',newsClose:'Close',
+en:{newsH:'What’s new',newsNew:'New on the site: {n}',newsUpd:'{n}: new version {v}',newsClose:'Close',
  title:'DVA App Workshop',
  heroP:'Custom-made Android apps for everyday life: radio clock, games, calculator, passwords and much more. Download them straight to your phone or use them on your computer in the browser, for free.',
  howH:'How to install on Android',how1:'Tap <b>Download APK</b> on the app you want.',
@@ -179,7 +179,7 @@ en:{newsH:'What’s new',newsNew:'New on the site: {n}',newsUpd:'{n} updated to 
  rLoading:'loading ratings…',r1:'rating',rN:'ratings',rFirst:'Be the first to rate',rMine:'your rating',rThanks:'thank you!',star:'star',stars:'stars',
  noMsg:'Please write your message before sending.',sent:'Message sent. Thank you!',about:'about',aboutSite:'the DVA App Workshop',hello:'Hello, Daniel! ',
  devWaMsg:'Hello, Daniel! I saw the DVA Workshop website and would like a quote to develop an app or system.',devMailSub:'Software development'},
-es:{newsH:'Novedades',newsNew:'Nuevo en el sitio: {n}',newsUpd:'{n} actualizado a la versión {v}',newsClose:'Cerrar',
+es:{newsH:'Novedades',newsNew:'Nuevo en el sitio: {n}',newsUpd:'{n}: nueva versión {v}',newsClose:'Cerrar',
  title:'Taller de Aplicaciones DVA',
  heroP:'Aplicaciones Android hechas a medida para el día a día: radio reloj, juegos, calculadora, contraseñas y mucho más. Descárgalas directo en el celular o úsalas en la computadora desde el navegador, gratis.',
  howH:'Cómo instalar en Android',how1:'Toca <b>Descargar APK</b> en la app que quieras.',
@@ -206,7 +206,7 @@ es:{newsH:'Novedades',newsNew:'Nuevo en el sitio: {n}',newsUpd:'{n} actualizado 
  rLoading:'cargando valoraciones…',r1:'valoración',rN:'valoraciones',rFirst:'Sé el primero en valorar',rMine:'tu nota',rThanks:'¡gracias!',star:'estrella',stars:'estrellas',
  noMsg:'Escribe el mensaje antes de enviar.',sent:'Mensaje enviado. ¡Gracias!',about:'sobre',aboutSite:'el Taller de Aplicaciones DVA',hello:'¡Hola, Daniel! ',
  devWaMsg:'¡Hola, Daniel! Vi el sitio del Taller DVA y me gustaría un presupuesto para desarrollar una aplicación o sistema.',devMailSub:'Desarrollo de software'},
-fr:{newsH:'Nouveautés',newsNew:'Nouveau sur le site : {n}',newsUpd:'{n} mis à jour en version {v}',newsClose:'Fermer',
+fr:{newsH:'Nouveautés',newsNew:'Nouveau sur le site : {n}',newsUpd:'{n} : nouvelle version {v}',newsClose:'Fermer',
  title:'Atelier d’Applications DVA',
  heroP:'Des applications Android sur mesure pour le quotidien : radio-réveil, jeux, calculatrice, mots de passe et bien plus. Téléchargez-les directement sur votre téléphone ou utilisez-les sur ordinateur dans le navigateur, gratuitement.',
  howH:'Installer sur Android',how1:'Appuyez sur <b>Télécharger l’APK</b> pour l’appli de votre choix.',
@@ -233,7 +233,7 @@ fr:{newsH:'Nouveautés',newsNew:'Nouveau sur le site : {n}',newsUpd:'{n} mis à 
  rLoading:'chargement des avis…',r1:'avis',rN:'avis',rFirst:'Soyez le premier à noter',rMine:'votre note',rThanks:'merci !',star:'étoile',stars:'étoiles',
  noMsg:'Écrivez votre message avant d’envoyer.',sent:'Message envoyé. Merci !',about:'sur',aboutSite:'l’Atelier d’Applications DVA',hello:'Bonjour Daniel ! ',
  devWaMsg:'Bonjour Daniel ! J’ai vu le site de l’Atelier DVA et j’aimerais un devis pour développer une application ou un système.',devMailSub:'Développement de logiciel'},
-zh:{newsH:'最新动态',newsNew:'本站新增：{n}',newsUpd:'{n} 已更新至 {v} 版',newsClose:'关闭',
+zh:{newsH:'最新动态',newsNew:'本站新增：{n}',newsUpd:'{n}：新版本 {v}',newsClose:'关闭',
  title:'DVA 应用工坊',
  heroP:'为日常生活量身打造的安卓应用：收音机时钟、游戏、计算器、密码管理等等。可直接下载到手机，也可以在电脑浏览器中免费使用。',
  howH:'如何在安卓手机上安装',how1:'在想要的应用上点击 <b>下载 APK</b>。',
@@ -333,7 +333,7 @@ function opcoesApps(){const s=document.getElementById('mApp'),v=s.value;s.queryS
   [...APPS.map(a=>a.name),PRO.name].forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;s.appendChild(o)});s.value=v||'Geral'}
 function render(){box.innerHTML='';APPS.forEach(appCard);proCard();opcoesApps();buildNews()}
 // Faixa de novidades: monta sozinha a partir do apps.json e das versões (apps novos usam o campo "added")
-const NEWS_DAYS=30,NEWS_MAX=6,nwBar=document.getElementById('news'),nwT=document.getElementById('newsT');let nwSeq=0,nwKey='';
+const NEWS_DAYS=15,NEWS_MAX=6,nwBar=document.getElementById('news'),nwT=document.getElementById('newsT');let nwSeq=0,nwKey='';
 async function buildNews(){const seq=++nwSeq;
   const it=(await Promise.all(APPS.map(async a=>{try{let v,d;if(a.web){v=a.ver;d=a.date}else{const r=await latest(a.repo);v=(r.tag||'').replace(/^v/i,'');d=r.date}
     const fresh=x=>x&&Date.now()-pd(x).getTime()<NEWS_DAYS*864e5,novo=fresh(a.added);
