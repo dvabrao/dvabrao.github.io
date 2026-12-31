@@ -51,18 +51,24 @@ button,input{font-family:inherit}
 .panel.show{display:flex}
 .phead{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #222;flex-wrap:wrap}
 .phead h2{margin:0;font-size:18px;font-weight:600;color:#ddd;margin-right:auto}
+#gBody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,32%);gap:14px;padding:12px}
+#gLeft{display:flex;flex-direction:column;gap:10px;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#333 transparent}
+#nowBtns .btn{min-height:36px;padding:6px 12px;font-size:14px;border-radius:18px}
+#cats .tab{min-height:32px;padding:5px 12px;font-size:13px}
+#list{scrollbar-width:thin;scrollbar-color:#333 transparent}
 .phead h2 span{color:var(--c)}
-#now{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #1c1c1c;flex-wrap:wrap}
-#nowT{flex:1;min-width:180px;font-size:15px;color:#eee}
+#now{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+#nowT{font-size:17px;color:#eee}
 #nowT b{color:var(--c);font-weight:400;font-size:22px;margin-right:8px;font-variant-numeric:tabular-nums}
 #nowT i{font-style:normal;color:#888;font-size:13px;margin-left:6px}
 #nowBtns{display:flex;gap:8px;flex-wrap:wrap}
-#cats,#tabs{display:flex;gap:6px;padding:8px 12px;overflow-x:auto;border-bottom:1px solid #1c1c1c;flex:0 0 auto;scrollbar-width:none}
+#tabs{display:flex;gap:6px;padding:8px 12px;overflow-x:auto;border-bottom:1px solid #1c1c1c;flex:0 0 auto;scrollbar-width:none}
+#cats{display:flex;gap:6px;flex-wrap:wrap;padding-top:10px;border-top:1px solid #1c1c1c}
 .tab{background:#161616;border:1px solid #2a2a2a;color:#aaa;padding:9px 14px;border-radius:20px;font-size:14px;white-space:nowrap;min-height:40px;cursor:pointer;flex:none}
 .tab.on{color:var(--c);border-color:var(--c)}
 #q{background:#151515;color:#ddd;border:1px solid #333;border-radius:20px;padding:9px 14px;font-size:16px;width:200px}
-#list{flex:1;overflow-y:auto;padding:8px 12px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;align-content:start}
-.ch{display:flex;align-items:center;gap:12px;background:#121212;border:1px solid #222;border-radius:12px;padding:10px 12px;color:#ddd;text-align:left;min-height:60px;cursor:pointer}
+#list{min-height:0;overflow-y:auto;padding:0 4px 40px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-content:start}
+.ch{display:flex;align-items:center;gap:10px;background:#121212;border:1px solid #222;border-radius:10px;padding:6px 10px;color:#ddd;text-align:left;min-height:52px;cursor:pointer}
 .ch.cur{border-color:var(--c)}
 .ch .n{font-size:20px;font-weight:300;color:var(--c);width:46px;text-align:right;font-variant-numeric:tabular-nums;flex:none}
 .ch .lg{width:46px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#000;flex:none;overflow:hidden;background:#333}
@@ -75,15 +81,12 @@ button,input{font-family:inherit}
 .ch.off{opacity:.4}
 .empty2{padding:20px;color:#777;font-size:14px}
 
-#pipBox{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px}
-#pip{width:clamp(160px,18vw,300px);aspect-ratio:16/9;border-radius:10px;background:#000;border:2px solid #333}
+#pipBox{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#pip{width:min(100%,calc((100vh - 330px)*16/9));min-width:min(100%,280px);aspect-ratio:16/9;border-radius:12px;background:#000;border:1px solid #333}
 #pipHint{font-size:11px;color:#888;white-space:nowrap}
-#nowBtns{flex:1;justify-content:flex-end}
 body.pipon #stage{z-index:45;border-radius:8px;overflow:hidden}
 #pipHit{position:fixed;z-index:46;display:none;cursor:zoom-in;touch-action:manipulation}
 body.pipon #pipHit{display:block}
-.credit{font-size:12px;color:#888;white-space:nowrap;margin-right:auto}
-.phead h2{margin-right:0}
 [data-lang]{display:none}
 html[lang=pt-BR] [data-lang=pt],html[lang=en] [data-lang=en]{display:block}
 #cfgBody{flex:1;overflow-y:auto;padding:12px 16px 40px;-webkit-overflow-scrolling:touch}
@@ -106,7 +109,9 @@ html[lang=pt-BR] [data-lang=pt],html[lang=en] [data-lang=en]{display:block}
 .add input,.add select{width:100%;background:#151515;color:#ddd;border:1px solid #333;border-radius:8px;padding:9px;font-size:16px}
 .add .full{grid-column:1/-1}
 .cl{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #1a1a1a;font-size:14px;flex-wrap:wrap}
-.cl span{flex:1;min-width:150px}
+.cl>span{flex:1;min-width:150px}
+label.sw{flex:0 0 48px!important;width:48px;min-width:0!important}
+.sw span{min-width:0}
 .cl i{font-style:normal;color:#777;font-size:12px}
 .x{background:#2a1515;color:#f88;border:1px solid #533;border-radius:8px;min-height:38px;padding:0 12px;cursor:pointer}
 .small{font-size:12px;color:#777;line-height:1.5}
@@ -121,7 +126,9 @@ html[lang=pt-BR] [data-lang=pt],html[lang=en] [data-lang=en]{display:block}
 .about{text-align:center;padding:30px 10px;color:#bbb;line-height:1.8}
 .about b{color:var(--c);font-size:22px}
 a{color:var(--c)}
-@media(max-width:600px){#pipBox{order:-1;flex-basis:100%}#pip{width:min(72vw,360px)}.credit{display:none}#list{grid-template-columns:1fr}.add{grid-template-columns:1fr}#q{width:100%}.btn{font-size:14px;padding:8px 12px}}
+@media(max-width:900px){#gBody{display:flex;flex-direction:column;overflow-y:auto}#gLeft,#list{overflow:visible}#pip{width:100%;min-width:0}}
+@media(max-width:600px){.add{grid-template-columns:1fr}#q{width:100%}.btn{font-size:14px;padding:8px 12px}}
+.tapS{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(0,0,0,.72);color:#fff;padding:5px 12px;border-radius:16px;font-size:13px;pointer-events:none;white-space:nowrap;z-index:3}
 </style>
 </head>
 <body>
@@ -133,15 +140,17 @@ a{color:var(--c)}
 
 <div class="panel" id="guide">
   <div class="phead">
-    <h2><span>DVA</span> TV Plus</h2><span class="credit" id="credit"></span>
+    <h2><span>DVA</span> TV Plus</h2>
     <input id="q" type="search" placeholder="Buscar canal" data-en-ph="Search channel" autocomplete="off">
     <button class="btn" id="bFull" title="Tela cheia" data-en-title="Full screen">⛶</button>
     <button class="btn" id="bCfg" title="Configurações" data-en-title="Settings">⚙</button>
     <button class="btn" id="gClose">✕</button>
   </div>
+  <div id="gBody">
+  <div id="gLeft">
+  <div id="pipBox"><div id="pip"></div><div id="pipHint" data-en="Double-click the picture: full screen">2 cliques na imagem: tela cheia</div></div>
   <div id="now">
     <div id="nowT"></div>
-    <div id="pipBox"><div id="pip"></div><div id="pipHint" data-en="Double-click: full screen">2 cliques: tela cheia</div></div>
     <div id="nowBtns">
       <button class="btn" id="bPrev" data-en="◀ Previous channel">◀ Canal anterior</button>
       <button class="btn" id="bNext" data-en="Next channel ▶">Próximo canal ▶</button>
@@ -151,7 +160,9 @@ a{color:var(--c)}
     </div>
   </div>
   <div id="cats"></div>
+  </div>
   <div id="list"></div>
+  </div>
 </div>
 
 <div class="panel" id="cfg">
@@ -168,8 +179,7 @@ a{color:var(--c)}
       <div class="it"><label for="sBri" data-en="Brightness">Brilho</label><input type="range" id="sBri" min="1" max="100"><span class="val" id="vBri"></span></div>
       <div class="it"><label for="sVol" data-en="Volume">Volume</label><input type="range" id="sVol" min="0" max="100"><span class="val" id="vVol"></span></div>
       <p class="small" id="briNote"></p>
-      <div class="it"><label for="cAuto" data-en="Open on the last channel watched">Abrir no último canal assistido</label><label class="sw"><input type="checkbox" id="cAuto"><span></span></label></div>
-      <div class="it"><label for="cSkip" data-en="Skip channels with no signal (CH+ / CH−)">Pular sozinho canal sem sinal (CH+ / CH−)</label><label class="sw"><input type="checkbox" id="cSkip"><span></span></label></div>
+            <div class="it"><label for="cSkip" data-en="Skip channels with no signal (CH+ / CH−)">Pular sozinho canal sem sinal (CH+ / CH−)</label><label class="sw"><input type="checkbox" id="cSkip"><span></span></label></div>
       <div class="it"><label for="selLang">Idioma / Language</label><select id="selLang"><option value="pt">Português</option><option value="en">English</option></select></div>
     </div>
     <div class="pg" id="pIptv">
@@ -230,7 +240,7 @@ a{color:var(--c)}
         <tr><td>Configurações → Listas IPTV</td><td>Ligue uma lista pronta ou cole o link de outra. Os canais aparecem numa aba própria da lista de canais, a partir do número 101</td></tr>
       </table>
       <p class="small">Canais do YouTube tocam a transmissão ao vivo mais recente do canal oficial; "Vídeos recentes" toca os vídeos. Se o arquivo HTML for aberto direto da pasta do aparelho, o YouTube recusa (erro 153). Pelo site ou pelo app Android ele funciona.</p>
-      <p class="small">Ao abrir, o app confere sozinho os sinais diretos. Os que não respondem no seu aparelho ficam apagados na lista.</p>
+      <p class="small">O app abre com a lista e a janela pequena, no último canal que tocou de verdade (na primeira vez, SBT News). Ao abrir, o app confere sozinho os sinais diretos. Os que não respondem no seu aparelho ficam apagados na lista.</p>
       </div>
       <div data-lang="en">
       <h3>On phone and tablet</h3>
@@ -261,7 +271,7 @@ a{color:var(--c)}
         <tr><td>Settings → IPTV lists</td><td>Turn on a ready-made list or paste the link of another one. Its channels show in their own tab of the channel list, from number 101</td></tr>
       </table>
       <p class="small">YouTube channels play the official channel's latest live stream; "Recent videos" plays its videos. If the HTML file is opened straight from the device's folder, YouTube refuses it (error 153). From the website or the Android app it works.</p>
-      <p class="small">When it opens, the app checks the direct signals by itself. The ones that don't respond on your device are dimmed in the list.</p>
+      <p class="small">The app opens with the list and the small window, on the last channel that really played (SBT News the first time). When it opens, the app checks the direct signals by itself. The ones that don't respond on your device are dimmed in the list.</p>
       </div>
     </div>
     <div class="pg" id="pSobre">
@@ -276,7 +286,7 @@ a{color:var(--c)}
 
 <script>
 {
-const APP_VERSION='1.3';
+const APP_VERSION='1.5';
 const BRIDGE=window.AndroidApp||null;
 const $=id=>document.getElementById(id);
 const LANG0=(navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en';
@@ -350,7 +360,7 @@ const PRESETS=[
 ];
 
 /* ---------- estado salvo ---------- */
-const DEF={bri:100,vol:80,last:'jpnews',auto:true,skip:true,favs:['jpnews','oeste','paa'],hidden:[],custom:[],ytMode:{},lists:[],cat:'Todos',lang:''};
+const DEF={bri:100,vol:80,last:'sbtnews',lastOk:'',auto:true,skip:true,favs:['jpnews','oeste','paa'],hidden:[],custom:[],ytMode:{},lists:[],cat:'Todos',lang:''};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('dvatv')||'{}'))}catch(e){S={...DEF}}
 if(S.lang)LANG=S.lang;delete S.mos;
 const save=()=>{try{localStorage.setItem('dvatv',JSON.stringify(S))}catch(e){}};
@@ -369,31 +379,43 @@ const initials=n=>String(n).replace(/[^A-Za-zÀ-ú0-9! ]/g,'').split(' ').filter
 const ytMode=c=>S.ytMode[c.id]||c.ytMode||'live';
 
 /* ---------- motor de vídeo (HLS ou YouTube) ---------- */
-function makePlayer(box,c,muted){
+function makePlayer(box,c,muted,top){
   box.innerHTML='<div class="msg"><div class="spin"></div></div>';
-  const h={c,muted,vol:S.vol,kill(){},setVol(){},mute(){},onDead:null};
+  const h={c,muted,vol:S.vol,kill(){},setVol(){},mute(){},onDead:null,onOk:null};
+  const H=top||h;
+  const tapOn=()=>{H.needTap=true;if(!box.querySelector('.tapS'))box.insertAdjacentHTML('beforeend','<div class="tapS">'+T('🔇 Toque para ativar o som','🔇 Tap to turn the sound on')+'</div>')};
+  const tapOff=()=>box.querySelector('.tapS')?.remove();
+  const good=()=>{H.onOk&&H.onOk()};
   const dieMsg=(t,s)=>{box.querySelector('.msg')?.remove();box.insertAdjacentHTML('beforeend','<div class="msg"><b>'+esc(t)+'</b>'+esc(s)+'</div>')};
   if(c.yt&&!(c.src&&c.src.length)){
     /* listas do canal: UULV = transmissões ao vivo (a mais recente primeiro), UULF = vídeos longos */
-    const list=(ytMode(c)==='live'?'UULV':'UULF')+c.yt.slice(2);
+    const mode=c._v?'videos':ytMode(c);
+    const list=(mode==='live'?'UULV':'UULF')+c.yt.slice(2);
     const f=document.createElement('iframe');
     f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.referrerPolicy='strict-origin-when-cross-origin';
     f.src='https://www.youtube.com/embed/videoseries?list='+list+'&autoplay=1&playsinline=1&enablejsapi=1&rel=0&mute='+(muted?1:0);
-    let ok=false;
+    let ok=false,ready=false,gone=false,rescue=null;
     const cmd=(func,args=[])=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'*')}catch(e){}};
     const onMsg=e=>{if(e.source!==f.contentWindow)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
-      if(d.event==='onReady'){box.querySelector('.msg')?.remove();cmd('setVolume',[h.vol]);if(!h.muted)cmd('unMute')}
-      if(d.event==='infoDelivery'&&d.info&&d.info.playerState===1)ok=true;
+      if(d.event==='onReady'&&!ready){ready=true;box.querySelector('.msg')?.remove();cmd('setVolume',[h.vol]);if(!h.muted)cmd('unMute');
+        /* se o navegador barrar o som no início, toca mudo e pede um toque */
+        rescue=setTimeout(()=>{if(!ok&&!gone){cmd('mute');cmd('playVideo');if(!h.muted)tapOn()}},5000)}
+      const st=d.info&&d.info.playerState;
+      if((d.event==='infoDelivery'||d.event==='onStateChange')&&(st===1||d.info===1)&&!ok){ok=true;good()}
       if(d.event==='onError'){ok=false;fail()}};
-    const fail=()=>{dieMsg(T('O YouTube não tocou aqui','YouTube did not play here'),location.protocol==='file:'?T('Aberto direto da pasta, o YouTube recusa (erro 153). Use "Abrir no YouTube" na lista de canais, ou abra pelo site ou pelo app.','Opened straight from the folder, YouTube refuses it (error 153). Use "Open on YouTube" in the channel list, or open it from the website or the app.'):T('Tente "Vídeos recentes" ou "Abrir no YouTube" na lista de canais.','Try "Recent videos" or "Open on YouTube" in the channel list.'));h.onDead&&h.onDead()};
+    const fail=()=>{if(gone)return;
+      if(mode==='live'&&!c._v&&location.protocol!=='file:'){gone=true;h.kill();
+        const y=makePlayer(box,Object.assign({},c,{_v:true}),h.muted,H);y.setVol(h.vol);
+        H.setVol=y.setVol;H.mute=y.mute;H.kill=y.kill;return}
+      gone=true;H.onDead&&H.onDead();dieMsg(T('O YouTube não tocou aqui','YouTube did not play here'),location.protocol==='file:'?T('Aberto direto da pasta, o YouTube recusa (erro 153). Use "Abrir no YouTube" na lista de canais, ou abra pelo site ou pelo app.','Opened straight from the folder, YouTube refuses it (error 153). Use "Open on YouTube" in the channel list, or open it from the website or the app.'):T('Tente "Vídeos recentes" ou "Abrir no YouTube" na lista de canais.','Try "Recent videos" or "Open on YouTube" in the channel list.'));h.onDead&&h.onDead()};
     addEventListener('message',onMsg);
     f.onload=()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:c.id}),'*')}catch(e){}};
     box.appendChild(f);
-    const to=setTimeout(()=>{if(!ok)fail()},20000);
+    const to=setTimeout(()=>{if(!ok)fail()},25000);
     h.setVol=v=>{h.vol=v;cmd('setVolume',[v])};
-    h.mute=m=>{h.muted=m;cmd(m?'mute':'unMute');if(!m)cmd('setVolume',[h.vol])};
-    h.kill=()=>{clearTimeout(to);removeEventListener('message',onMsg);f.src='about:blank';f.remove()};
+    h.mute=m=>{h.muted=m;cmd(m?'mute':'unMute');if(!m){cmd('setVolume',[h.vol]);cmd('playVideo');tapOff()}};
+    h.kill=()=>{clearTimeout(to);clearTimeout(rescue);removeEventListener('message',onMsg);f.src='about:blank';f.remove()};
     return h;
   }
   const v=document.createElement('video');
@@ -401,10 +423,10 @@ function makePlayer(box,c,muted){
   box.appendChild(v);
   let i=0,hls=null,dead=false;
   const fail=()=>{if(dead)return;i++;if(i<c.src.length){start()}else if(c.yt){dead=true;clearTimeout(to);if(hls){hls.destroy();hls=null}v.remove();
-      const y=makePlayer(box,Object.assign({},c,{src:null}),h.muted);y.setVol(h.vol);y.onDead=()=>h.onDead&&h.onDead();
-      h.setVol=y.setVol;h.mute=y.mute;h.kill=y.kill}else{dead=true;bad.add(c.id);
-    dieMsg(T('Sem sinal agora','No signal right now'),c.n+T(' não respondeu. Toque duas vezes na tela e escolha outro canal.',' did not respond. Double-tap the screen and pick another channel.'));h.onDead&&h.onDead()}};
-  const ok=()=>{bad.delete(c.id);box.querySelector('.msg')?.remove()};
+      const y=makePlayer(box,Object.assign({},c,{src:null}),h.muted,H);y.setVol(h.vol);
+      H.setVol=y.setVol;H.mute=y.mute;H.kill=y.kill}else{dead=true;bad.add(c.id);
+    dieMsg(T('Sem sinal agora','No signal right now'),c.n+T(' não respondeu. Escolha outro canal na lista.',' did not respond. Pick another channel in the list.'));H.onDead&&H.onDead()}};
+  const ok=()=>{bad.delete(c.id);box.querySelector('.msg')?.remove();good()};
   function start(){
     if(hls){hls.destroy();hls=null}
     const url=c.src[i];
@@ -414,14 +436,14 @@ function makePlayer(box,c,muted){
       hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal){if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&rec++<2){hls.recoverMediaError()}else fail()}});
       hls.loadSource(url);hls.attachMedia(v);
     }else{v.src=url}
-    v.play().catch(()=>{if(!v.muted){v.muted=true;v.play().catch(()=>{});h.needTap=true}});
+    v.play().catch(()=>{if(!v.muted){v.muted=true;v.play().catch(()=>{});tapOn()}});
   }
   v.addEventListener('playing',ok);
   v.addEventListener('error',()=>{if(!hls)fail()});
   const to=setTimeout(()=>{if(v.readyState<2&&!dead)fail()},15000);
   start();
   h.setVol=x=>{h.vol=x;v.volume=x/100};
-  h.mute=m=>{h.muted=m;v.muted=m;if(!m)v.play().catch(()=>{})};
+  h.mute=m=>{h.muted=m;v.muted=m;if(!m){v.play().catch(()=>{});tapOff()}};
   h.kill=()=>{dead=true;clearTimeout(to);if(hls)hls.destroy();v.removeAttribute('src');v.load();v.remove()};
   return h;
 }
@@ -433,6 +455,7 @@ function play(id,showOsd=true,dir=0){
   if(main)main.kill();
   cur=c;S.last=c.id;save();lastDir=dir;
   main=makePlayer($('stage'),c,false);
+  main.onOk=()=>{if(S.lastOk!==c.id){S.lastOk=c.id;save()}};
   main.onDead=()=>{if(S.skip&&lastDir&&skipped<8&&!guide.classList.contains('show')){skipped++;setTimeout(()=>step(lastDir),700)}else skipped=0};
   if(!dir)skipped=0;
   updNow();
@@ -499,6 +522,7 @@ function placePip(){const on=guide.classList.contains('show');document.body.clas
   const r=pipEl.getBoundingClientRect(),css=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
   stageEl.style.cssText='inset:auto;'+css;pipHit.style.cssText=css}
 addEventListener('resize',placePip);
+$('gBody').addEventListener('scroll',placePip,{passive:true});$('gLeft').addEventListener('scroll',placePip,{passive:true});
 if(window.ResizeObserver){const pipRO=new ResizeObserver(placePip);pipRO.observe(pipEl);pipRO.observe(guide)}
 let lastPip=0;
 pipHit.addEventListener('pointerup',()=>{if(main&&main.needTap){main.needTap=false;main.mute(false)}
@@ -596,7 +620,6 @@ function bindRange(id,key,vid,cb){const el=$(id);el.value=S[key];$(vid).textCont
 function fillCfg(){
   bindRange('sBri','bri','vBri',applyLook);bindRange('sVol','vol','vVol',applyVol);
   $('briNote').textContent=BRIDGE?T('No app, o brilho controla a luz da própria tela.','In the app, brightness controls the screen light itself.'):T('No navegador o brilho escurece a imagem. No app Android ele controla a luz da tela.','In the browser, brightness darkens the picture. In the Android app it controls the screen light.');
-  $('cAuto').checked=S.auto;$('cAuto').onchange=()=>{S.auto=$('cAuto').checked;save()};
   $('cSkip').checked=S.skip;$('cSkip').onchange=()=>{S.skip=$('cSkip').checked;save()};
   $('selLang').value=LANG;$('selLang').onchange=()=>{S.lang=LANG=$('selLang').value;save();applyLang();fillCfg();updNow();if(guide.classList.contains('show'))renderGuide(false)};
   $('aCat').innerHTML=CATS.slice(2).map(k=>`<option value="${esc(k)}">${esc(catName(k))}</option>`).join('');
@@ -624,7 +647,7 @@ $('bTest').onclick=async()=>{
 let numBuf='',numT;
 function typeNum(d){numBuf+=d;$('osdN').textContent=numBuf;$('osdT').textContent=T('Canal','Channel');$('osdC').textContent='';
   $('osd').classList.add('show');clearTimeout(numT);
-  numT=setTimeout(()=>{const c=CH.find(x=>x.num===+numBuf);numBuf='';if(c){closeGuide();play(c.id)}else $('osd').classList.remove('show')},1500)}
+  numT=setTimeout(()=>{const c=CH.find(x=>x.num===+numBuf);numBuf='';if(c){play(c.id,!guide.classList.contains('show'));if(guide.classList.contains('show'))renderGuide(true)}else $('osd').classList.remove('show')},1500)}
 function gridCols(){const it=$('list').querySelector('.ch');return it?Math.max(1,Math.round($('list').clientWidth/(it.offsetWidth+8))):1}
 function moveFocus(d){const items=[...$('list').querySelectorAll('.ch')];if(!items.length)return;
   let i=items.indexOf(document.activeElement);if(i<0){items[0].focus();return}
@@ -670,7 +693,7 @@ function applyLang(){document.documentElement.lang=LANG==='pt'?'pt-BR':'en';
   document.querySelectorAll('[data-en-ph]').forEach(el=>{if(el.dataset.ptPh==null)el.dataset.ptPh=el.placeholder;el.placeholder=LANG==='pt'?el.dataset.ptPh:el.dataset.enPh});
   document.querySelectorAll('[data-en-title]').forEach(el=>{if(el.dataset.ptTitle==null)el.dataset.ptTitle=el.title;el.title=LANG==='pt'?el.dataset.ptTitle:el.dataset.enTitle});
   pipHit.title=T('2 cliques: tela cheia','Double-click: full screen');
-  $('credit').textContent='v'+APP_VERSION+' · '+T('feito por Daniel Vale Abrão','made by Daniel Vale Abrão')}
+}
 
 /* ---------- conferência dos sinais diretos neste aparelho ---------- */
 async function autoCheck(){const list=CH.filter(c=>c.src&&!c.list&&!c.yt);const q=list.slice();
@@ -682,7 +705,8 @@ async function autoCheck(){const list=CH.filter(c=>c.src&&!c.list&&!c.yt);const 
 applyLang();
 document.title='DVA TV Plus '+APP_VERSION;
 buildList();applyLook();
-play(S.auto&&byId(S.last)?S.last:CH[0].id);
+/* abre com a lista (janela pequena) no último canal que tocou de verdade; na primeira vez, SBT News */
+play(byId(S.lastOk)?S.lastOk:(byId('sbtnews')?'sbtnews':CH[0].id),false);openGuide();
 S.lists.filter(l=>l.url!=='arquivo').forEach(l=>loadList(l,true));
 setTimeout(autoCheck,4000);
 window.DVATV={play,step,setVol,setBri,openGuide,closeGuide,version:APP_VERSION};
