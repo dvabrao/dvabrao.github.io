@@ -249,7 +249,7 @@ a{color:var(--c)}
         <tr><td>Configurações → Listas IPTV</td><td>Ligue uma lista pronta ou cole o link de outra. Os canais aparecem numa aba própria da lista de canais, a partir do número 101</td></tr>
       </table>
       <p class="small">Canais do YouTube tocam a transmissão ao vivo mais recente do canal oficial; "Vídeos recentes" toca os vídeos. Se o arquivo HTML for aberto direto da pasta do aparelho, o YouTube recusa (erro 153). Pelo site ou pelo app Android ele funciona.</p>
-      <p class="small">Nos canais sem transmissão ao vivo (como Manual do Mundo), a lista de vídeos do canal aparece embaixo da imagem: toque num vídeo para assistir.</p><p class="small">O navegador só libera o som depois do primeiro toque na tela. Até lá aparece um 🔇 pequeno no canto do vídeo; depois do primeiro toque, os canais já trocam com som. O app abre com a lista e a janela pequena, no último canal que tocou de verdade (na primeira vez, SBT News). Ao abrir, o app confere sozinho os sinais diretos. Os que não respondem no seu aparelho ficam apagados na lista.</p>
+      <p class="small">Nos canais do YouTube, o app procura a transmissão ao vivo do canal. Se o canal não estiver ao vivo naquela hora (como o Manual do Mundo), aparece embaixo da imagem a lista de vídeos do canal: toque num vídeo para assistir.</p><p class="small">O navegador só libera o som depois do primeiro toque na tela. Até lá aparece um 🔇 pequeno no canto do vídeo; depois do primeiro toque, os canais já trocam com som. O app abre com a lista e a janela pequena, no último canal que tocou de verdade (na primeira vez, SBT News). Ao abrir, o app confere sozinho os sinais diretos. Os que não respondem no seu aparelho ficam apagados na lista.</p>
       </div>
       <div data-lang="en">
       <h3>On phone and tablet</h3>
@@ -280,7 +280,7 @@ a{color:var(--c)}
         <tr><td>Settings → IPTV lists</td><td>Turn on a ready-made list or paste the link of another one. Its channels show in their own tab of the channel list, from number 101</td></tr>
       </table>
       <p class="small">YouTube channels play the official channel's latest live stream; "Recent videos" plays its videos. If the HTML file is opened straight from the device's folder, YouTube refuses it (error 153). From the website or the Android app it works.</p>
-      <p class="small">On channels without a live stream (like Manual do Mundo), the channel's videos show below the picture: tap one to watch.</p><p class="small">The browser only allows sound after the first tap on the screen. Until then a small 🔇 shows in the corner of the video; after the first tap, channels switch with sound. The app opens with the list and the small window, on the last channel that really played (SBT News the first time). When it opens, the app checks the direct signals by itself. The ones that don't respond on your device are dimmed in the list.</p>
+      <p class="small">On YouTube channels, the app looks for the channel's live broadcast. If the channel isn't live at that moment (like Manual do Mundo), the channel's videos show below the picture: tap one to watch.</p><p class="small">The browser only allows sound after the first tap on the screen. Until then a small 🔇 shows in the corner of the video; after the first tap, channels switch with sound. The app opens with the list and the small window, on the last channel that really played (SBT News the first time). When it opens, the app checks the direct signals by itself. The ones that don't respond on your device are dimmed in the list.</p>
       </div>
     </div>
     <div class="pg" id="pSobre">
@@ -409,7 +409,8 @@ function makePlayer(box,c,muted,top){
     const f=document.createElement('iframe');
     f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.referrerPolicy='strict-origin-when-cross-origin';
-    f.src='https://www.youtube.com/embed/videoseries?list='+list+'&autoplay=1&playsinline=1&enablejsapi=1&rel=0&mute='+(muted?1:0);
+    const q='autoplay=1&playsinline=1&enablejsapi=1&rel=0&mute='+(muted?1:0);
+    f.src=mode==='live'?'https://www.youtube.com/embed/live_stream?channel='+encodeURIComponent(c.yt)+'&'+q:'https://www.youtube.com/embed/videoseries?list='+list+'&'+q;
     let ok=false,ready=false,gone=false,rescue=null,lastSt=null;
     const cmd=(func,args=[])=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'*')}catch(e){}};
     const onMsg=e=>{if(e.source!==f.contentWindow)return;let d;try{d=JSON.parse(e.data)}catch(x){return}
@@ -432,7 +433,7 @@ function makePlayer(box,c,muted,top){
     addEventListener('message',onMsg);
     f.onload=()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:c.id}),'*')}catch(e){}};
     box.appendChild(f);
-    const to=setTimeout(()=>{if(!ok)fail()},25000);
+    const to=setTimeout(()=>{if(!ok)fail()},mode==='live'?15000:25000);
     h.setVol=v=>{h.vol=v;cmd('setVolume',[v])};
     H.playAt=i=>cmd('playVideoAt',[i]);
     h.mute=m=>{h.muted=m;cmd(m?'mute':'unMute');if(!m){cmd('setVolume',[h.vol]);cmd('playVideo');tapOff()}};
