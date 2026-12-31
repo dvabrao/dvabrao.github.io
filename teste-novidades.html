@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oficina de Aplicativos DVA</title>
+<meta name="description" content="Aplicativos Android criados por Daniel Vale Abrão — DVABRAO SERVIÇOS LTDA">
+<meta name="theme-color" content="#0b0d17"><meta name="robots" content="noindex">
+<style>
+:root{--bg:#0b0d17;--card:#141828;--line:#242a40;--tx:#e9ecf5;--mut:#9aa3bd;--acc:#ffb347}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+a{color:inherit}
+.hero{position:relative;overflow:hidden;padding:64px 20px 56px;text-align:center;background:radial-gradient(120% 90% at 15% 0%,#3b1d6e 0%,transparent 55%),radial-gradient(90% 80% at 90% 10%,#0e4f6e 0%,transparent 60%),var(--bg)}
+.hero .logo{width:76px;height:76px;border-radius:22px;margin:0 auto 18px;display:grid;place-items:center;font-weight:900;font-size:26px;letter-spacing:-1px;background:linear-gradient(135deg,#ff9800,#e91e63 55%,#7b1fa2);box-shadow:0 12px 40px rgba(233,30,99,.35)}
+.hero h1{margin:0;font-size:clamp(28px,5vw,46px);letter-spacing:-.02em}
+.hero p{margin:10px auto 0;max-width:620px;color:var(--mut);font-size:17px}
+.hero .by{margin-top:16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#c7cde0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;margin-top:-24px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#3a4366}
+.top{display:flex;gap:14px;align-items:center}
+.ic{width:58px;height:58px;border-radius:17px;flex:0 0 auto;display:grid;place-items:center;font-size:28px;background:var(--g);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.card h2{margin:0;font-size:20px;line-height:1.2}
+.ver{font-size:13px;color:var(--mut);margin-top:2px}
+.ver b{color:var(--tx);font-weight:600}
+.badge{margin-left:8px;font-size:11px;font-weight:700;padding:2px 8px;vertical-align:1px;border-radius:20px;background:#1f3b2a;color:#7ee2a0;border:1px solid #2f6b45;display:none}
+.badge.show{display:inline-block}
+.card p{margin:0;color:#c6cbe0;font-size:15px}
+.card ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px}
+.card ul li{margin:2px 0}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:11px 18px;border-radius:14px;border:1px solid var(--line);background:#1b2034;color:var(--tx);cursor:pointer}
+.btn.main{background:var(--acc);color:#1a1200;border-color:var(--acc)}
+.btn.main:hover{filter:brightness(1.08)}
+.btn.off{opacity:.5;pointer-events:none}
+.pro{border-color:#3d3166;background:linear-gradient(160deg,#1c1733,#141828 60%)}
+.pro .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c9b6ff;background:#2a2150;border:1px solid #4a3c86;border-radius:20px;padding:3px 10px;width:max-content}
+.howto{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.howto h3{margin:0 0 8px;font-size:18px}
+.howto ol{margin:0;padding-left:20px;color:#c6cbe0}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:26px 18px 40px;border-top:1px solid var(--line)}
+footer a{color:var(--acc);text-decoration:none}
+.msg{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.msg h3{margin:0 0 4px;font-size:18px}.msg p{margin:0 0 14px;color:#c6cbe0}
+.msg .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}@media(max-width:700px){.msg .row{grid-template-columns:1fr}}
+.msg input,.msg select,.msg textarea{width:100%;box-sizing:border-box;background:#0f1322;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:15px}
+.msg textarea{min-height:110px;margin-top:10px;resize:vertical}.msg .act{margin-top:12px}.msg .aviso{color:#ff8a80;font-size:14px;margin-top:8px;min-height:1em}
+.rate{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.rate .st{display:inline-flex;gap:2px}.rate .st button{background:none;border:0;padding:0 1px;font-size:24px;line-height:1;cursor:pointer;color:#3a4260;transition:transform .12s}
+.rate .st button.on{color:#ffc107}.rate .st button:hover{transform:scale(1.18)}.rate.voted .st button{cursor:default}.rate.voted .st button:hover{transform:none}
+.rate b{color:var(--tx)}
+.dev{margin-top:28px;border-radius:18px;padding:18px 20px;border:1px solid #352d63;background:linear-gradient(135deg,#191535,#141828 70%)}
+.dev h3{margin:0 0 4px;font-size:17px}.dev>p{margin:0 0 12px;color:#c6cbe0;font-size:14px}
+.dev .sv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}@media(max-width:800px){.dev .sv{grid-template-columns:1fr 1fr}}@media(max-width:420px){.dev .sv{grid-template-columns:1fr}}
+.dev .sv div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:12.5px;line-height:1.4;color:#bfc5da}.dev .sv b{display:block;color:var(--tx);font-size:13.5px;margin-bottom:1px}
+.dev .act{display:flex;flex-wrap:wrap;gap:8px}.dev .btn{font-size:14px;padding:8px 14px;border-radius:12px}
+.lang{position:absolute;top:16px;right:16px;display:flex;gap:4px;background:rgba(10,12,22,.6);border:1px solid var(--line);border-radius:30px;padding:4px;z-index:5;backdrop-filter:blur(8px)}
+.lang button{background:none;border:0;color:var(--mut);font:700 13px system-ui;padding:6px 10px;border-radius:20px;cursor:pointer}
+.lang button.on{background:var(--acc);color:#1a1200}
+.hero{position:relative}
+.news{display:flex;align-items:center;gap:10px;height:34px;padding:0 4px 0 12px;background:#10142a;border-bottom:1px solid var(--line);font-size:13px;color:#c6cbe0}
+.news[hidden]{display:none}
+.news .nl{flex:0 0 auto;font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#1a1200;background:var(--acc);border-radius:20px;padding:2px 9px}
+.news .nv{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 20px),transparent)}
+.news .nt{display:inline-flex;white-space:nowrap;animation:tick var(--dur,40s) linear infinite}
+.news .nv:hover .nt,.news .nv:focus-within .nt{animation-play-state:paused}
+.news .nt a{color:#dfe3f1;text-decoration:none;padding:0 14px 0 0}.news .nt a::before{content:'•';color:var(--acc);margin-right:14px}
+.news .nt a:hover{color:var(--acc)}.news .nt small{color:var(--mut);font-size:12px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.news .nt{animation:none}.news .nv{overflow-x:auto}}
+.news .nx{flex:0 0 auto;background:none;border:0;color:var(--mut);font-size:20px;line-height:1;width:30px;height:30px;border-radius:50%;cursor:pointer}
+.news .nx:hover{background:#1b2034;color:var(--tx)}
+.card.flash{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,179,71,.25)}
+</style></head><body>
+<div class="news" id="news" hidden><span class="nl" data-t="newsH">Novidades</span><div class="nv"><div class="nt" id="newsT"></div></div><button class="nx" id="newsX" type="button">×</button></div>
+<header class="hero">
+  <div class="lang" id="lang"></div>
+  <div class="logo">DVA</div>
+  <h1 data-t="title">Oficina de Aplicativos DVA</h1>
+  <p data-t="heroP">Aplicativos Android feitos sob medida para o dia a dia: rádio-relógio, jogos, calculadora, senhas e muito mais. Baixe direto no celular ou use no computador pelo navegador, de graça.</p>
+  <div class="by">Daniel Vale Abrão · DVABRAO SERVIÇOS LTDA</div>
+</header>
+<main class="wrap">
+  <section class="grid" id="apps"></section>
+  <section class="howto" id="instalar">
+    <h3 data-t="howH">Como instalar no Android</h3>
+    <ol>
+      <li data-t="how1">Toque em <b>Baixar APK</b> no app que você quer.</li>
+      <li data-t="how2">Abra o arquivo baixado. Na primeira vez, o Android pede para <b>permitir instalar apps desta fonte</b> (o navegador): é só permitir.</li>
+      <li data-t="how3">Toque em <b>Instalar</b>. Para atualizar, baixe a versão nova e instale por cima: seus dados continuam no aparelho.</li>
+    </ol>
+    <h3 style="margin-top:16px" data-t="pcH">No computador, iPhone ou iPad</h3>
+    <p style="margin:0;color:#c6cbe0" data-t="pcP">Toque em <b>Abrir no navegador</b>: o app roda direto nesta página, sem instalar nada. No iPhone e no iPad algumas funções ficam limitadas (a rádio pode parar com a tela apagada e o alarme não toca com o app fechado).</p>
+  </section>
+  <section class="dev" id="desenvolvimento">
+    <h3 data-t="devH">🛠️ Precisa de um aplicativo ou sistema sob medida?</h3>
+    <p data-t="devP">Também desenvolvo softwares para empresas, órgãos públicos e uso pessoal: do levantamento da necessidade até o app instalado e funcionando.</p>
+    <div class="sv">
+      <div data-t="sv1"></div><div data-t="sv2"></div><div data-t="sv3"></div>
+      <div data-t="sv4"></div><div data-t="sv5"></div><div data-t="sv6"></div>
+    </div>
+    <div class="act"><a class="btn main" id="devWa" target="_blank" rel="noopener" href="#" data-t="devWaBtn">💬 Pedir orçamento no WhatsApp</a><a class="btn" id="devMail" href="mailto:dvabrao@gmail.com">✉ dvabrao@gmail.com</a><a class="btn" href="#mensagem" onclick="document.getElementById('mTipo').value='Orçamento de software'" data-t="devWrite">📝 Escrever pelo site</a></div>
+  </section>
+  <section class="msg" id="mensagem">
+    <h3 data-t="msgH">💌 Fale comigo</h3>
+    <p data-t="msgP">Mande elogios, sugestões ou avise se algum app deu problema. A mensagem chega direto para mim.</p>
+    <div class="row">
+      <input id="mNome" maxlength="60" data-tp="phName">
+      <select id="mTipo"><option value="Elogio" data-t="tElogio"></option><option value="Sugestão" data-t="tSug"></option><option value="Problema" data-t="tProb"></option><option value="Orçamento de software" data-t="tOrc"></option><option value="Outro assunto" data-t="tOutro"></option></select>
+      <select id="mApp"><option value="Geral" data-t="geral"></option></select>
+    </div>
+    <textarea id="mTxt" maxlength="1500" data-tp="phMsg"></textarea>
+    <div class="aviso" id="mAviso"></div>
+    <input id="mMail" type="email" maxlength="80" style="margin-top:10px" data-tp="phMail">
+    <div class="act"><button class="btn main" id="mBtn" onclick="enviar('site')" data-t="send">📨 Enviar mensagem</button><button class="btn" onclick="enviar('wa')" data-t="preferWa">💬 Prefiro WhatsApp</button></div>
+  </section>
+</main>
+<footer>
+  <span data-t="foot1">Desenvolvimento de aplicativos, sistemas e automações sob medida</span> · <a href="#desenvolvimento" data-t="foot1a">peça um orçamento</a><br>
+  <span data-t="contact">Contato</span>: <a href="mailto:dvabrao@gmail.com">dvabrao@gmail.com</a> · <a href="https://wa.me/5516981119990" target="_blank" rel="noopener">WhatsApp +55 (16) 98111-9990</a><br>
+  © <span id="yr"></span> DVABRAO SERVIÇOS LTDA · Ribeirão Preto, SP, <span data-t="brasil">Brasil</span>
+</footer>
+<script>
+const USER='dvabrao';
+const FORM='https://formsubmit.co/dvabrao@gmail.com';
+const LANGS=[['pt','PT'],['en','EN'],['es','ES'],['fr','FR'],['zh','中文']];
+const LOC={pt:'pt-BR',en:'en-US',es:'es-ES',fr:'fr-FR',zh:'zh-CN'};
+const T={
+pt:{newsH:'Novidades',newsNew:'Novo no site: {n}',newsUpd:'{n} atualizado para a versão {v}',newsClose:'Fechar',
+ title:'Oficina de Aplicativos DVA',
+ heroP:'Aplicativos Android feitos sob medida para o dia a dia: rádio-relógio, jogos, calculadora, senhas e muito mais. Baixe direto no celular ou use no computador pelo navegador, de graça.',
+ howH:'Como instalar no Android',how1:'Toque em <b>Baixar APK</b> no app que você quer.',
+ how2:'Abra o arquivo baixado. Na primeira vez, o Android pede para <b>permitir instalar apps desta fonte</b> (o navegador): é só permitir.',
+ how3:'Toque em <b>Instalar</b>. Para atualizar, baixe a versão nova e instale por cima: seus dados continuam no aparelho.',
+ pcH:'No computador, iPhone ou iPad',pcP:'Toque em <b>Abrir no navegador</b>: o app roda direto nesta página, sem instalar nada. No iPhone e no iPad algumas funções ficam limitadas (a rádio pode parar com a tela apagada e o alarme não toca com o app fechado).',
+ devH:'🛠️ Precisa de um aplicativo ou sistema sob medida?',devP:'Também desenvolvo softwares para empresas, órgãos públicos e uso pessoal: do levantamento da necessidade até o app instalado e funcionando.',
+ sv1:'<b>📱 Aplicativos Android</b>Apps para celular e tablet, com APK próprio e versão para navegador.',
+ sv2:'<b>🌐 Sistemas web</b>Painéis online com usuários, chaves de acesso e banco de dados.',
+ sv3:'<b>📊 Painéis e relatórios</b>Indicadores, gráficos, relatórios em PDF e exportação para Excel.',
+ sv4:'<b>⚙️ Automações</b>Rotinas que organizam arquivos, e-mails, planilhas e documentos sozinhas.',
+ sv5:'<b>🏗️ Engenharia e obras</b>Ferramentas de campo, RDO, medições e controle de contratos.',
+ sv6:'<b>🤖 Inteligência artificial</b>Assistentes e consultas com IA integrados ao seu sistema.',
+ devWaBtn:'💬 Pedir orçamento no WhatsApp',devWrite:'📝 Escrever pelo site',
+ msgH:'💌 Fale comigo',msgP:'Mande elogios, sugestões ou avise se algum app deu problema. A mensagem chega direto para mim.',
+ phName:'Seu nome (opcional)',phMsg:'Sua mensagem…',phMail:'Seu e-mail para resposta (opcional)',
+ tElogio:'Elogio',tSug:'Sugestão',tProb:'Problema',tOrc:'Orçamento de software',tOutro:'Outro assunto',geral:'Geral',
+ send:'📨 Enviar mensagem',preferWa:'💬 Prefiro WhatsApp',
+ foot1:'Desenvolvimento de aplicativos, sistemas e automações sob medida',foot1a:'peça um orçamento',contact:'Contato',brasil:'Brasil',
+ loadingVer:'buscando versão…',version:'Versão',updated:'Atualizado',download:'⬇ Baixar APK',openWeb:'💻 Abrir no navegador',seeGh:'veja a última versão no GitHub',
+ proVer:'uso profissional · acesso por chave',proTag:'Para empresas e órgãos',proDesc:'Plataforma profissional para obras, conservação e levantamentos de rodovias.',
+ proFeats:['Levantamentos de pavimento e sinalização horizontal e vertical em km e estacas','Inventário de placas com registro, QR Code e histórico, defensas, lombadas e radares','Painel web por cliente, com usuários e chaves de acesso','RDO de obras e de conserva'],
+ knowRoads:'🛣️ Conhecer o DVA Roads',waRoads:'Olá, Daniel! Quero saber mais sobre o DVA Roads.',
+ rLoading:'carregando avaliações…',r1:'avaliação',rN:'avaliações',rFirst:'Seja o primeiro a avaliar',rMine:'sua nota',rThanks:'obrigado!',star:'estrela',stars:'estrelas',
+ noMsg:'Escreva a mensagem antes de enviar.',sent:'Mensagem enviada. Obrigado!',about:'sobre',aboutSite:'a Oficina de Aplicativos DVA',hello:'Olá, Daniel! ',
+ devWaMsg:'Olá, Daniel! Vi o site da Oficina DVA e gostaria de um orçamento para desenvolver um aplicativo ou sistema.',devMailSub:'Desenvolvimento de software'},
+en:{newsH:'What’s new',newsNew:'New on the site: {n}',newsUpd:'{n} updated to version {v}',newsClose:'Close',
+ title:'DVA App Workshop',
+ heroP:'Custom-made Android apps for everyday life: radio clock, games, calculator, passwords and much more. Download them straight to your phone or use them on your computer in the browser, for free.',
+ howH:'How to install on Android',how1:'Tap <b>Download APK</b> on the app you want.',
+ how2:'Open the downloaded file. The first time, Android asks you to <b>allow installing apps from this source</b> (your browser): just allow it.',
+ how3:'Tap <b>Install</b>. To update, download the new version and install it over the old one: your data stays on the device.',
+ pcH:'On a computer, iPhone or iPad',pcP:'Tap <b>Open in browser</b>: the app runs right on this page, with nothing to install. On iPhone and iPad some features are limited (the radio may stop when the screen turns off, and alarms do not ring with the app closed).',
+ devH:'🛠️ Need a custom app or system?',devP:'I also develop software for companies, public agencies and personal use: from understanding the need to the app installed and running.',
+ sv1:'<b>📱 Android apps</b>Apps for phones and tablets, with their own APK and a browser version.',
+ sv2:'<b>🌐 Web systems</b>Online dashboards with users, access keys and a database.',
+ sv3:'<b>📊 Dashboards and reports</b>Indicators, charts, PDF reports and Excel export.',
+ sv4:'<b>⚙️ Automation</b>Routines that organize files, e-mails, spreadsheets and documents on their own.',
+ sv5:'<b>🏗️ Engineering and construction</b>Field tools, daily site reports, measurements and contract control.',
+ sv6:'<b>🤖 Artificial intelligence</b>AI assistants and queries built into your system.',
+ devWaBtn:'💬 Request a quote on WhatsApp',devWrite:'📝 Write through the site',
+ msgH:'💌 Get in touch',msgP:'Send compliments or suggestions, or let me know if an app had a problem. The message comes straight to me.',
+ phName:'Your name (optional)',phMsg:'Your message…',phMail:'Your e-mail for a reply (optional)',
+ tElogio:'Compliment',tSug:'Suggestion',tProb:'Problem',tOrc:'Software quote',tOutro:'Other',geral:'General',
+ send:'📨 Send message',preferWa:'💬 I prefer WhatsApp',
+ foot1:'Custom development of apps, systems and automation',foot1a:'request a quote',contact:'Contact',brasil:'Brazil',
+ loadingVer:'checking version…',version:'Version',updated:'Updated',download:'⬇ Download APK',openWeb:'💻 Open in browser',seeGh:'see the latest version on GitHub',
+ proVer:'professional use · access by key',proTag:'For companies and agencies',proDesc:'Professional platform for road construction, maintenance and surveys.',
+ proFeats:['Pavement and road marking/signage surveys by km and station','Sign inventory with ID, QR code and history, plus guardrails, speed bumps and speed cameras','Web dashboard per client, with users and access keys','Daily reports for construction and maintenance'],
+ knowRoads:'🛣️ Discover DVA Roads',waRoads:'Hello, Daniel! I would like to know more about DVA Roads.',
+ rLoading:'loading ratings…',r1:'rating',rN:'ratings',rFirst:'Be the first to rate',rMine:'your rating',rThanks:'thank you!',star:'star',stars:'stars',
+ noMsg:'Please write your message before sending.',sent:'Message sent. Thank you!',about:'about',aboutSite:'the DVA App Workshop',hello:'Hello, Daniel! ',
+ devWaMsg:'Hello, Daniel! I saw the DVA Workshop website and would like a quote to develop an app or system.',devMailSub:'Software development'},
+es:{newsH:'Novedades',newsNew:'Nuevo en el sitio: {n}',newsUpd:'{n} actualizado a la versión {v}',newsClose:'Cerrar',
+ title:'Taller de Aplicaciones DVA',
+ heroP:'Aplicaciones Android hechas a medida para el día a día: radio reloj, juegos, calculadora, contraseñas y mucho más. Descárgalas directo en el celular o úsalas en la computadora desde el navegador, gratis.',
+ howH:'Cómo instalar en Android',how1:'Toca <b>Descargar APK</b> en la app que quieras.',
+ how2:'Abre el archivo descargado. La primera vez, Android pide <b>permitir instalar apps de esta fuente</b> (el navegador): solo permítelo.',
+ how3:'Toca <b>Instalar</b>. Para actualizar, descarga la nueva versión e instálala encima: tus datos se quedan en el dispositivo.',
+ pcH:'En la computadora, iPhone o iPad',pcP:'Toca <b>Abrir en el navegador</b>: la app funciona directo en esta página, sin instalar nada. En iPhone y iPad algunas funciones son limitadas (la radio puede detenerse con la pantalla apagada y la alarma no suena con la app cerrada).',
+ devH:'🛠️ ¿Necesitas una aplicación o sistema a medida?',devP:'También desarrollo software para empresas, organismos públicos y uso personal: desde entender la necesidad hasta la app instalada y funcionando.',
+ sv1:'<b>📱 Aplicaciones Android</b>Apps para celular y tablet, con APK propio y versión para navegador.',
+ sv2:'<b>🌐 Sistemas web</b>Paneles en línea con usuarios, claves de acceso y base de datos.',
+ sv3:'<b>📊 Paneles e informes</b>Indicadores, gráficos, informes en PDF y exportación a Excel.',
+ sv4:'<b>⚙️ Automatizaciones</b>Rutinas que organizan archivos, correos, hojas de cálculo y documentos solas.',
+ sv5:'<b>🏗️ Ingeniería y obras</b>Herramientas de campo, diarios de obra, mediciones y control de contratos.',
+ sv6:'<b>🤖 Inteligencia artificial</b>Asistentes y consultas con IA integrados a tu sistema.',
+ devWaBtn:'💬 Pedir presupuesto por WhatsApp',devWrite:'📝 Escribir por el sitio',
+ msgH:'💌 Contáctame',msgP:'Envía elogios, sugerencias o avísame si alguna app tuvo un problema. El mensaje me llega directamente.',
+ phName:'Tu nombre (opcional)',phMsg:'Tu mensaje…',phMail:'Tu correo para responderte (opcional)',
+ tElogio:'Elogio',tSug:'Sugerencia',tProb:'Problema',tOrc:'Presupuesto de software',tOutro:'Otro tema',geral:'General',
+ send:'📨 Enviar mensaje',preferWa:'💬 Prefiero WhatsApp',
+ foot1:'Desarrollo de aplicaciones, sistemas y automatizaciones a medida',foot1a:'pide un presupuesto',contact:'Contacto',brasil:'Brasil',
+ loadingVer:'buscando versión…',version:'Versión',updated:'Actualizado',download:'⬇ Descargar APK',openWeb:'💻 Abrir en el navegador',seeGh:'ver la última versión en GitHub',
+ proVer:'uso profesional · acceso con clave',proTag:'Para empresas y organismos',proDesc:'Plataforma profesional para obras, conservación y levantamientos de carreteras.',
+ proFeats:['Levantamientos de pavimento y señalización horizontal y vertical por km y estaca','Inventario de señales con registro, código QR e historial, defensas, reductores de velocidad y radares','Panel web por cliente, con usuarios y claves de acceso','Diario de obra y de conservación'],
+ knowRoads:'🛣️ Conocer DVA Roads',waRoads:'¡Hola, Daniel! Quiero saber más sobre DVA Roads.',
+ rLoading:'cargando valoraciones…',r1:'valoración',rN:'valoraciones',rFirst:'Sé el primero en valorar',rMine:'tu nota',rThanks:'¡gracias!',star:'estrella',stars:'estrellas',
+ noMsg:'Escribe el mensaje antes de enviar.',sent:'Mensaje enviado. ¡Gracias!',about:'sobre',aboutSite:'el Taller de Aplicaciones DVA',hello:'¡Hola, Daniel! ',
+ devWaMsg:'¡Hola, Daniel! Vi el sitio del Taller DVA y me gustaría un presupuesto para desarrollar una aplicación o sistema.',devMailSub:'Desarrollo de software'},
+fr:{newsH:'Nouveautés',newsNew:'Nouveau sur le site : {n}',newsUpd:'{n} mis à jour en version {v}',newsClose:'Fermer',
+ title:'Atelier d’Applications DVA',
+ heroP:'Des applications Android sur mesure pour le quotidien : radio-réveil, jeux, calculatrice, mots de passe et bien plus. Téléchargez-les directement sur votre téléphone ou utilisez-les sur ordinateur dans le navigateur, gratuitement.',
+ howH:'Installer sur Android',how1:'Appuyez sur <b>Télécharger l’APK</b> pour l’appli de votre choix.',
+ how2:'Ouvrez le fichier téléchargé. La première fois, Android demande d’<b>autoriser l’installation d’applis depuis cette source</b> (le navigateur) : il suffit d’accepter.',
+ how3:'Appuyez sur <b>Installer</b>. Pour mettre à jour, téléchargez la nouvelle version et installez-la par-dessus : vos données restent sur l’appareil.',
+ pcH:'Sur ordinateur, iPhone ou iPad',pcP:'Appuyez sur <b>Ouvrir dans le navigateur</b> : l’appli fonctionne directement sur cette page, sans rien installer. Sur iPhone et iPad, certaines fonctions sont limitées (la radio peut s’arrêter écran éteint et le réveil ne sonne pas appli fermée).',
+ devH:'🛠️ Besoin d’une application ou d’un système sur mesure ?',devP:'Je développe aussi des logiciels pour les entreprises, les organismes publics et les particuliers : de l’analyse du besoin jusqu’à l’appli installée et opérationnelle.',
+ sv1:'<b>📱 Applications Android</b>Applis pour téléphone et tablette, avec APK dédié et version navigateur.',
+ sv2:'<b>🌐 Systèmes web</b>Tableaux de bord en ligne avec utilisateurs, clés d’accès et base de données.',
+ sv3:'<b>📊 Tableaux de bord et rapports</b>Indicateurs, graphiques, rapports PDF et export Excel.',
+ sv4:'<b>⚙️ Automatisations</b>Des routines qui organisent seules fichiers, e-mails, tableurs et documents.',
+ sv5:'<b>🏗️ Ingénierie et travaux</b>Outils de terrain, journaux de chantier, métrés et suivi des contrats.',
+ sv6:'<b>🤖 Intelligence artificielle</b>Assistants et requêtes IA intégrés à votre système.',
+ devWaBtn:'💬 Demander un devis sur WhatsApp',devWrite:'📝 Écrire via le site',
+ msgH:'💌 Contactez-moi',msgP:'Envoyez vos compliments, vos suggestions ou signalez un problème dans une appli. Le message m’arrive directement.',
+ phName:'Votre nom (facultatif)',phMsg:'Votre message…',phMail:'Votre e-mail pour la réponse (facultatif)',
+ tElogio:'Compliment',tSug:'Suggestion',tProb:'Problème',tOrc:'Devis logiciel',tOutro:'Autre sujet',geral:'Général',
+ send:'📨 Envoyer le message',preferWa:'💬 Je préfère WhatsApp',
+ foot1:'Développement sur mesure d’applications, de systèmes et d’automatisations',foot1a:'demandez un devis',contact:'Contact',brasil:'Brésil',
+ loadingVer:'recherche de la version…',version:'Version',updated:'Mis à jour',download:'⬇ Télécharger l’APK',openWeb:'💻 Ouvrir dans le navigateur',seeGh:'voir la dernière version sur GitHub',
+ proVer:'usage professionnel · accès par clé',proTag:'Pour entreprises et organismes',proDesc:'Plateforme professionnelle pour les travaux, l’entretien et les relevés routiers.',
+ proFeats:['Relevés de chaussée et de signalisation horizontale et verticale par km et par profil','Inventaire des panneaux avec numéro, QR code et historique, glissières, ralentisseurs et radars','Tableau de bord web par client, avec utilisateurs et clés d’accès','Journaux de chantier pour travaux et entretien'],
+ knowRoads:'🛣️ Découvrir DVA Roads',waRoads:'Bonjour Daniel ! J’aimerais en savoir plus sur DVA Roads.',
+ rLoading:'chargement des avis…',r1:'avis',rN:'avis',rFirst:'Soyez le premier à noter',rMine:'votre note',rThanks:'merci !',star:'étoile',stars:'étoiles',
+ noMsg:'Écrivez votre message avant d’envoyer.',sent:'Message envoyé. Merci !',about:'sur',aboutSite:'l’Atelier d’Applications DVA',hello:'Bonjour Daniel ! ',
+ devWaMsg:'Bonjour Daniel ! J’ai vu le site de l’Atelier DVA et j’aimerais un devis pour développer une application ou un système.',devMailSub:'Développement de logiciel'},
+zh:{newsH:'最新动态',newsNew:'本站新增：{n}',newsUpd:'{n} 已更新至 {v} 版',newsClose:'关闭',
+ title:'DVA 应用工坊',
+ heroP:'为日常生活量身打造的安卓应用：收音机时钟、游戏、计算器、密码管理等等。可直接下载到手机，也可以在电脑浏览器中免费使用。',
+ howH:'如何在安卓手机上安装',how1:'在想要的应用上点击 <b>下载 APK</b>。',
+ how2:'打开下载的文件。第一次安装时，安卓会要求<b>允许从此来源安装应用</b>（即浏览器），选择允许即可。',
+ how3:'点击 <b>安装</b>。更新时，下载新版本直接覆盖安装，数据会保留在设备上。',
+ pcH:'在电脑、iPhone 或 iPad 上',pcP:'点击 <b>在浏览器中打开</b>：应用直接在本页面运行，无需安装。在 iPhone 和 iPad 上部分功能受限（锁屏后电台可能停止，关闭应用后闹钟不会响）。',
+ devH:'🛠️ 需要定制应用或系统吗？',devP:'我也为企业、政府机构和个人开发软件：从需求分析到应用安装上线，全程负责。',
+ sv1:'<b>📱 安卓应用</b>手机和平板应用，提供独立 APK 和浏览器版本。',
+ sv2:'<b>🌐 网络系统</b>带用户、访问密钥和数据库的在线管理面板。',
+ sv3:'<b>📊 面板和报表</b>指标、图表、PDF 报告和 Excel 导出。',
+ sv4:'<b>⚙️ 自动化</b>自动整理文件、邮件、表格和文档的流程。',
+ sv5:'<b>🏗️ 工程与施工</b>现场工具、施工日志、计量和合同管理。',
+ sv6:'<b>🤖 人工智能</b>集成到你系统中的 AI 助手和查询。',
+ devWaBtn:'💬 通过 WhatsApp 询价',devWrite:'📝 通过网站留言',
+ msgH:'💌 联系我',msgP:'欢迎提出表扬、建议，或告诉我某个应用出了问题。消息会直接发给我。',
+ phName:'你的名字（可选）',phMsg:'你的留言…',phMail:'用于回复的电子邮箱（可选）',
+ tElogio:'表扬',tSug:'建议',tProb:'问题',tOrc:'软件报价',tOutro:'其他',geral:'综合',
+ send:'📨 发送留言',preferWa:'💬 我更想用 WhatsApp',
+ foot1:'定制开发应用、系统和自动化',foot1a:'获取报价',contact:'联系方式',brasil:'巴西',
+ loadingVer:'正在获取版本…',version:'版本',updated:'已更新',download:'⬇ 下载 APK',openWeb:'💻 在浏览器中打开',seeGh:'在 GitHub 查看最新版本',
+ proVer:'专业用途 · 凭密钥访问',proTag:'面向企业和机构',proDesc:'面向公路施工、养护和勘测的专业平台。',
+ proFeats:['按公里和桩号进行路面及标线、标志勘测','标志牌清单，带编号、二维码和历史记录，并包括护栏、减速带和测速设备','按客户划分的网页管理面板，带用户和访问密钥','施工和养护日志'],
+ knowRoads:'🛣️ 了解 DVA Roads',waRoads:'你好，Daniel！我想进一步了解 DVA Roads。',
+ rLoading:'正在加载评分…',r1:'个评分',rN:'个评分',rFirst:'成为第一个评分的人',rMine:'你的评分',rThanks:'谢谢！',star:'星',stars:'星',
+ noMsg:'请先填写留言再发送。',sent:'留言已发送，谢谢！',about:'关于',aboutSite:'DVA 应用工坊',hello:'你好，Daniel！',
+ devWaMsg:'你好，Daniel！我看到了 DVA 工坊的网站，想咨询开发应用或系统的报价。',devMailSub:'软件开发'}
+};
+function pick(){const q=(location.search.match(/[?&]lang=(\w+)/)||[])[1];if(q&&T[q])return q;
+  try{const s=localStorage.getItem('lang');if(s&&T[s])return s}catch(e){}
+  const n=(navigator.language||'pt').slice(0,2).toLowerCase();return T[n]?n:'pt'}
+let L=pick();const t=k=>(T[L][k]!==undefined?T[L][k]:T.pt[k]);
+function applyStatic(){document.documentElement.lang=LOC[L];document.title=t('title');
+  document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=t(e.dataset.t));
+  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+  document.getElementById('devWa').href='https://wa.me/5516981119990?text='+encodeURIComponent(t('devWaMsg'));
+  document.getElementById('devMail').href='mailto:dvabrao@gmail.com?subject='+encodeURIComponent(t('devMailSub'));
+  document.getElementById('lang').innerHTML=LANGS.map(([c,n])=>`<button type="button" class="${c===L?'on':''}" data-l="${c}" aria-label="${n}">${n}</button>`).join('');}
+document.getElementById('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.l===L)return;
+  L=b.dataset.l;try{localStorage.setItem('lang',L)}catch(x){}applyStatic();render()});
+let APPS=[];
+const PRO={name:'DVA Roads',icon:'🛣️',g:'linear-gradient(135deg,#37474f,#ffb300)'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pd=d=>/^\d{4}-\d\d-\d\d$/.test(d)?new Date(d+'T12:00:00'):new Date(d);
+const fmt=d=>pd(d).toLocaleDateString(LOC[L],{day:'2-digit',month:'2-digit',year:'numeric'});
+const tr=a=>(a.i18n&&a.i18n[L])||a;
+function card(a){const x=tr(a),el=document.createElement('article');el.className='card';el.id='app-'+a.repo;el.style.setProperty('--g',a.g);
+  el.innerHTML=`<div class="top"><div class="ic">${a.icon}</div><div><h2>${esc(a.name)}</h2><div class="ver">${t('loadingVer')}</div></div></div>
+  <p>${esc(x.desc)}</p><ul>${x.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+  <div class="act"><a class="btn main off" href="https://github.com/${USER}/${a.repo}/releases/latest">${t('download')}</a></div>`;return el}
+const _REL={};function latest(repo){return _REL[repo]||(_REL[repo]=latest0(repo).catch(e=>{delete _REL[repo];throw e}))}
+async function latest0(repo){const key='rel_'+repo;
+  try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<30*60000)return c.d}catch(e){}
+  const r=await fetch(`https://api.github.com/repos/${USER}/${repo}/releases/latest`);if(!r.ok)throw new Error(r.status);const j=await r.json();
+  const d={tag:j.tag_name,date:j.published_at,apk:(j.assets.find(x=>/\.apk$/i.test(x.name))||{}).browser_download_url,html:(j.assets.find(x=>/\.html?$/i.test(x.name))||{}).browser_download_url};
+  try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d}))}catch(e){}return d}
+const RATE='https://abacus.jasoncameron.dev',RNS='dvabrao-site',RC={};
+function rateBox(key){const el=document.createElement('div');el.className='rate';
+  el.innerHTML='<span class="st">'+[1,2,3,4,5].map(n=>`<button type="button" aria-label="${n} ${n>1?t('stars'):t('star')}" data-n="${n}">★</button>`).join('')+`</span><span class="txt">${t('rLoading')}</span>`;
+  const bts=[...el.querySelectorAll('button')],txt=el.querySelector('.txt');
+  const mine=()=>{try{return +localStorage.getItem('voto_'+key)||0}catch(e){return 0}};
+  function paint(h){const cnt=RC[key]||[0,0,0,0,0],tot=cnt.reduce((a,b)=>a+b,0),avg=tot?cnt.reduce((a,c,i)=>a+c*(i+1),0)/tot:0,m=mine(),show=h||m||Math.round(avg);
+    bts.forEach((b,i)=>b.classList.toggle('on',i<show));el.classList.toggle('voted',!!m);
+    txt.innerHTML=(tot?`<b>${avg.toLocaleString(LOC[L],{minimumFractionDigits:1,maximumFractionDigits:1})}</b> · ${tot} ${tot>1?t('rN'):t('r1')}`:t('rFirst'))+(m?` · ${t('rMine')}: ${m}`:'')}
+  if(RC[key])paint();else Promise.all([1,2,3,4,5].map(n=>fetch(`${RATE}/get/${RNS}/${key}-s${n}`).then(r=>r.ok?r.json():{value:0}).then(j=>j.value||0).catch(()=>0))).then(v=>{RC[key]=v;paint()});
+  bts.forEach(b=>{const n=+b.dataset.n;b.onmouseenter=()=>{if(!mine())paint(n)};b.onmouseleave=()=>paint();
+    b.onclick=()=>{if(mine())return;try{localStorage.setItem('voto_'+key,n)}catch(e){}RC[key]=RC[key]||[0,0,0,0,0];RC[key][n-1]++;paint();txt.innerHTML+=' · '+t('rThanks');
+      fetch(`${RATE}/hit/${RNS}/${key}-s${n}`).catch(()=>{})}});
+  return el}
+const box=document.getElementById('apps');
+function appCard(a){const el=card(a);el.querySelector('.act').before(rateBox(a.repo));box.appendChild(el);
+  if(a.web){const b=el.querySelector('.btn.main');b.href=a.web;b.target='_blank';b.rel='noopener';b.textContent=t('openWeb');b.classList.remove('off');
+    const novo=Date.now()-new Date(a.date).getTime()<15*864e5;el.querySelector('.ver').innerHTML=`${t('version')} <b>${esc(a.ver)}</b> · ${fmt(a.date)}${novo?`<span class="badge show">${t('updated')}</span>`:''}`;return}
+  latest(a.repo).then(d=>{const v=(d.tag||'').replace(/^v/i,'');
+    const novo=Date.now()-new Date(d.date).getTime()<15*864e5;el.querySelector('.ver').innerHTML=`${t('version')} <b>${esc(v)}</b> · ${fmt(d.date)}${novo?`<span class="badge show">${t('updated')}</span>`:''}`;
+    const b=el.querySelector('.btn.main');if(d.apk){b.href=d.apk;b.textContent=t('download')+' '+v}b.classList.remove('off');
+    const web1='web/'+a.repo+'.html',web2='web/'+a.repo+'/index.html';
+    fetch(web1,{method:'HEAD'}).then(r=>r.ok?web1:fetch(web2,{method:'HEAD'}).then(q=>q.ok?web2:null)).then(u=>{if(!u)return;const h=document.createElement('a');h.className='btn';h.href=u;h.target='_blank';h.rel='noopener';h.textContent=t('openWeb');el.querySelector('.act').appendChild(h)}).catch(()=>{});
+  }).catch(()=>{el.querySelector('.ver').textContent=t('seeGh');el.querySelector('.btn.main').classList.remove('off')})}
+function proCard(){const el=document.createElement('article');el.className='card pro';el.style.setProperty('--g',PRO.g);
+  el.innerHTML=`<div class="top"><div class="ic">${PRO.icon}</div><div><h2>${PRO.name}</h2><div class="ver">${t('proVer')}</div></div></div>
+  <span class="tag">${t('proTag')}</span><p>${esc(t('proDesc'))}</p><ul>${t('proFeats').map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+  <div class="act"><a class="btn main" href="roads.html" target="_blank" rel="noopener">${t('knowRoads')}</a><a class="btn" href="https://wa.me/5516981119990?text=${encodeURIComponent(t('waRoads'))}" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn" href="mailto:dvabrao@gmail.com?subject=DVA%20Roads">✉ E-mail</a></div>`;el.querySelector('.act').before(rateBox('dva-roads'));box.appendChild(el)}
+function enviar(via){const t0=document.getElementById('mTxt').value.trim(),av=document.getElementById('mAviso');
+  if(!t0){av.style.color='';av.textContent=t('noMsg');return}av.textContent='';
+  const n=document.getElementById('mNome').value.trim(),ts=document.getElementById('mTipo'),as=document.getElementById('mApp');
+  const tipo=ts.value,app=as.value,tipoL=ts.options[ts.selectedIndex].text,appL=as.options[as.selectedIndex].text;
+  if(via==='site'){const em=document.getElementById('mMail').value.trim();
+    const f=document.createElement('form');f.method='POST';f.action=FORM;f.target='_blank';f.style.display='none';
+    const d={_subject:'Site DVA · '+tipo+' · '+app,_template:'table',_captcha:'false',_next:location.origin+location.pathname+'?enviado=1#mensagem',Assunto:tipo,App:app,Idioma:L.toUpperCase(),Nome:n||'(não informado)',Mensagem:t0};
+    if(em){d.email=em;d._replyto=em}
+    for(const k in d){const x=document.createElement('input');x.type='hidden';x.name=k;x.value=d[k];f.appendChild(x)}
+    document.body.appendChild(f);f.submit();f.remove();
+    av.style.color='#8be28b';av.textContent=t('sent');document.getElementById('mTxt').value='';return}
+  const txt=`${tipoL} ${t('about')} ${app==='Geral'?t('aboutSite'):appL}\n\n${t0}${n?'\n\n— '+n:''}`;
+  window.open('https://wa.me/5516981119990?text='+encodeURIComponent(t('hello')+txt),'_blank','noopener')}
+function opcoesApps(){const s=document.getElementById('mApp'),v=s.value;s.querySelectorAll('option:not([value="Geral"])').forEach(o=>o.remove());
+  [...APPS.map(a=>a.name),PRO.name].forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;s.appendChild(o)});s.value=v||'Geral'}
+function render(){box.innerHTML='';APPS.forEach(appCard);proCard();opcoesApps();buildNews()}
+// Faixa de novidades: monta sozinha a partir do apps.json e das versões (apps novos usam o campo "added")
+const NEWS_DAYS=30,NEWS_MAX=6,nwBar=document.getElementById('news'),nwT=document.getElementById('newsT');let nwSeq=0,nwKey='';
+async function buildNews(){const seq=++nwSeq;
+  const it=(await Promise.all(APPS.map(async a=>{try{let v,d;if(a.web){v=a.ver;d=a.date}else{const r=await latest(a.repo);v=(r.tag||'').replace(/^v/i,'');d=r.date}
+    const fresh=x=>x&&Date.now()-pd(x).getTime()<NEWS_DAYS*864e5,novo=fresh(a.added);
+    const when=novo&&pd(a.added)>pd(d)?a.added:d;if(!fresh(when))return null;
+    return {a,v,when,novo}}catch(e){return null}}))).filter(Boolean).sort((x,y)=>pd(y.when)-pd(x.when)).slice(0,NEWS_MAX);
+  if(seq!==nwSeq)return;
+  if(!it.length){nwBar.hidden=true;return}
+  nwKey=it[0].a.repo+'@'+it[0].v;let closed='';try{closed=localStorage.getItem('news_closed')||''}catch(e){}
+  if(closed===nwKey){nwBar.hidden=true;return}
+  const day=d=>pd(d).toLocaleDateString(LOC[L],{day:'2-digit',month:'2-digit'});
+  const g=it.map(x=>`<a href="#app-${esc(x.a.repo)}" data-r="${esc(x.a.repo)}">${esc((x.novo?t('newsNew'):t('newsUpd')).replace('{n}',x.a.name).replace('{v}',x.v))} <small>${day(x.when)}</small></a>`).join('');
+  const nx=document.getElementById('newsX');nx.setAttribute('aria-label',t('newsClose'));nx.title=t('newsClose');
+  nwBar.hidden=false;nwT.style.animation='none';nwT.innerHTML=`<span>${g}</span>`;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const w=nwT.scrollWidth,n=Math.max(1,Math.ceil(nwT.parentNode.clientWidth/Math.max(w,1)));
+  const half=Array.from({length:n},(_,i)=>`<span${i?' aria-hidden="true"':''}>${g}</span>`).join('');
+  nwT.innerHTML=half+half.replace(/<span>/,'<span aria-hidden="true">');
+  nwT.querySelectorAll('[aria-hidden] a').forEach(x=>x.tabIndex=-1);
+  nwT.style.setProperty('--dur',Math.max(14,w*n/45)+'s');nwT.style.animation=''}
+nwT.addEventListener('click',e=>{const x=e.target.closest('a');if(!x)return;e.preventDefault();const c=document.getElementById('app-'+x.dataset.r);if(!c)return;
+  c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1800)});
+document.getElementById('newsX').addEventListener('click',()=>{nwBar.hidden=true;try{localStorage.setItem('news_closed',nwKey)}catch(e){}});
+applyStatic();
+fetch('apps.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{APPS=list;render()}).catch(()=>proCard());
+document.getElementById('yr').textContent=new Date().getFullYear();
+if(/enviado=1/.test(location.search)){const a=document.getElementById('mAviso');a.style.color='#8be28b';a.textContent=t('sent')}
+</script></body></html>
